@@ -1,0 +1,86 @@
+{
+    "slug": "land",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l’annonce",
+            "type": "text",
+            "placeholder": "Ex: Terrain de 500 m² à vendre à Bingerville",
+            "required": true,
+            "maxLength": 100
+        },
+        {
+            "name": "surface",
+            "label": "Superficie (m²)",
+            "type": "number",
+            "placeholder": "Ex: 500",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "landUsage",
+            "label": "Usage du terrain",
+            "type": "select",
+            "options": [
+                "Résidentiel",
+                "Commercial",
+                "Agricole",
+                "Industriel",
+                "Mixte",
+                "Autre"
+            ],
+            "required": true
+        },
+        {
+            "name": "access",
+            "label": "Accès",
+            "type": "checkbox",
+            "options": [
+                "Route goudronnée",
+                "Piste",
+                "Accès à l’eau",
+                "Électricité disponible",
+                "Autre"
+            ]
+        },
+        {
+            "name": "legal",
+            "label": "Situation juridique",
+            "type": "checkbox",
+            "options": [
+                "Titre foncier",
+                "ACD (Arrêté de Concession Définitive)",
+                "Lotissement approuvé",
+                "Certificat coutumier",
+                "Sans papier"
+            ],
+            "required": true
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix de vente",
+            "type": "number",
+            "placeholder": "Ex: 10000000",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description",
+            "type": "textarea",
+            "placeholder": "Ajoutez une description détaillée (proximité, quartier, viabilisation, etc.)",
+            "required": true
+        }
+    ]
+}

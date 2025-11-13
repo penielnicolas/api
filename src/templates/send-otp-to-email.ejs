@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fcfcfc;
+            padding: 20px;
+            color: #333;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fcfcfc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #417abc, #8cb7df);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .verification-code {
+            background-color: #b2d6f1;
+            border-left: 4px solid #ff6162;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: #333;
+            letter-spacing: 8px;
+        }
+
+        .expiry-note {
+            color: #ff6162;
+            font-weight: bold;
+            background-color: #fff5f5;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            margin: 15px 0;
+        }
+
+        .security-info {
+            background-color: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .action-context {
+            background-color: #e8f4fd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-left: 4px solid #417abc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>🛡️ Vérification de sécurité</h1>
+        </div>
+        <div class="content">
+            <p>Bonjour <strong>
+                    <%= firstName %>
+                        <%= lastName %>
+                </strong>,</p>
+
+            <div class="action-context">
+                <p><strong>Action en attente :</strong> Modification de vos informations de sécurité</p>
+            </div>
+
+            <p>Pour confirmer cette action sensible, veuillez utiliser le code de vérification suivant :</p>
+
+            <div class="verification-code">
+                <%= code %>
+            </div>
+
+            <div class="expiry-note">
+                ⏱️ Ce code expirera dans 5 minutes
+            </div>
+
+            <div class="security-info">
+                <p><strong>Informations de sécurité :</strong></p>
+                <ul>
+                    <li>Ce code est nécessaire pour modifier vos informations personnelles</li>
+                    <li>Ne partagez jamais ce code avec qui que ce soit</li>
+                    <li>Si vous n'avez pas initié cette action, veuillez ignorer cet email</li>
+                </ul>
+            </div>
+
+            <p>Si vous rencontrez des problèmes ou avez des questions concernant la sécurité de votre compte, notre
+                équipe est là pour vous aider.</p>
+
+            <p>Cordialement,</p>
+            <p><strong>L'équipe AdsCity Sécurité</strong></p>
+        </div>
+        <div class="footer">
+            <p>
+                <strong>Cet email a été envoyé automatiquement par notre système de sécurité</strong><br>
+                AdsCity - Équipe Sécurité<br>
+                Support urgent : security@adscity.net
+            </p>
+            <p style="margin-top: 15px;">
+                © <%= year %> AdsCity. Tous droits réservés.<br>
+                    Cet email a été envoyé à <%= email %> dans le cadre d'une vérification de sécurité.
+            </p>
+            <p style="font-size: 11px; margin-top: 10px; color: #8c8c8c;">
+                Si vous n'êtes pas à l'origine de cette demande, veuillez contacter immédiatement notre équipe de
+                sécurité.
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

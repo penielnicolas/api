@@ -1,0 +1,109 @@
+{
+    "slug": "smartphones",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: iPhone 13 Pro Max 256 Go - Neuf",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "brand",
+            "label": "Marque",
+            "type": "text",
+            "placeholder": "Apple, Samsung, Xiaomi, Tecno",
+            "required": true,
+            "options": []
+        },
+        {
+            "name": "model",
+            "label": "Modèle",
+            "type": "text",
+            "placeholder": "Ex: Galaxy S22 Ultra, iPhone 14",
+            "required": true
+        },
+        {
+            "name": "storage",
+            "label": "Capacité de stockage",
+            "type": "select",
+            "required": true,
+            "options": [
+                "32 Go",
+                "64 Go",
+                "128 Go",
+                "256 Go",
+                "512 Go",
+                "1 To"
+            ]
+        },
+        {
+            "name": "ram",
+            "label": "Mémoire RAM",
+            "type": "select",
+            "required": true,
+            "options": [
+                "2 Go",
+                "4 Go",
+                "6 Go",
+                "8 Go",
+                "12 Go",
+                "16 Go"
+            ]
+        },
+        {
+            "name": "features",
+            "label": "Caractéristiques",
+            "type": "checkbox",
+            "required": false,
+            "options": [
+                "Double SIM",
+                "Compatible 5G",
+                "Empreinte digitale",
+                "Reconnaissance faciale",
+                "Étanche / Résistant à l’eau",
+                "Garantie disponible",
+                "Autre"
+            ]
+        },
+        {
+            "name": "condition",
+            "label": "État",
+            "type": "radio",
+            "required": true,
+            "options": [
+                "Neuf",
+                "Occasion",
+                "Reconditionné"
+            ]
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "placeholder": "Prix négociable",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix",
+            "type": "number",
+            "placeholder": "Ex: 350000",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description détaillée",
+            "type": "textarea",
+            "placeholder": "Ajoutez des détails : état de la batterie, accessoires inclus, garantie, factures disponibles…",
+            "required": true
+        }
+    ]
+}

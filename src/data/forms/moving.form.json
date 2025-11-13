@@ -1,0 +1,71 @@
+{
+    "slug": "moving",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l’annonce",
+            "type": "text",
+            "placeholder": "Ex : Service de déménagement rapide | Transport de colis Abidjan-Yamoussoukro",
+            "required": true,
+            "maxLength": 140
+        },
+        {
+            "name": "serviceType",
+            "label": "Type de service",
+            "type": "select",
+            "required": true,
+            "options": [
+                "Déménagement complet",
+                "Livraison de colis",
+                "Transport de meubles",
+                "Transport de véhicules",
+                "Transport de personnes",
+                "Autre"
+            ]
+        },
+        {
+            "name": "vehicleType",
+            "label": "Type de véhicule utilisé",
+            "type": "select",
+            "options": [
+                "Fourgonnette / Camionnette",
+                "Camion",
+                "Pickup",
+                "Voiture",
+                "Moto",
+                "Autre"
+            ]
+        },
+        {
+            "name": "availability",
+            "label": "Disponibilités",
+            "type": "tags",
+            "placeholder": "Ex : Lundi - Samedi | 24h/24 | Week-end uniquement"
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "options": [
+                "Prix fixe (par prestation)",
+                "Tarif horaire",
+                "À négocier"
+            ],
+            "required": true
+        },
+        {
+            "name": "location",
+            "label": "Zone de service",
+            "type": "textarea",
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description détaillée",
+            "type": "textarea",
+            "placeholder": "Décrivez vos services de transport/déménagement : taille du véhicule, distance maximale, conditions, etc.",
+            "required": true,
+            "minLength": 50
+        }
+    ]
+}

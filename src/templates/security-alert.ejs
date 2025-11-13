@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerte de sécurité</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg,
+                    <%=securityData.newDevice ? '#f39c12' : '#e74c3c' %> 0%,
+                    <%=securityData.newDevice ? '#e67e22' : '#c0392b' %> 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .alert-icon {
+            text-align: center;
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .alert-message {
+            background: <%=securityData.newDevice ? '#fff3cd': '#ffeaa7' %>;
+            border: 1px solid <%=securityData.newDevice ? '#ffeaa7': '#fab1a0' %>;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 16px;
+            color: <%=securityData.newDevice ? '#856404': '#d63031' %>;
+        }
+
+        .details {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .session-info {
+            background: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .alerts-list {
+            background: #ffebee;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .actions {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .secure-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+
+        .secure-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>
+                <%= securityData.newDevice ? '🔒 Nouvelle connexion' : '🚨 Activité suspecte' %>
+            </h1>
+        </div>
+
+        <div class="content">
+            <div class="alert-icon">
+                <%= securityData.newDevice ? '🔍' : '⚠️' %>
+            </div>
+
+            <div class="alert-message">
+                <strong>Bonjour <%= firstName %>
+                        <%= lastName %>,</strong><br><br>
+
+                <% if (securityData.newDevice) { %>
+                    Une nouvelle connexion a été détectée sur votre compte AdsCity depuis un appareil que nous n'avons
+                    pas reconnu.
+                    <% } else { %>
+                        Nous avons détecté une activité suspecte sur votre compte AdsCity nécessitant votre attention.
+                        <% } %>
+            </div>
+
+            <!-- Informations de session -->
+            <% if (securityData.session) { %>
+                <div class="session-info">
+                    <strong>📋 Détails de la connexion :</strong><br>
+                    • Date et heure : <%= new Date(securityData.session.timestamp).toLocaleString('fr-FR') %><br>
+                        • Appareil : <%= securityData.session.deviceType || 'Non disponible' %><br>
+                            • Navigateur : <%= securityData.session.browser || 'Non disponible' %><br>
+                                • Système : <%= securityData.session.os || 'Non disponible' %><br>
+                                    • Localisation : <%= securityData.session.location || 'Non disponible' %><br>
+                                        • Adresse IP : <%= securityData.session.ipAddress || 'Non disponible' %>
+                </div>
+                <% } %>
+
+                    <!-- Alertes de sécurité -->
+                    <% if (securityData.alerts && securityData.alerts.length> 0) { %>
+                        <div class="alerts-list">
+                            <strong>🚨 Alertes de sécurité détectées :</strong><br>
+                            <% securityData.alerts.forEach(alert=> { %>
+                                <div
+                                    style="margin: 8px 0; padding: 8px; background: rgba(231, 76, 60, 0.1); border-radius: 4px;">
+                                    • <strong>
+                                        <%= alert.type %>:
+                                    </strong>
+                                    <%= alert.message %>
+                                        <span style="color: #666; font-size: 12px;">
+                                            (Sévérité: <%= alert.severity %>)
+                                        </span>
+                                </div>
+                                <% }); %>
+                        </div>
+                        <% } %>
+
+                            <!-- Informations de confiance du device -->
+                            <% if (securityData.deviceTrust) { %>
+                                <div class="details">
+                                    <strong>📊 Analyse de confiance :</strong><br>
+                                    • Niveau de confiance : <strong>
+                                        <%= securityData.deviceTrust.confidence %>
+                                    </strong><br>
+                                    • Score de sécurité : <%= securityData.deviceTrust.trustScore %>/100<br>
+                                        • Appareil connu : <%= securityData.deviceTrust.isNewDevice ? 'Non' : 'Oui' %>
+                                            <br>
+                                            • Sessions correspondantes : <%= securityData.deviceTrust.matchingSessions
+                                                %>
+                                </div>
+                                <% } %>
+
+                                    <div class="actions">
+                                        <strong>🛡️ Actions recommandées :</strong><br><br>
+
+                                        <% if (securityData.newDevice) { %>
+                                            <strong>Si c'était vous :</strong><br>
+                                            • Aucune action requise - cet email est informatif<br>
+                                            • Vous pouvez ajouter cet appareil à vos appareils de confiance<br><br>
+
+                                            <strong>Si ce n'était PAS vous :</strong><br>
+                                            <% } %>
+
+                                                • Changez immédiatement votre mot de passe<br>
+                                                • Vérifiez l'activité récente de votre compte<br>
+                                                • Activez l'authentification à deux facteurs<br>
+                                                • Révoquez les sessions suspectes<br>
+                                                • Contactez notre support si nécessaire
+                                    </div>
+
+                                    <div style="text-align: center; margin: 30px 0;">
+                                        <a href="<%= appUrl %>/security/checkup" class="secure-button">
+                                            Vérifier ma sécurité
+                                        </a>
+                                        <a href="<%= appUrl %>/sessions" class="secure-button"
+                                            style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                                            Gérer mes sessions
+                                        </a>
+                                        <a href="<%= appUrl %>/contact" class="secure-button"
+                                            style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                                            Contacter le support
+                                        </a>
+                                    </div>
+
+                                    <div
+                                        style="background: #ffebee; border: 1px solid #ffcdd2; border-radius: 8px; padding: 15px; margin: 20px 0; font-size: 14px; color: #c62828;">
+                                        <strong>💡 Conseil de sécurité :</strong>
+                                        Activez l'authentification à deux facteurs pour ajouter une couche de sécurité
+                                        supplémentaire à votre compte.
+                                    </div>
+        </div>
+
+        <div class="footer">
+            <p>
+                <strong>Cet email a été envoyé automatiquement par notre système de sécurité AdsCity</strong><br>
+                Équipe Sécurité AdsCity<br>
+                Email de support : security@adscity.net<br>
+                Support urgent : +33 1 23 45 67 89
+            </p>
+            <p style="margin-top: 15px; font-size: 11px; color: #999;">
+                © <%= year %> AdsCity Corporation. Tous droits réservés.<br>
+                    <a href="<%= appUrl %>/privacy" style="color: #666;">Politique de confidentialité</a> |
+                    <a href="<%= appUrl %>/security" style="color: #666;">Centre de sécurité</a>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>

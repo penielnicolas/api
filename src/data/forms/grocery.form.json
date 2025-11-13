@@ -1,0 +1,94 @@
+{
+    "slug": "grocery",
+    "fields": [
+         {
+            "name": "title",
+            "label": "Titre de l’annonce",
+            "type": "text",
+            "placeholder": "Ex : Mangues fraîches, poissons, légumes bio",
+            "required": true,
+            "maxLength": 140
+        },
+        {
+            "name": "productType",
+            "label": "Type de produit",
+            "type": "select",
+            "required": true,
+            "options": [
+                "Céréales & Riz",
+                "Huiles & Graisses",
+                "Sucre & Édulcorants",
+                "Farines & Pâtes",
+                "Conserves & Produits secs",
+                "Épices & Condiments",
+                "Autre"
+            ]
+        },
+        {
+            "name": "brand",
+            "label": "Marque",
+            "type": "text",
+            "placeholder": "Ex : Mama Africa, Uncle Ben’s, local"
+        },
+        {
+            "name": "packaging",
+            "label": "Conditionnement",
+            "type": "select",
+            "options": [
+                "Sac",
+                "Bouteille",
+                "Carton",
+                "Vente en vrac"
+            ]
+        },
+        {
+            "name": "quantity",
+            "label": "Quantité / Poids",
+            "type": "text",
+            "placeholder": "Ex : 25 kg, 5 L, 12 pièces"
+        },
+        {
+            "name": "expirationDate",
+            "label": "Date de péremption",
+            "type": "date"
+        },
+        {
+            "name": "deliveryMethod",
+            "label": "Mode de remise",
+            "type": "select",
+            "options": [
+                "Remise en main propre",
+                "Livraison locale",
+                "Expédition"
+            ]
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "placeholder": "Prix négociable",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix",
+            "type": "number",
+            "placeholder": "Ex: 250000",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description",
+            "type": "textarea",
+            "placeholder": "Ajoutez des détails sur la qualité, la marque, la provenance, etc.",
+            "required": true,
+            "minLength": 30
+        }
+    ]
+}

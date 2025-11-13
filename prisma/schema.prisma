@@ -1,0 +1,1123 @@
+// Schema pour l'API Gateway - Gestion des utilisateurs, tokens, logs
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  password  String
+  firstName String?
+  lastName  String?
+  avatar    String?  // URL Cloudinary
+  avatarPublicId  String?
+  role      UserRole @default(USER)
+  isActive  Boolean  @default(true)
+  loginCount  Int      @default(0)
+  lastLogin   DateTime?
+  loginAttempts     Int     @default(0)
+  lockUntil   DateTime?
+
+  country     String?
+  address     Address[] // stoker home et work addresses
+  emails      Email[]
+  phones      Phone[]
+  
+  // Relations
+  wallet      Wallet[]
+  shops       Shop[]        // boutiques créées par l’utilisateur
+  ads         Ad[]
+  audiences   AdAudience[]
+  sessions    Session[]
+  apiLogs     ApiLog[]
+  rateLimits  RateLimit[]
+  otps        Otp[]
+  activityLogs   ActivityLog[]
+  myActivity  MyActivity[]
+  pushNotif   PushNotification[]
+  adMetrics   AdMetric[]
+  searchHistory SearchHistory[]
+
+  permissions    Permission[]
+  moderationRole ModerationRole?
+
+  moderatedAds  AdModeration[]
+  moderationLogs ModerationLog[]
+  teamMembers   TeamMember[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Shop {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  logo        String?
+  coverImage  String?
+  
+  // Informations de contact
+  email       String?
+  phone       String?
+  website     String?
+  
+  // Localisation
+  address     Json?     // { street, city, zipCode, country, lat, lng }
+  
+  // Vérification & Statut
+  isVerified  Boolean   @default(false)
+  isActive    Boolean   @default(true)
+  status      ShopStatus @default(PENDING)
+  
+  // Métriques
+  rating      Float     @default(0)
+  reviewCount Int       @default(0)
+  
+  // Relations
+  ownerId     String
+  owner       User      @relation(fields: [ownerId], references: [id])
+  ads         Ad[]
+  followers   ShopFollow[]
+  
+  // Horaires d'ouverture
+  businessHours Json?   // { monday: {open: "09:00", close: "18:00"}, ... }
+  
+  // Social
+  socialLinks Json?     // { facebook, instagram, twitter, linkedin }
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("shops")
+  @@index([ownerId])
+  @@index([slug])
+  @@index([isVerified])
+  @@index([status])
+}
+
+model Ad {
+  id          String     @id @default(uuid())
+  details     Json       @default("{}")
+  items       Json       @default("{}")
+  location    Json       @default("{}")
+  authorId    String
+  shopId      String?    // Optionnel : null si annonce perso
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  moderatedAt DateTime?
+  expiresAt   DateTime?
+
+  rejectionReason   String?
+
+  author      User       @relation(fields: [authorId], references: [id])
+  shop        Shop?      @relation(fields: [shopId], references: [id])
+
+  audience    AdAudience[]
+  isActive    Boolean    @default(false)
+  status      AdStatus  @default(PENDING)
+
+  visibility  AdVisibility   @default(PUBLIC)
+
+  categoryId  String?
+  category    AdCategory? @relation("CategoryAds", fields: [categoryId], references: [id])
+  subcategory String?
+
+  views       AdView[]
+  clicks      AdClick[]
+  images      AdImage[]
+  likes       AdLike[]
+  shares      AdShare[]
+  comments    AdComment[]
+  reviews     AdReview[]
+  reports     AdReport[]
+  metrics     AdMetric[]
+
+  // Relations modération
+  moderation   AdModeration?
+  assignments  AdAssignment[]
+  moderationCategory ModerationCategory? @relation(fields: [moderationCategoryId], references: [id])
+  moderationCategoryId String?
+}
+
+model AdCategory {
+  id            String       @id @default(cuid())
+  name          String
+  slug          String       @unique
+  description   String?      // ✅ Ajouter une description
+  image         String?      
+  level         Int          @default(1) // ✅ 1=parent, 2=enfant
+  sortOrder     Int          @default(0) // ✅ Ordre d'affichage
+  
+  // Hiérarchie
+  parentId      String?      
+  parent        AdCategory?  @relation("CategoryChildren", fields: [parentId], references: [id])
+  children      AdCategory[] @relation("CategoryChildren")
+
+  // Relations
+  ads           Ad[]         @relation("CategoryAds")
+
+  // Modération & Configuration
+  isSensitive   Boolean      @default(false)
+  requiresModeration Boolean @default(true) // ✅ Modération obligatoire?
+  isActive      Boolean      @default(true) // ✅ Soft delete
+  
+  // Schema dynamique pour le formulaire de création d'annonce
+  formSchema    Json?        // Très puissant!
+  
+  // Métadonnées
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  // ✅ Index pour les performances
+  @@index([parentId])
+  @@index([slug])
+  @@index([level, sortOrder])
+  @@index([isActive])
+}
+
+model AdView {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  userId     String?  // ✅ Permet les vues anonymes
+  adId       String
+  ad         Ad       @relation(fields: [adId], references: [id], onDelete: Cascade)
+
+  @@unique([adId, userId]) // ✅ Empêche doublons user/ad
+  @@map("ad_views")
+}
+
+model AdClick {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  userId     String?
+  adId       String
+  ad         Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+  
+  // ✅ Ajouter pour analytics avancés
+  source     String?  // "search", "category", "homepage"
+  ipAddress  String?  // Géolocalisation
+  userAgent  String?  // Device/browser
+
+  @@unique([adId, userId])
+  @@map("ad_clicks")
+  @@index([createdAt]) // Pour analyses temporelles
+}
+
+model AdImage {
+  id            String   @id @default(uuid())
+  userId        String
+  order         Int      @default(0)
+  isMain        Boolean  @default(false)
+  
+  // ✅ Remplacer le JSON par des champs dédiés
+  originalUrl   String
+  largeUrl      String?
+  mediumUrl     String?
+  smallUrl      String?
+  thumbnailUrl  String?
+  
+  // ✅ Métadonnées importantes
+  fileSize      Int?
+  mimeType      String?
+  dimensions    String? // "1920x1080"
+  
+  uploadedAt    DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  adId          String
+  ad            Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+
+  @@map("ad_images")
+  @@index([adId])
+  @@index([isMain])
+  @@index([userId]) // Pour la gestion utilisateur
+}
+
+model AdShare {
+  id          String   @id @default(uuid())
+  createdAt   DateTime @default(now())
+  userId      String?
+  adId        String
+  ad          Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+  
+  // ✅ Ajouter le contexte du partage
+  platform    String? // "facebook", "twitter", "whatsapp", "copy_link"
+  shareUrl    String? // URL générée pour tracking
+  
+  @@unique([adId, userId, platform]) // Un partage par plateforme
+  @@map("ad_shares")
+  @@index([platform])
+}
+
+model AdLike {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  userId    String?
+  adId      String
+
+  ad        Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+
+  @@unique([adId, userId]) // 🔒 Empêche les doublons côté base
+  @@map("ad_likes")
+}
+
+model AdComment {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  userId     String
+  adId       String
+  ad         Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+  
+  // ✅ Contenu du commentaire
+  content    String   @db.Text
+  isEdited   Boolean  @default(false)
+  
+  // ✅ Modération
+  status     CommentStatus @default(PENDING)
+  
+  // ✅ Réponses (si hiérarchie)
+  parentId   String?
+  parent     AdComment? @relation("CommentReplies", fields: [parentId], references: [id])
+  replies    AdComment[] @relation("CommentReplies")
+
+  @@map("ad_comments")
+  @@index([adId])
+  @@index([userId])
+  @@index([createdAt])
+  @@index([parentId])
+}
+
+model AdReview {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  userId    String   // ❗Changer en required
+  adId      String
+  ad        Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+  
+  // ✅ Contenu de la review
+  rating    Int      @default(5) // 1-5 étoiles
+  title     String?
+  comment   String?  @db.Text
+  isEdited  Boolean  @default(false)
+  
+  // ✅ Modération
+  status    ReviewStatus @default(PENDING)
+
+  @@unique([adId, userId])
+  @@map("ad_reviews")
+  @@index([rating])
+  @@index([createdAt])
+}
+
+model AdReport {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  userId    String   // ❗Changer en required
+  adId      String
+  ad        Ad @relation(fields: [adId], references: [id], onDelete: Cascade)
+  
+  // ✅ Catégorisation des reports
+  reason    ReportReason
+  description String? @db.Text // Détails supplémentaires
+  status    ReportStatus @default(PENDING)
+  
+  // ✅ Pour le suivi modération
+  moderatedAt DateTime?
+  moderatorId String?
+  actionTaken String?
+
+  @@unique([adId, userId])
+  @@map("ad_reports")
+  @@index([reason])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model AdMetric {
+  id          String   @id @default(cuid())
+  
+  // === RELATIONS ===
+  adId        String
+  ad          Ad     @relation(fields: [adId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+  
+  // === TYPE DE MÉTRIQUE ===
+  metricType  MetricType
+  subType     String?  // Sous-catégorie: "card_view", "detail_view", etc.
+  
+  // === DONNÉES SPÉCIFIQUES ===
+  // Pour TIME_SPENT
+  durationMs  Int?     // Durée en millisecondes
+  
+  // Pour CLICKS
+  clickElement String? // "image", "title", "price", "location", "avatar"
+  clickPosition Json?  // { x: 30.5, y: 45.2, element: "image" }
+  
+  // Pour IMAGES
+  imageIndex  Int?     // Index de l'image concernée
+  imageAction String?  // "view", "zoom", "navigation_next", "navigation_prev"
+  
+  // === CONTEXTE UTILISATEUR ===
+  sessionId   String?  // ID de session navigateur
+  userAgent   String?
+  ipAddress   String?
+  country     String?  // Géolocalisation
+  deviceType  String?  // "mobile", "tablet", "desktop"
+  
+  // === PERFORMANCE ===
+  loadTime    Int?     // Temps de chargement en ms
+  pageReferrer String? // Page précédente
+  
+  // === MÉTADONNÉES FLEXIBLES ===
+  metadata    Json?    // {
+                       //   "scrollDepth": 75,
+                       //   "screenSize": "1920x1080",
+                       //   "connectionType": "4g"
+                       // }
+  
+  // === TIMESTAMPS ===
+  recordedAt  DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@index([adId])
+  @@index([userId])
+  @@index([metricType])
+  @@index([recordedAt])
+  @@index([sessionId])
+  @@index([metricType, recordedAt])
+  @@map("ad_metrics")
+}
+
+model ShopFollow {
+  id        String   @id @default(uuid())
+  userId    String
+  shopId    String
+  shop      Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, shopId])
+  @@map("shop_follows")
+}
+
+model Session {
+  id          String   @id @default(cuid())
+  userId      String
+  token       String   @unique
+  expiresAt   DateTime
+  userAgent   String?
+  ipAddress   String?
+  
+  // Nouvelles colonnes pour l'analyse
+  deviceType  String?   // 'Mobile', 'Desktop', 'Tablet'
+  browser     String?   // 'Chrome', 'Firefox', 'Safari'
+  os          String?   // 'Windows', 'macOS', 'Android', 'iOS'
+  location    String?   // 'France', 'USA', etc.
+  isCurrent   Boolean   @default(false) // Session actuelle
+  isRevoked   Boolean   @default(false)
+  
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime?  @updatedAt
+  
+  @@map("sessions")
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@index([isCurrent])
+  @@index([isRevoked])
+}
+
+model ApiLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  method    String   // GET, POST, PUT, DELETE
+  endpoint  String
+  statusCode Int
+  userAgent String?
+  ipAddress String?
+  duration  Int      // Temps de réponse en ms
+  
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  
+  createdAt DateTime @default(now())
+  
+  @@map("api_logs")
+  @@index([userId])
+  @@index([createdAt])
+  @@index([endpoint])
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  userId    String?
+  ipAddress String
+  endpoint  String
+  count     Int      @default(1)
+  windowStart DateTime
+  
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("rate_limits")
+  @@index([userId, endpoint])
+  @@index([ipAddress, endpoint])
+  @@index([windowStart])
+}
+
+model ServiceStatus {
+  id          String   @id @default(cuid())
+  serviceName String   // auth, ads, account, etc.
+  status      String   // online, offline, degraded
+  responseTime Int?    // en ms
+  lastCheck   DateTime @default(now())
+  
+  @@map("service_status")
+  @@unique([serviceName])
+  @@index([serviceName])
+}
+
+model Email {
+  id            String   @id @default(cuid())
+  user          User     @relation(fields: [userId], references: [id])
+  userId        String
+
+  email         String   @unique
+  types         EmailType[]
+  verified      Boolean  @default(false)
+  addedAt       DateTime @default(now())
+  isLoginAllowed Boolean  @default(true)
+  verifiedAt    DateTime?
+  lastUsed      DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Phone {
+  id            String   @id @default(cuid())
+  user          User     @relation(fields: [userId], references: [id])
+  userId        String
+
+  phone         String   @unique
+  types         PhoneType[]
+  verified      Boolean  @default(false)
+  addedAt       DateTime @default(now())
+  verifiedAt    DateTime?
+  lastUsed      DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Address {
+  id          String   @id @default(cuid())
+  userId      String
+  type        AddressType @default(HOME) // HOME, WORK, OTHER
+  label       String?  // "Maison", "Bureau", "Chez Maman"
+  
+  
+  
+  // Métadonnées
+  isDefault   Boolean  @default(false)
+  isVerified  Boolean  @default(false)
+  
+  // Relations
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("addresses")
+  @@index([userId])
+  @@index([type])
+  @@index([isDefault])
+}
+
+model Otp {
+  id        String   @id @default(cuid())
+  userId    String
+  code      Int
+  type      OtpType  // pour différencier les types d'OTP
+  attempts  Int      @default(0)  // ✅ Ajouter pour suivre les tentatives
+  maxAttempts Int    @default(3)  // ✅ Ajouter pour limite de tentatives
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  usedAt    DateTime?
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId, type])
+  @@map("otps")
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String
+  action      String
+  description String?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model AdAudience {
+  id       String @id @default(uuid())
+  adId     String
+  userId   String
+
+  ad       Ad   @relation(fields: [adId], references: [id])
+  user     User   @relation(fields: [userId], references: [id])
+}
+
+model PushSubscription {
+  id         String   @id @default(cuid())
+  endpoint   String   @unique
+  p256dh     String
+  auth       String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model PushNotification {
+  id          String @id @default(uuid())
+  userId      String // destinataire
+  type        PushNotificationType // NEW_LISTING, NEW_FOLLOWER, COMMENT, etc.
+  payload     Json
+  read        Boolean @default(false)
+  createdAt   DateTime @default(now())
+  user        User @relation(fields:[userId], references:[id])
+  @@index([userId, read, createdAt])
+}
+
+model Wallet {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Solde et limites
+  balance     Decimal  @default(0) // Solde disponible
+  totalEarned Decimal  @default(0) // Total gagné (historique)
+  totalSpent  Decimal  @default(0) // Total dépensé (historique)
+  
+  // Sécurité
+  isActive    Boolean  @default(true)
+  pinCode     String?  // Code PIN hashé pour les transactions
+  
+  // Métadonnées
+  currency    String   @default("XOF")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  transactions Transaction[]
+  payoutMethods PayoutMethod[]
+  
+  @@map("wallets")
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  walletId    String
+  wallet      Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  
+  // Informations transaction
+  amount      Decimal
+  type        TransactionType // CREDIT, DEBIT, etc.
+  status      TransactionStatus @default(PENDING)
+  
+  // Contexte
+  description String
+  reference   String? // Référence externe (ID annonce, etc.)
+  metadata    Json?   // Données supplémentaires
+  
+  // Frais
+  feeAmount   Decimal @default(0)
+  netAmount   Decimal // amount - feeAmount
+  
+  // Timestamps
+  processedAt DateTime?
+  createdAt   DateTime @default(now())
+  
+  @@index([walletId])
+  @@index([type])
+  @@index([status])
+  @@index([createdAt])
+  @@map("transactions")
+}
+
+model PayoutMethod {
+  id          String   @id @default(cuid())
+  walletId    String
+  wallet      Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  
+  // Type de méthode
+  methodType  PayoutMethodType // BANK_TRANSFER, PAYPAL, etc.
+  isDefault   Boolean  @default(false)
+  
+  // Informations (chiffrées)
+  details     Json     // { bankName: "BNP", iban: "***", holderName: "John Doe" }
+  
+  // Vérification
+  isVerified  Boolean  @default(false)
+  verifiedAt  DateTime?
+  
+  createdAt   DateTime @default(now())
+  
+  @@unique([walletId, methodType])
+  @@map("payout_methods")
+}
+
+model SearchHistory {
+  id        String   @id @default(cuid())
+  query     String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("search_history")
+  @@index([userId])
+}
+
+model HelpSection {
+  id          String   @id @default(cuid())
+  slug        String   @unique // 'account', 'ads', 'beauty'
+  name        String
+  description String?
+  icon        String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  
+  // Relations
+  topics   HelpTopic[]
+  articles HelpArticle[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("help_sections")
+}
+
+model HelpTopic {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  
+  // Relations
+  sectionId   String
+  section     HelpSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  articles    HelpArticle[]
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("help_topics")
+}
+
+model HelpArticle {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  content     String
+  excerpt     String?
+  category    String?
+  isPublished Boolean  @default(true)
+  viewCount   Int      @default(0)
+  helpfulCount Int     @default(0)
+  notHelpfulCount Int  @default(0)
+  
+  // Relations
+  sectionId   String
+  section     HelpSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  topicId     String?
+  topic       HelpTopic?  @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  authorId    String?
+  // author      User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("help_articles")
+  @@index([sectionId])
+  @@index([topicId])
+  @@index([isPublished])
+}
+
+model VerificationToken {
+  id         String   @id @default(cuid())
+  identifier String   // L'email à vérifier
+  token      String   @unique
+  expires    DateTime
+  type       String   // EMAIL_VERIFICATION, PASSWORD_RESET, etc.
+  createdAt  DateTime @default(now())
+
+  @@index([identifier, type])
+  @@index([expires])
+}
+
+model MyActivity {
+  id        String   @id @default(cuid())
+  userId    String
+  
+  // Données essentielles (comme Google My Activity)
+  domain    String   // "localhost", "adscity.net"
+  pageTitle String   // "Check-up Sécurité | AdsCity"
+  pageUrl   String   // URL complète
+  pagePath  String   // "/security-checkup"
+  
+  // NOUVEAU : Informations techniques pour le modal
+  ipAddress   String?   // Adresse IP
+  userAgent   String?   // User Agent string
+  location    Json?     // { city: "Paris", country: "France", region: "Île-de-France" }
+  deviceInfo  Json?     // { browser: "Chrome", os: "Windows", device: "desktop" }
+  
+  // Métadonnées minimales
+  timestamp DateTime @default(now())
+  
+  // Relation
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Index pour les performances
+  @@index([userId, timestamp])
+  @@map("my_activities")
+}
+
+// ✅ Permissions granulaires
+model Permission {
+  id          String   @id @default(uuid())
+  name        String   @unique // "ads.moderate", "users.ban", "content.delete"
+  description String
+  category    String   // "ads", "users", "content", "system"
+  
+  users       User[]
+  
+  @@map("permissions")
+}
+
+// ✅ Équipes de modération
+model ModerationTeam {
+  id           String   @id @default(uuid())
+  name         String   // "Équipe Annonces", "Équipe Support"
+  slug         String   @unique
+  description  String?
+  color        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  
+  members      TeamMember[]
+  assignments  AdAssignment[]
+  categories   ModerationCategory[]
+  moderatedAds AdModeration[] @relation("TeamModerations")
+  
+  @@map("moderation_teams")
+}
+
+model TeamMember {
+  id        String         @id @default(uuid())
+  userId    String
+  teamId    String
+  role      TeamRole       @default(MEMBER)
+  joinedAt  DateTime       @default(now())
+  isActive  Boolean        @default(true)
+  
+  user      User           @relation(fields: [userId], references: [id])
+  team      ModerationTeam @relation(fields: [teamId], references: [id])
+  
+  @@unique([userId, teamId])
+  @@map("team_members")
+}
+
+model AdAssignment {
+  id           String   @id @default(uuid())
+  adId         String
+  teamId       String
+  assignedAt   DateTime @default(now())
+  assignedBy   String   // User ID
+  priority     PriorityLevel @default(MEDIUM)
+  dueDate      DateTime?
+  completedAt  DateTime?
+  
+  // Relations
+  ad          Ad             @relation(fields: [adId], references: [id])
+  team        ModerationTeam @relation(fields: [teamId], references: [id])
+  
+  @@unique([adId, teamId])
+  @@map("ad_assignments")
+}
+
+// ✅ Catégories de modération
+model ModerationCategory {
+  id          String   @id @default(uuid())
+  name        String   // "Annonces Immobilières", "Emplois", "Services"
+  slug        String   @unique
+  description String?
+  priority    Int      @default(1) // 1-5, 5 = haute priorité
+  teamId      String?
+  
+  team        ModerationTeam? @relation(fields: [teamId], references: [id])
+  ads         Ad[]
+  
+  @@map("moderation_categories")
+}
+
+// ✅ Table de modération des annonces
+model AdModeration {
+  id           String         @id @default(uuid())
+  adId         String
+  moderatorId  String?
+  status       ModerationStatus @default(PENDING)
+  priority     PriorityLevel   @default(MEDIUM)
+  assignedAt   DateTime?
+  moderatedAt  DateTime?
+  notes        String?
+  reason       String?        // Raison du rejet/approbation
+  appealStatus AppealStatus   @default(NONE)
+  
+  // Relations
+  ad          Ad             @relation(fields: [adId], references: [id])
+  moderator   User?          @relation(fields: [moderatorId], references: [id])
+  logs        ModerationLog[]
+  team        ModerationTeam? @relation("TeamModerations", fields: [teamId], references: [id])
+  teamId      String?
+  
+  @@unique([adId])
+  @@map("ad_moderations")
+}
+
+// ✅ Logs d'activité de modération
+model ModerationLog {
+  id           String   @id @default(uuid())
+  adModerationId String
+  moderatorId  String?
+  action       ModerationAction
+  details      String?
+  timestamp    DateTime @default(now())
+  
+  adModeration AdModeration @relation(fields: [adModerationId], references: [id])
+  moderator    User?        @relation(fields: [moderatorId], references: [id])
+  
+  @@map("moderation_logs")
+}
+
+// ✅ Rôles principaux de la plateforme
+enum UserRole {
+  USER
+  ADMIN
+  MODERATOR
+  SUPER_ADMIN
+}
+
+// ✅ Rôles spécifiques à la modération
+enum ModerationRole {
+  CONTENT_MODERATOR    // Modération contenu basique
+  AD_MODERATOR        // Spécialiste annonces
+  SUPPORT_MODERATOR   // Support et litiges
+  QUALITY_ASSURANCE   // Contrôle qualité
+  TEAM_LEAD          // Chef d'équipe
+  MODERATION_MANAGER // Responsable modération
+}
+
+enum TeamRole {
+  MEMBER      // Membre standard
+  LEAD        // Chef d'équipe
+  MANAGER     // Manager d'équipe
+}
+
+enum EmailType {
+  PRIMARY
+  RECOVERY
+  SECONDARY
+  CONTACT
+}
+
+enum PhoneType {
+  PRIMARY
+  RECOVERY
+  SECONDARY
+  CONTACT
+}
+
+enum AddressType {
+  HOME
+  WORK 
+  OTHER
+}
+
+enum OtpType {
+  EMAIL_VERIFICATION
+  SMS_VERIFICATION
+  PHONE_VERIFICATION
+  SECURITY_VERIFICATION
+  PASSWORD_RESET
+  TWO_FACTOR
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  DELETED
+}
+
+enum ReportReason {
+  INAPPROPRIATE_CONTENT
+  SPAM
+  SCAM
+  WRONG_CATEGORY
+  EXPIRED
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AdStatus {
+  PENDING    // En attente de modération
+  ACTIVE     // Publiée et active
+  INACTIVE   // Désactivée par l'utilisateur
+  EXPIRED    // Expirée
+  REJECTED   // Rejetée par la modération
+  DELETED    // Supprimée
+  APPROVED   // Approuvée
+}
+
+enum AdVisibility {
+  PUBLIC
+  PRIVATE
+  ONLY_FOLLOWERS
+}
+
+enum ShopStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  BANNED
+  VERIFIED
+}
+
+enum PushNotificationType {
+  NEW_FOLLOWER
+  NEW_LISTING
+  COMMENT
+}
+
+enum MetricType {
+  // Vues et impressions
+  IMPRESSION      // Apparition dans la liste
+  CARD_VIEW       // Vue de la carte dans la liste
+  DETAIL_VIEW     // Vue page détail
+  
+  // Interactions
+  CLICK           // Clic général
+  IMAGE_CLICK     // Clic sur image
+  TITLE_CLICK     // Clic sur titre
+  PRICE_CLICK     // Clic sur prix
+  LOCATION_CLICK  // Clic sur localisation
+  AVATAR_CLICK    // Clic sur avatar auteur
+  
+  // Engagement contenu
+  TIME_SPENT      // Temps passé
+  IMAGE_VIEW      // Vue d'image
+  IMAGE_ZOOM      // Zoom sur image
+  GALLERY_NAV     // Navigation galerie
+  DESCRIPTION_READ // Scroll dans la description
+  
+  // Actions sociales
+  LIKE
+  UNLIKE
+  SHARE
+  REPORT
+  CONTACT_CLICK   // Clic sur "Contacter"
+  
+  // Performance
+  PAGE_LOAD       // Chargement page
+  IMAGE_LOAD      // Chargement image
+}
+
+enum TransactionType {
+  DEPOSIT          // Dépôt d'argent
+  WITHDRAWAL       // Retrait
+  AD_PURCHASE      // Achat d'option annonce
+  FEATURED_AD      // Mise en avant
+  AD_SALE          // Vente d'un produit
+  REFUND           // Remboursement
+  AFFILIATE_EARN   // Commission affiliation
+  PENALTY          // Pénalité
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REFUNDED
+}
+
+enum PayoutMethodType {
+  BANK_TRANSFER
+  PAYPAL
+  CRYPTO_WALLET
+  MOBILE_MONEY
+}
+
+// ✅ Statuts de modération
+enum ModerationStatus {
+  PENDING           // En attente
+  UNDER_REVIEW      // En cours de modération
+  APPROVED          // Approuvé
+  REJECTED          // Rejeté
+  NEEDS_CHANGES     // Modifications demandées
+  SUSPENDED         // Suspendu
+  APPEAL_PENDING    // En appel
+}
+
+enum PriorityLevel {
+  LOW       // 24-48h
+  MEDIUM    // 12-24h
+  HIGH      // 6-12h
+  URGENT    // 2-6h
+  CRITICAL  // <2h
+}
+
+enum AppealStatus {
+  NONE
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum ModerationAction {
+  ASSIGNED
+  REVIEW_STARTED
+  APPROVED
+  REJECTED
+  SUSPENDED
+  CHANGES_REQUESTED
+  APPEALED
+  APPEAL_APPROVED
+  APPEAL_REJECTED
+  ESCALATED
+  COMMENT_ADDED
+}

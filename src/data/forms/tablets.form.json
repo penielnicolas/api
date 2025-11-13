@@ -1,0 +1,130 @@
+{
+    "slug": "tablets",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: iPad Pro 12.9 256 Go - Neuf",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "brand",
+            "label": "Marque",
+            "type": "text",
+            "required": true,
+            "options": []
+        },
+        {
+            "name": "model",
+            "label": "Modèle",
+            "type": "text",
+            "placeholder": "Ex: Galaxy S22 Ultra, iPhone 14",
+            "required": true
+        },
+        {
+            "name": "screenSize",
+            "label": "Taille écran",
+            "type": "select",
+            "required": true,
+            "options": [
+                "7 pouces",
+                "8 pouces",
+                "10 pouces",
+                "11 pouces",
+                "12 pouces et plus"
+            ]
+        },
+        {
+            "name": "storage",
+            "label": "Capacité de stockage",
+            "type": "select",
+            "required": true,
+            "options": [
+                "16 Go",
+                "32 Go",
+                "64 Go",
+                "128 Go",
+                "256 Go",
+                "512 Go",
+                "1 To"
+            ]
+        },
+        {
+            "name": "ram",
+            "label": "Mémoire RAM",
+            "type": "select",
+            "required": true,
+            "options": [
+                "2 Go",
+                "4 Go",
+                "6 Go",
+                "8 Go",
+                "12 Go"
+            ]
+        },
+        {
+            "name": "connectivity",
+            "label": "Connectivité",
+            "type": "select",
+            "required": true,
+            "options": [
+                "Wi-Fi uniquement",
+                "Wi-Fi + Cellulaire (4G/5G)"
+            ]
+        },
+        {
+            "name": "features",
+            "label": "Caractéristiques",
+            "type": "checkbox",
+            "required": false,
+            "options": [
+                "Compatible stylet (Apple Pencil, S Pen…)",
+                "Clavier inclus",
+                "Emplacement carte SIM",
+                "Caméra HD",
+                "Garantie disponible",
+                "Autre"
+            ]
+        },
+        {
+            "name": "condition",
+            "label": "État",
+            "type": "radio",
+            "required": true,
+            "options": [
+                "Neuf",
+                "Occasion",
+                "Reconditionné"
+            ]
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "placeholder": "Prix négociable",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix",
+            "type": "number",
+            "placeholder": "Ex: 25000",
+            "min": 0,
+            "required": true
+        },
+       {
+            "name": "description",
+            "label": "Description détaillée",
+            "type": "textarea",
+            "placeholder": "Ajoutez des détails : état de la batterie, accessoires inclus, garantie, performance, connectivité…",
+            "required": true
+        }
+    ]
+}
