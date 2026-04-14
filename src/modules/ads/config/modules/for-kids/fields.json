@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Pour les enfants"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",                  "required": true },
+    "description":          { "type": "textarea",  "label": "Description du produit",              "required": true },
+    "photos":               { "type": "images",    "label": "Photos du produit",                   "required": true, "max": 8 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                         "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable",                     "required": false },
+    "etat_produit":         { "type": "select",    "label": "État du produit",                     "required": true,  "options": ["Neuf (jamais utilisé)", "Comme neuf", "Très bon état", "Bon état", "État correct", "À restaurer"] },
+    "age_min_mois":         { "type": "number",    "label": "Âge minimum recommandé (mois)",       "required": false },
+    "age_max_mois":         { "type": "number",    "label": "Âge maximum recommandé (mois)",       "required": false },
+    "ville":                { "type": "select",    "label": "Ville de vente",                      "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / quartier",                  "required": false },
+    "livraison_possible":   { "type": "boolean",   "label": "Livraison possible",                  "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur",                      "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                           "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                            "required": false },
+
+    "type_vetement_enfant": { "type": "select",    "label": "Type de vêtement",                    "required": true,  "options": ["Body / Grenouillère", "Pyjama / Nuit", "T-shirt / Débardeur", "Chemise / Blouse", "Robe / Jupe", "Pantalon / Short", "Salopette / Combinaison", "Pull / Gilet", "Veste / Manteau", "Costume / Cérémonie", "Tenue traditionnelle (bazin, pagne)", "Lot (plusieurs pièces)", "Autre"] },
+    "taille_vetement":      { "type": "select",    "label": "Taille (âge / hauteur)",              "required": true,  "options": ["Naissance (0-3 mois)", "3-6 mois", "6-9 mois", "9-12 mois", "12-18 mois", "18-24 mois", "2 ans", "3 ans", "4 ans", "5 ans", "6 ans", "7 ans", "8 ans", "9 ans", "10 ans", "11 ans", "12 ans", "13-14 ans", "Adulte XS"] },
+    "genre_vetement":       { "type": "select",    "label": "Genre",                               "required": false, "options": ["Garçon", "Fille", "Mixte / Unisexe"] },
+    "matiere_vetement":     { "type": "select",    "label": "Matière",                             "required": false, "options": ["Coton", "Polyester", "Jean", "Laine", "Bazin / Pagne", "Dentelle", "Autre"] },
+    "couleur_vetement":     { "type": "text",      "label": "Couleur / motif",                     "required": false },
+    "marque_vetement":      { "type": "text",      "label": "Marque",                              "required": false },
+
+    "type_chaussure":       { "type": "select",    "label": "Type de chaussure",                   "required": true,  "options": ["Basket / Sneakers", "Sandales / Tongs", "Mocassins / Chaussures habillées", "Bottines / Bottes", "Chaussons d'intérieur", "Babies (premiers pas)", "Lot (plusieurs paires)", "Autre"] },
+    "pointure_chaussure":   { "type": "text",      "label": "Pointure (EU / taille)",              "required": true },
+    "marque_chaussure":     { "type": "text",      "label": "Marque",                              "required": false },
+
+    "type_jouet":           { "type": "select",    "label": "Type de jouet",                       "required": true,  "options": ["Poupée / Peluche", "Voiture / Véhicule", "Jeu de construction (Lego, etc.)", "Figurine / Personnage", "Jeu d'imitation (dînette, docteur)", "Puzzle", "Jeu d'extérieur (toboggan, balançoire)", "Jouet électronique / télécommandé", "Jouet musical", "Jouet à tirer / pousser", "Bain / Plage", "Lot de jouets", "Autre"] },
+    "marque_jouet":         { "type": "text",      "label": "Marque",                              "required": false },
+    "piles_incluses":       { "type": "boolean",   "label": "Piles incluses",                      "required": false },
+    "notice_incluse":       { "type": "boolean",   "label": "Notice d'utilisation incluse",        "required": false },
+
+    "type_educatif":        { "type": "select",    "label": "Type de jeu éducatif",                "required": true,  "options": ["Cahier d'activités / Coloriage", "Jeu d'éveil (dès 0-12 mois)", "Jeu d'apprentissage (chiffres, lettres)", "Jeu de société éducatif", "Tableau magnétique / Ardoise", "Carte du monde / Géographie", "Science / Expériences", "Montessori / Waldorf", "Langues (anglais, etc.)", "Informatique / Codage enfant", "Autre"] },
+    "matiere_educative":    { "type": "select",    "label": "Matière / support",                   "required": false, "options": ["Carton", "Bois", "Plastique", "Magnétique", "Papier", "Autre"] },
+
+    "type_puericulture":    { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Porte-bébé / Écharpe", "Bavoir", "Baignoire bébé", "Chauffe-biberon / Stérilisateur", "Babyphone / Moniteur", "Veilleuse / Lumière nuit", "Tapis d'éveil", "Transat / Balancelle", "Youpala / Trotteur", "Chancelière / Gigoteuse", "Laisse / Harnais enfant", "Autre"] },
+    "marque_puericulture":  { "type": "text",      "label": "Marque",                              "required": false },
+
+    "type_meuble_enfant_ici": { "type": "select",  "label": "Type de meuble",                      "required": true,  "options": ["Lit bébé (à barreaux)", "Lit enfant (évolutif)", "Lit superposé", "Commode / Table à langer", "Armoire enfant", "Bureau enfant", "Chaise / Fauteuil enfant", "Table de jeu / activité", "Étagère / Bibliothèque", "Berceau", "Tour d'observation / Montessori", "Autre"] },
+    "matiere_meuble_enfant_ici": { "type": "select", "label": "Matière",                          "required": false, "options": ["Bois massif", "MDF / Panneaux", "Plastique", "Métal", "Autre"] },
+    "normes_securite_meuble": { "type": "boolean", "label": "Aux normes de sécurité (NF, CE)",    "required": false },
+    "transformable_meuble": { "type": "boolean",   "label": "Meuble évolutif / transformable",     "required": false },
+
+    "type_fourniture":      { "type": "select",    "label": "Type de fourniture",                  "required": true,  "options": ["Cahier / Bloc notes", "Stylo / Crayon / Gomme", "Feutre / Surligneur", "Règle / Compas / Équerre", "Ardoise / Tableau blanc", "Calculatrice", "Classeur / Pochettes", "Trousse", "Lot de fournitures", "Autre"] },
+    "marque_fourniture":    { "type": "text",      "label": "Marque",                              "required": false },
+    "lot_quantite":         { "type": "number",    "label": "Quantité (si lot)",                   "required": false },
+
+    "type_cartable":        { "type": "select",    "label": "Type de sac / cartable",              "required": true,  "options": ["Cartable à roulettes", "Sac à dos scolaire", "Sac banane / Pochette", "Sac de sport", "Trousse (voir fournitures)", "Lot", "Autre"] },
+    "personnage_cartable":  { "type": "text",      "label": "Personnage / thème (Spider-Man, Reine des Neiges, etc.)", "required": false },
+
+    "type_livre":           { "type": "select",    "label": "Type de livre",                       "required": true,  "options": ["Album illustré (0-3 ans)", "Histoire / Conte", "Roman enfant (7-12 ans)", "Documentaire / Encyclopédie", "Coloriage / Autocollants", "Livre d'activités", "Bande dessinée / Manga", "Livre en anglais / bilingue", "Manuel scolaire", "Livre religieux", "Lot de livres", "Autre"] },
+    "langue_livre":         { "type": "select",    "label": "Langue",                              "required": false, "options": ["Français", "Anglais", "Bilingue (FR/EN)", "Autre"] },
+    "auteur_livre":         { "type": "text",      "label": "Auteur / collection",                 "required": false },
+
+    "type_poussette":       { "type": "select",    "label": "Type de poussette",                   "required": true,  "options": ["Poussette classique", "Poussette canne (compacte)", "Poussette duo (2 places)", "Poussette trio (avec nacelle)", "Poussette jogging", "Accessoire (pluie, moustiquaire, etc.)", "Porte-bébé dorsal", "Harnais de marche", "Autre"] },
+    "marque_poussette":     { "type": "text",      "label": "Marque",                              "required": false },
+    "reclinable":           { "type": "boolean",   "label": "Dossier inclinable",                  "required": false },
+    "capote_pluie_incluse": { "type": "boolean",   "label": "Capote / bâche pluie incluse",         "required": false },
+    "moustiquaire_incluse": { "type": "boolean",   "label": "Moustiquaire incluse",                "required": false },
+
+    "type_biberon":         { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Biberon", "Tétine / Sucette", "Chauffe-biberon", "Stérilisateur", "Lait en poudre (boîte)", "Petit pot / Compote", "Bavoir (voir puériculture)", "Gobelet / Verre transition", "Tire-lait", "Autre"] },
+    "matiere_biberon":      { "type": "select",    "label": "Matière",                             "required": false, "options": ["Verre", "Plastique sans BPA", "Silicone", "Inox"] },
+    "contenance_ml":        { "type": "number",    "label": "Contenance (ml)",                     "required": false },
+    "lot_biberons":         { "type": "number",    "label": "Nombre de biberons (si lot)",         "required": false },
+
+    "type_couche":          { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Couche (lot)", "Lingette (lot)", "Crème change / Liniment", "Couche lavable (lot)", "Alèse / Protège-matelas", "Lot mixte (couches + lingettes)", "Autre"] },
+    "taille_couche":        { "type": "select",    "label": "Taille / Poids",                      "required": false, "options": ["Newborn (jusqu'à 5 kg)", "Taille 2 (3-6 kg)", "Taille 3 (4-9 kg)", "Taille 4 (7-18 kg)", "Taille 5 (11-25 kg)", "Taille 6 (+15 kg)", "Lot taille mélangée"] },
+    "nombre_couches":       { "type": "number",    "label": "Nombre de couches (si lot)",          "required": false },
+    "marque_couche":        { "type": "select",    "label": "Marque",                              "required": false, "options": ["Pampers", "Bambo", "Huggies", "Love & Green", "Marque distributeur", "Autre"] }
+  }
+}

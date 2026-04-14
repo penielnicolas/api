@@ -217,7 +217,7 @@
             "name": "features",
             "label": "Options & équipements",
             "type": "checkbox",
-            "required": false,
+            "required": true,
             "options": [
                 "Climatisation",
                 "ABS",
@@ -237,7 +237,7 @@
             "name": "documents",
             "label": "Documents disponibles",
             "type": "checkbox",
-            "required": false,
+            "required": true,
             "options": [
                 "Carte grise",
                 "Assurance",
@@ -265,7 +265,6 @@
             "type": "select",
             "options": [
                 "Fixe",
-                "Enchères",
                 "Négociable",
                 "À partir de"
             ],

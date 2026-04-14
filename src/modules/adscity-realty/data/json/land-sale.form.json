@@ -1,0 +1,95 @@
+{
+    "slug": "land-sale",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Terrain 600 m² à vendre – Bingerville Akandjé",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "surface",
+            "label": "Superficie (m²)",
+            "type": "number",
+            "min": 100,
+            "required": true
+        },
+        {
+            "name": "landType",
+            "label": "Type de terrain",
+            "type": "select",
+            "options": [
+                "Lotissement approuvé",
+                "Lotissement en cours",
+                "Hors lotissement",
+                "Terrain villageois"
+            ],
+            "required": true
+        },
+        {
+            "name": "usage",
+            "label": "Usage autorisé",
+            "type": "select",
+            "options": [
+                "Habitation",
+                "Commercial",
+                "Industriel",
+                "Mixte"
+            ],
+            "required": true
+        },
+        {
+            "name": "access",
+            "label": "Accès et viabilisation",
+            "type": "checkbox",
+            "options": [
+                "Accès goudronné",
+                "Piste praticable",
+                "Eau disponible",
+                "Électricité disponible"
+            ],
+            "required": false
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix de vente",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "legalDocuments",
+            "label": "Documents disponibles",
+            "type": "checkbox",
+            "options": [
+                "ACD",
+                "Titre foncier",
+                "Arrêté de concession",
+                "Attestation villageoise",
+                "Lettre d’attribution"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description du terrain",
+            "type": "textarea",
+            "placeholder": "Décrivez l’emplacement, l’accès, le lotissement, les documents…",
+            "required": true,
+            "minLength": 120
+        }
+    ]
+}

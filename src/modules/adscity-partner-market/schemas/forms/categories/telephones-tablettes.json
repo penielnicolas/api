@@ -1,0 +1,385 @@
+{
+    "category": "telephones-tablettes",
+    "groups": [
+        {
+            "group": "specifications",
+            "title": "Spécifications techniques",
+            "fields": [
+                {
+                    "key": "product_type",
+                    "type": "radio",
+                    "label": "Type de produit",
+                    "required": true,
+                    "options": [
+                        {
+                            "value": "smartphone",
+                            "label": "Smartphone"
+                        },
+                        {
+                            "value": "tablette",
+                            "label": "Tablette"
+                        },
+                        {
+                            "value": "accessory",
+                            "label": "Accessoire"
+                        },
+                        {
+                            "value": "other",
+                            "label": "Autre"
+                        }
+                    ]
+                },
+                {
+                    "key": "brand",
+                    "type": "select",
+                    "label": "Marque",
+                    "required": true,
+                    "options": [
+                        {
+                            "value": "apple",
+                            "label": "Apple"
+                        },
+                        {
+                            "value": "samsung",
+                            "label": "Samsung"
+                        },
+                        {
+                            "value": "xiaomi",
+                            "label": "Xiaomi"
+                        },
+                        {
+                            "value": "huawei",
+                            "label": "Huawei"
+                        },
+                        {
+                            "value": "oppo",
+                            "label": "Oppo"
+                        },
+                        {
+                            "value": "vivo",
+                            "label": "Vivo"
+                        },
+                        {
+                            "value": "tecno",
+                            "label": "Tecno"
+                        },
+                        {
+                            "value": "infinix",
+                            "label": "Infinix"
+                        },
+                        {
+                            "value": "itel",
+                            "label": "Itel"
+                        },
+                        {
+                            "value": "nokia",
+                            "label": "Nokia"
+                        },
+                        {
+                            "value": "motorola",
+                            "label": "Motorola"
+                        },
+                        {
+                            "value": "oneplus",
+                            "label": "OnePlus"
+                        },
+                        {
+                            "value": "other",
+                            "label": "Autre marque"
+                        }
+                    ]
+                },
+                {
+                    "key": "model",
+                    "type": "text",
+                    "label": "Modèle",
+                    "required": true,
+                    "placeholder": "Ex: iPhone 15 Pro Max, Galaxy S24 Ultra"
+                },
+                {
+                    "key": "condition",
+                    "type": "radio",
+                    "label": "État",
+                    "required": true,
+                    "options": [
+                        {
+                            "value": "new",
+                            "label": "Neuf (scellé)"
+                        },
+                        {
+                            "value": "refurbished",
+                            "label": "Reconditionné"
+                        },
+                        {
+                            "value": "used_excellent",
+                            "label": "Occasion - Excellent état"
+                        },
+                        {
+                            "value": "used_good",
+                            "label": "Occasion - Bon état"
+                        },
+                        {
+                            "value": "used_fair",
+                            "label": "Occasion - État moyen"
+                        }
+                    ]
+                },
+                {
+                    "key": "storage",
+                    "type": "select",
+                    "label": "Stockage",
+                    "options": [
+                        {
+                            "value": "8",
+                            "label": "8 Go"
+                        },
+                        {
+                            "value": "16",
+                            "label": "16 Go"
+                        },
+                        {
+                            "value": "32",
+                            "label": "32 Go"
+                        },
+                        {
+                            "value": "64",
+                            "label": "64 Go"
+                        },
+                        {
+                            "value": "128",
+                            "label": "128 Go"
+                        },
+                        {
+                            "value": "256",
+                            "label": "256 Go"
+                        },
+                        {
+                            "value": "512",
+                            "label": "512 Go"
+                        },
+                        {
+                            "value": "1024",
+                            "label": "1 To"
+                        },
+                        {
+                            "value": "2048",
+                            "label": "2 To"
+                        }
+                    ]
+                },
+                {
+                    "key": "ram",
+                    "type": "select",
+                    "label": "Mémoire RAM",
+                    "options": [
+                        {
+                            "value": "2",
+                            "label": "2 Go"
+                        },
+                        {
+                            "value": "3",
+                            "label": "3 Go"
+                        },
+                        {
+                            "value": "4",
+                            "label": "4 Go"
+                        },
+                        {
+                            "value": "6",
+                            "label": "6 Go"
+                        },
+                        {
+                            "value": "8",
+                            "label": "8 Go"
+                        },
+                        {
+                            "value": "12",
+                            "label": "12 Go"
+                        },
+                        {
+                            "value": "16",
+                            "label": "16 Go"
+                        },
+                        {
+                            "value": "18",
+                            "label": "18 Go"
+                        }
+                    ]
+                },
+                {
+                    "key": "color",
+                    "type": "text",
+                    "label": "Couleur",
+                    "placeholder": "Ex: Noir Titane, Bleu, Blanc"
+                },
+                {
+                    "key": "screen_size",
+                    "type": "number",
+                    "label": "Taille d'écran (pouces)",
+                    "step": 0.1,
+                    "min": 1,
+                    "max": 20,
+                    "suffix": "pouces"
+                },
+                {
+                    "key": "operating_system",
+                    "type": "select",
+                    "label": "Système d'exploitation",
+                    "options": [
+                        {
+                            "value": "ios",
+                            "label": "iOS"
+                        },
+                        {
+                            "value": "android",
+                            "label": "Android"
+                        },
+                        {
+                            "value": "harmonyos",
+                            "label": "HarmonyOS"
+                        },
+                        {
+                            "value": "other",
+                            "label": "Autre"
+                        }
+                    ]
+                },
+                {
+                    "key": "battery_health",
+                    "type": "select",
+                    "label": "État de la batterie",
+                    "options": [
+                        {
+                            "value": "excellent",
+                            "label": "Excellent (>90%)"
+                        },
+                        {
+                            "value": "good",
+                            "label": "Bon (70-90%)"
+                        },
+                        {
+                            "value": "average",
+                            "label": "Moyen (50-70%)"
+                        },
+                        {
+                            "value": "poor",
+                            "label": "Faible (<50%)"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "group": "connectivity",
+            "title": "Connectivité & Réseau",
+            "fields": [
+                {
+                    "key": "network_type",
+                    "type": "checkbox",
+                    "label": "Réseaux supportés",
+                    "options": [
+                        {
+                            "value": "2g",
+                            "label": "2G"
+                        },
+                        {
+                            "value": "3g",
+                            "label": "3G"
+                        },
+                        {
+                            "value": "4g",
+                            "label": "4G"
+                        },
+                        {
+                            "value": "5g",
+                            "label": "5G"
+                        }
+                    ]
+                },
+                {
+                    "key": "dual_sim",
+                    "type": "boolean",
+                    "label": "Double SIM",
+                    "default": false
+                },
+                {
+                    "key": "wifi",
+                    "type": "boolean",
+                    "label": "Wi-Fi",
+                    "default": true
+                },
+                {
+                    "key": "bluetooth",
+                    "type": "boolean",
+                    "label": "Bluetooth",
+                    "default": true
+                },
+                {
+                    "key": "nfc",
+                    "type": "boolean",
+                    "label": "NFC",
+                    "default": false
+                },
+                {
+                    "key": "gps",
+                    "type": "boolean",
+                    "label": "GPS",
+                    "default": true
+                }
+            ]
+        },
+        {
+            "group": "accessories",
+            "title": "Accessoires inclus",
+            "fields": [
+                {
+                    "key": "included_accessories",
+                    "type": "checkbox",
+                    "label": "Accessoires fournis avec le produit",
+                    "options": [
+                        {
+                            "value": "charger",
+                            "label": "Chargeur"
+                        },
+                        {
+                            "value": "cable",
+                            "label": "Câble de charge"
+                        },
+                        {
+                            "value": "earphones",
+                            "label": "Écouteurs"
+                        },
+                        {
+                            "value": "box",
+                            "label": "Boîte d'origine"
+                        },
+                        {
+                            "value": "manual",
+                            "label": "Manuel d'utilisation"
+                        },
+                        {
+                            "value": "screen_protector",
+                            "label": "Protection écran"
+                        },
+                        {
+                            "value": "case",
+                            "label": "Coque/Étui"
+                        },
+                        {
+                            "value": "other",
+                            "label": "Autres accessoires"
+                        }
+                    ]
+                },
+                {
+                    "key": "accessories_details",
+                    "type": "textarea",
+                    "label": "Détails sur les accessoires",
+                    "required": false,
+                    "rows": 3,
+                    "placeholder": "Précisez les accessoires, leur état, et toute information supplémentaire"
+                }
+            ]
+        }
+    ]
+}

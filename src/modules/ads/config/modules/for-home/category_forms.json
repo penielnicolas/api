@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Pour la maison"
+  },
+
+  "category_forms": [
+    {
+      "slug": "furniture-decoration",
+      "label": "Mobilier et décoration",
+      "form_groups": ["fg_base_maison", "fg_mobilier", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "children-furniture",
+      "label": "Meubles pour enfants",
+      "form_groups": ["fg_base_maison", "fg_meuble_enfant", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "kitchens",
+      "label": "Cuisines (électroménager et ustensiles)",
+      "form_groups": ["fg_base_maison", "fg_cuisine", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "textiles-fabrics-carpets",
+      "label": "Textiles, tissus et tapis",
+      "form_groups": ["fg_base_maison", "fg_textile", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "dishes-kitchen-products",
+      "label": "Vaisselle et produits de cuisine",
+      "form_groups": ["fg_base_maison", "fg_vaisselle", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "plants",
+      "label": "Plantes (naturelles et artificielles)",
+      "form_groups": ["fg_base_maison", "fg_plante", "fg_localisation_vente", "fg_contact_vente"]
+    }
+  ]
+}

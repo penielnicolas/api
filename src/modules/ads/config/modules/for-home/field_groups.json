@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Pour la maison"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_base_maison",
+      "label": "Informations générales",
+      "fields": ["titre_annonce", "description", "prix", "prix_negociable", "etat_produit"]
+    },
+    {
+      "id": "fg_localisation_vente",
+      "label": "Lieu de vente",
+      "fields": ["livraison_possible"]
+    },
+    {
+      "id": "fg_mobilier",
+      "label": "Détails mobilier",
+      "fields": ["type_meuble", "matiere_meuble", "couleur_meuble", "dimensions_meuble", "style_meuble", "materiau_local"]
+    },
+    {
+      "id": "fg_meuble_enfant",
+      "label": "Détails meuble enfant",
+      "fields": ["type_meuble_enfant", "age_enfant", "matiere_meuble_enfant", "normes_securite", "transformable"]
+    },
+    {
+      "id": "fg_cuisine",
+      "label": "Détails cuisine / électroménager",
+      "fields": ["type_cuisine", "sous_type_electro", "sous_type_petit_electro", "marque_cuisine", "energie_cuisine", "materiau_cuisine"]
+    },
+    {
+      "id": "fg_textile",
+      "label": "Détails textile / tapis",
+      "fields": ["type_textile", "matiere_textile", "dimensions_textile", "couleur_textile", "tissu_local"]
+    },
+    {
+      "id": "fg_vaisselle",
+      "label": "Détails vaisselle",
+      "fields": ["type_vaisselle", "matiere_vaisselle", "nombre_pieces", "lot_complet"]
+    },
+    {
+      "id": "fg_plante",
+      "label": "Détails plantes",
+      "fields": ["type_plante", "nom_plante", "hauteur_plante", "pot_inclus", "materiau_pot", "exterieur_soleil", "entretien_facile", "plante_locale"]
+    }
+  ]
+}

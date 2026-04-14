@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Services"
+  },
+
+  "category_forms": [
+    {
+      "slug": "transportation-and-delivery",
+      "label": "Transport & expédition",
+      "form_groups": ["fg_service_base", "fg_transport", "fg_contact_service"]
+    },
+    {
+      "slug": "renovation-and-finishing",
+      "label": "Rénovation & finition",
+      "form_groups": ["fg_service_base", "fg_renovation", "fg_contact_service"]
+    },
+    {
+      "slug": "repair-and-maintenance",
+      "label": "Réparation & entretien",
+      "note": "intervention_urgente mis en avant côté UI — critère clé pour les clients",
+      "form_groups": ["fg_service_base", "fg_reparation", "fg_contact_service"]
+    },
+    {
+      "slug": "cleaning",
+      "label": "Nettoyage",
+      "form_groups": ["fg_service_base", "fg_nettoyage", "fg_contact_service"]
+    },
+    {
+      "slug": "beauty",
+      "label": "Beauté",
+      "note": "lieu_prestation détermine si deplacement s'affiche côté UI",
+      "form_groups": ["fg_service_base", "fg_beaute", "fg_contact_service"]
+    },
+    {
+      "slug": "construction",
+      "label": "Construction",
+      "note": "agrement_btp et reference_chantiers à afficher en badges de confiance côté UI",
+      "form_groups": ["fg_service_base", "fg_construction", "fg_contact_service"]
+    },
+    {
+      "slug": "business-services",
+      "label": "Services aux entreprises",
+      "form_groups": ["fg_service_base", "fg_service_biz", "fg_contact_service"]
+    },
+    {
+      "slug": "training-courses-tutors",
+      "label": "Formation, cours & répétiteurs",
+      "note": "prix_heure remplace prix dans fg_service_base — affichage adapté côté UI",
+      "form_groups": ["fg_service_base", "fg_formation_cours", "fg_contact_service"]
+    },
+    {
+      "slug": "equipment-installation",
+      "label": "Installation d'équipements",
+      "note": "certification_install affiché en badge de confiance côté UI",
+      "form_groups": ["fg_service_base", "fg_installation", "fg_contact_service"]
+    }
+  ]
+}

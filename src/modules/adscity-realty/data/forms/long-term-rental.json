@@ -1,0 +1,54 @@
+{
+    "_meta": {
+        "postType": "long-term-rental",
+        "country": "CI",
+        "version": "1.0"
+    },
+    "apartment": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ],
+    "house": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ],
+    "studio": [
+        "common",
+        "pricing",
+        "rooms",
+        "amenities"
+    ],
+    "room": [
+        "common",
+        "pricing",
+        "rooms",
+        "amenities"
+    ],
+    "office": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ],
+    "shop": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ],
+    "warehouse": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ]
+}

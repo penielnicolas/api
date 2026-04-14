@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Immobilier"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",     "label": "Titre de l'annonce",           "required": true },
+    "transaction":          { "type": "select",   "label": "Type de transaction",           "required": true,  "options": ["Vente", "Location", "Location courte durée", "Colocation"] },
+    "prix":                 { "type": "number",   "label": "Prix (FCFA)",                   "required": true },
+    "prix_negociable":      { "type": "boolean",  "label": "Prix négociable",               "required": false },
+    "photos":               { "type": "images",   "label": "Photos",                        "required": true,  "max": 15 },
+    "description":          { "type": "textarea", "label": "Description",                   "required": false },
+    "contact_nom":          { "type": "text",     "label": "Nom du propriétaire / Agent",   "required": true },
+    "contact_tel":          { "type": "phone",    "label": "Téléphone",                     "required": true },
+    "whatsapp":             { "type": "phone",    "label": "WhatsApp",                      "required": false },
+    "type_vendeur":         { "type": "select",   "label": "Vous êtes",                     "required": true,  "options": ["Propriétaire", "Agent immobilier", "Promoteur"] },
+
+    "ville":                { "type": "select",   "label": "Ville",                         "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",     "label": "Commune / Quartier",            "required": true },
+    "adresse":              { "type": "text",     "label": "Adresse",                       "required": false },
+    "proche_transport":     { "type": "boolean",  "label": "Proche transport commun",       "required": false },
+    "proche_ecole":         { "type": "boolean",  "label": "Proche école",                  "required": false },
+    "proche_marche":        { "type": "boolean",  "label": "Proche marché / commerce",      "required": false },
+
+    "surface_habitable":    { "type": "number",   "label": "Surface habitable (m²)",        "required": true },
+    "nb_pieces":            { "type": "select",   "label": "Nombre de pièces",              "required": true,  "options": ["Studio / 1 pièce", "2 pièces", "3 pièces", "4 pièces", "5 pièces", "6 pièces et plus"] },
+    "nb_chambres":          { "type": "number",   "label": "Nombre de chambres",            "required": true },
+    "nb_salles_bain":       { "type": "number",   "label": "Nombre de salles de bain",      "required": false },
+    "nb_toilettes":         { "type": "number",   "label": "Nombre de toilettes",           "required": false },
+    "etage":                { "type": "number",   "label": "Étage",                         "required": false },
+    "nb_etages_total":      { "type": "number",   "label": "Nombre d'étages (total)",       "required": false },
+    "type_residence":       { "type": "select",   "label": "Type de résidence",             "required": false, "options": ["Résidence gardée", "Cité fermée", "Immeuble", "Maison individuelle", "Cour commune"] },
+
+    "climatisation":        { "type": "boolean",  "label": "Climatisation",                 "required": false },
+    "eau_courante":         { "type": "boolean",  "label": "Eau courante (SODECI)",         "required": true },
+    "electricite":          { "type": "boolean",  "label": "Électricité (CIE)",             "required": true },
+    "groupe_electrogene":   { "type": "boolean",  "label": "Groupe électrogène",            "required": false },
+    "citerne_eau":          { "type": "boolean",  "label": "Citerne / Château d'eau",       "required": false },
+    "internet_fibre":       { "type": "boolean",  "label": "Internet / Fibre optique",      "required": false },
+    "gardien":              { "type": "boolean",  "label": "Gardien / Vigile",              "required": false },
+    "parking":              { "type": "boolean",  "label": "Parking / Garage",              "required": false },
+    "piscine":              { "type": "boolean",  "label": "Piscine",                       "required": false },
+    "jardin":               { "type": "boolean",  "label": "Jardin / Cour",                 "required": false },
+    "balcon_terrasse":      { "type": "boolean",  "label": "Balcon / Terrasse",             "required": false },
+    "ascenseur":            { "type": "boolean",  "label": "Ascenseur",                     "required": false },
+    "cuisine_equipee":      { "type": "boolean",  "label": "Cuisine équipée",               "required": false },
+
+    "meuble":               { "type": "boolean",  "label": "Meublé",                        "required": true },
+    "linge_inclus":         { "type": "boolean",  "label": "Linge de maison inclus",        "required": false },
+    "wifi_inclus":          { "type": "boolean",  "label": "Wifi inclus",                   "required": false },
+    "menage_inclus":        { "type": "boolean",  "label": "Ménage inclus",                 "required": false },
+    "prix_nuit":            { "type": "number",   "label": "Prix / nuit (FCFA)",            "required": false },
+    "prix_semaine":         { "type": "number",   "label": "Prix / semaine (FCFA)",         "required": false },
+    "caution":              { "type": "number",   "label": "Caution (FCFA)",                "required": false },
+    "sejour_min":           { "type": "number",   "label": "Séjour minimum (nuits)",        "required": false },
+    "disponibilite":        { "type": "date",     "label": "Disponible à partir du",        "required": false },
+    "capacite_personnes":   { "type": "number",   "label": "Capacité (personnes)",          "required": false },
+
+    "surface_totale":       { "type": "number",   "label": "Surface totale (m²)",           "required": true },
+    "titre_foncier":        { "type": "boolean",  "label": "Titre foncier disponible",      "required": true },
+    "type_document":        { "type": "select",   "label": "Type de document",              "required": true,  "options": ["Titre foncier (TF)", "Arrêté de concession définitive (ACD)", "Arrêté de concession provisoire (ACP)", "Lettre d'attribution", "Convention de vente"] },
+    "lotissement":          { "type": "boolean",  "label": "Terrain loti",                  "required": false },
+    "viabilise":            { "type": "boolean",  "label": "Terrain viabilisé",             "required": false },
+    "bornage":              { "type": "boolean",  "label": "Bornage effectué",              "required": false },
+    "acces_piste":          { "type": "boolean",  "label": "Accès par piste",               "required": false },
+
+    "surface_agricole":     { "type": "number",   "label": "Superficie (hectares)",         "required": true },
+    "type_culture":         { "type": "select",   "label": "Type de culture / usage",       "required": false, "options": ["Cacao", "Café", "Hévéa", "Palmier à huile", "Maraîchage", "Ananas", "Banane", "Polyculture", "Vierge / à défricher"] },
+    "source_eau_agricole":  { "type": "select",   "label": "Source d'eau",                  "required": false, "options": ["Cours d'eau / rivière", "Forage / Puits", "Pluie uniquement", "Réseau SODECI"] },
+    "mise_en_valeur":       { "type": "boolean",  "label": "Déjà mise en valeur",           "required": false },
+    "titre_foncier_agri":   { "type": "boolean",  "label": "Titre foncier disponible",      "required": true },
+
+    "surface_commerciale":  { "type": "number",   "label": "Surface (m²)",                  "required": true },
+    "type_local":           { "type": "select",   "label": "Type de local",                 "required": true,  "options": ["Bureau", "Boutique", "Showroom", "Restaurant / Bar", "Entrepôt", "Kiosque", "Espace coworking", "Immeuble de bureau"] },
+    "nb_bureaux":           { "type": "number",   "label": "Nombre de bureaux",             "required": false },
+    "salle_reunion":        { "type": "boolean",  "label": "Salle de réunion",              "required": false },
+    "vitrine":              { "type": "boolean",  "label": "Vitrine sur rue",               "required": false },
+    "zone_activite":        { "type": "select",   "label": "Zone d'activité",               "required": false, "options": ["Zone industrielle", "Centre commercial", "Rue commerçante", "Zone résidentielle", "Zone portuaire"] },
+
+    "nb_logements":         { "type": "number",   "label": "Nombre de logements",           "required": true },
+    "nb_niveaux":           { "type": "number",   "label": "Nombre de niveaux",             "required": true },
+    "taux_occupation":      { "type": "number",   "label": "Taux d'occupation (%)",         "required": false },
+    "revenu_locatif":       { "type": "number",   "label": "Revenu locatif mensuel (FCFA)", "required": false },
+    "surface_immeuble":     { "type": "number",   "label": "Surface totale (m²)",           "required": true },
+    "ascenseur_immeuble":   { "type": "boolean",  "label": "Ascenseur",                     "required": false },
+    "gardiennage":          { "type": "boolean",  "label": "Gardiennage",                   "required": false },
+
+    "programme":            { "type": "text",     "label": "Nom du programme",              "required": false },
+    "organisme":            { "type": "select",   "label": "Organisme",                     "required": false, "options": ["SICOGI", "SIR", "GESTOCI", "Autre organisme public", "Promoteur privé agréé"] },
+    "aide_etat":            { "type": "boolean",  "label": "Aide de l'État disponible",     "required": false },
+    "conditions_acces":     { "type": "textarea", "label": "Conditions d'accès",            "required": false }
+  }
+}

@@ -1,0 +1,40 @@
+{
+    "id": "rooms",
+    "label": "Pièces",
+    "fields": [
+        {
+            "name": "rooms",
+            "type": "number",
+            "label": "Nombre de pièces",
+            "placeholder": "Ex: 3",
+            "required": true,
+            "min": 1,
+            "max": 20
+        },
+        {
+            "name": "bedrooms",
+            "type": "number",
+            "label": "Chambres",
+            "placeholder": "Ex: 3",
+            "required": true,
+            "min": 0,
+            "max": 10
+        },
+        {
+            "name": "bathrooms",
+            "type": "number",
+            "label": "Salles de bain",
+            "placeholder": "Ex: 2",
+            "min": 0,
+            "max": 10
+        },
+        {
+            "name": "toilets",
+            "type": "number",
+            "label": "Toilettes",
+            "placeholder": "Ex: 2",
+            "min": 0,
+            "max": 10
+        }
+    ]
+}

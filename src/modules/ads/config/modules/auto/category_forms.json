@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Automobile"
+  },
+  "category_forms": [
+    {
+      "slug": "used-cars",
+      "label": "Voitures d'occasion",
+      "note": "etat forcé à Occasion côté UI",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_motorisation",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "new-cars",
+      "label": "Voitures neuves",
+      "note": "etat forcé à Neuf côté UI",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_motorisation",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "rent-cars",
+      "label": "Location de voiture",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_motorisation",
+        "fg_rental",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "cars-parts",
+      "label": "Accessoires & pièces détachées",
+      "form_groups": [
+        "fg_accessory",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "trucks-special-equipment",
+      "label": "Camions",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_motorisation",
+        "fg_heavy_vehicle",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "agricultural-tractor",
+      "label": "Tracteur agricole",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_tracteur_agricole",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "tractor-trucks",
+      "label": "Tracteurs routiers",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_motorisation",
+        "fg_heavy_vehicle",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "trailers",
+      "label": "Remorques",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_remorque",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "excavator-truck",
+      "label": "Engins de chantier",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_engin_chantier",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "rent-special-equipment",
+      "label": "Location d'équipement spécial",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_engin_chantier",
+        "fg_rental",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "motocycles",
+      "label": "Motocycles",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_moto",
+        "fg_admin_vehicle",
+        "fg_contact"
+      ]
+    },
+    {
+      "slug": "water-transport",
+      "label": "Transport maritime",
+      "form_groups": [
+        "fg_vehicle_base",
+        "fg_maritime",
+        "fg_contact"
+      ]
+    }
+  ]
+}

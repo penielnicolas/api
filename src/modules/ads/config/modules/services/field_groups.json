@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Services"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_contact_service",
+      "label": "Prestataire & contact",
+      "fields": ["type_prestataire", "deplacement", "experience_ans", "disponibilite"]
+    },
+    {
+      "id": "fg_service_base",
+      "label": "L'offre de service",
+      "fields": ["titre_annonce", "prix", "prix_type", "devis_gratuit", "garantie", "assurance", "description"]
+    },
+    {
+      "id": "fg_transport",
+      "label": "Transport & expédition",
+      "fields": ["type_transport", "type_vehicule", "capacite_transport", "zone_couverture", "suivi_livraison", "assurance_marchandise"]
+    },
+    {
+      "id": "fg_renovation",
+      "label": "Rénovation & finition",
+      "fields": ["type_renovation", "surface_travaux", "type_bien_travaux", "fournitures_incluses", "delai_travaux"]
+    },
+    {
+      "id": "fg_reparation",
+      "label": "Réparation & entretien",
+      "fields": ["type_reparation", "marque_reparee", "intervention_urgente", "pieces_incluses"]
+    },
+    {
+      "id": "fg_nettoyage",
+      "label": "Nettoyage",
+      "fields": ["type_nettoyage", "frequence_nettoyage", "produits_fournis", "nb_agents"]
+    },
+    {
+      "id": "fg_beaute",
+      "label": "Beauté & bien-être",
+      "fields": ["type_beaute", "lieu_prestation", "pour_qui", "sur_rdv"]
+    },
+    {
+      "id": "fg_construction",
+      "label": "Construction",
+      "fields": ["type_construction", "type_construction_bien", "surface_construction", "plan_architecte", "agrement_btp", "reference_chantiers"]
+    },
+    {
+      "id": "fg_service_biz",
+      "label": "Services aux entreprises",
+      "fields": ["type_service_biz", "secteur_client", "taille_client", "contrat_possible", "reference_clients"]
+    },
+    {
+      "id": "fg_formation_cours",
+      "label": "Formation & cours",
+      "fields": ["type_formation", "matiere", "niveau_eleve", "format_cours", "prix_heure", "premier_cours_gratuit", "diplome_enseignant"]
+    },
+    {
+      "id": "fg_installation",
+      "label": "Installation d'équipements",
+      "fields": ["type_installation", "marque_installation", "fourniture_materiel", "maintenance_apres", "certification_install"]
+    }
+  ]
+}

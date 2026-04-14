@@ -1,0 +1,89 @@
+{
+    "slug": "new-programs",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Résidence Les Palmiers – Appartements neufs à Cocody",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "propertyTypes",
+            "label": "Types de biens disponibles",
+            "type": "checkbox",
+            "options": [
+                "Studio",
+                "Appartement",
+                "Villa",
+                "Duplex"
+            ],
+            "required": true
+        },
+        {
+            "name": "deliveryDate",
+            "label": "Date de livraison prévue",
+            "type": "date",
+            "required": false
+        },
+        {
+            "name": "constructionStatus",
+            "label": "Statut du chantier",
+            "type": "select",
+            "options": [
+                "Sur plan",
+                "En construction",
+                "Livré"
+            ],
+            "required": true
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "required": true,
+            "options": [
+                "Fixe",
+                "À partir de"
+            ]
+        },
+        {
+            "name": "paymentPlan",
+            "label": "Modalités de paiement",
+            "type": "select",
+            "options": [
+                "Paiement comptant",
+                "Paiement échelonné",
+                "Crédit bancaire"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix",
+            "type": "number",
+            "min": 0
+        },
+        {
+            "name": "legalDocuments",
+            "label": "Documents disponibles",
+            "type": "checkbox",
+            "options": [
+                "ACD",
+                "CPF",
+                "Arrêté de concession",
+                "Attestation villageoise"
+            ],
+            "required": false
+        },
+        {
+            "name": "description",
+            "label": "Description du programme",
+            "type": "textarea",
+            "placeholder": "Décrivez le programme, les types de logements, les avantages…",
+            "required": true,
+            "minLength": 100
+        }
+    ]
+}

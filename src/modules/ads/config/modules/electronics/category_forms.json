@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Électronique"
+  },
+
+  "category_forms": [
+    {
+      "slug": "phones",
+      "label": "Téléphones",
+      "form_groups": ["fg_base", "fg_telephone", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "laptops",
+      "label": "Ordinateurs portables",
+      "form_groups": ["fg_base", "fg_ordinateur", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "desktops",
+      "label": "Ordinateurs de bureau",
+      "form_groups": ["fg_base", "fg_ordinateur", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "tvs",
+      "label": "Télévisions",
+      "form_groups": ["fg_base", "fg_television", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "speakers",
+      "label": "Haut-parleurs / Enceintes",
+      "form_groups": ["fg_base", "fg_hautparleur", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "computer-accessories",
+      "label": "Accessoires informatiques",
+      "form_groups": ["fg_base", "fg_accessoire", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "tablets",
+      "label": "Tablettes",
+      "form_groups": ["fg_base", "fg_tablette", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "game-consoles",
+      "label": "Consoles de jeu",
+      "form_groups": ["fg_base", "fg_console", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "headphones",
+      "label": "Écouteurs et casques",
+      "form_groups": ["fg_base", "fg_ecouteur", "fg_localisation_vente", "fg_contact_vente"]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+    "children": {
+        "cars": {
+            "modules": [
+                "common",
+                "pricing",
+                "specs",
+                "condition"
+            ],
+            "label": "Voitures"
+        },
+        "motorcycles": {
+            "modules": [
+                "common",
+                "pricing",
+                "specs"
+            ],
+            "label": "Motos"
+        },
+        "trucks-buses": {
+            "modules": [
+                "common",
+                "pricing",
+                "specs",
+                "cargo"
+            ],
+            "label": "Camions & Bus"
+        },
+        "auto-accessories": {
+            "modules": [
+                "common",
+                "pricing"
+            ],
+            "label": "Accessoires auto"
+        },
+        "car-parts": {
+            "modules": [
+                "common",
+                "pricing"
+            ],
+            "label": "Pièces de voiture"
+        }
+    }
+}

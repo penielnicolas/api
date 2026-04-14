@@ -1,0 +1,57 @@
+{
+    "id": "pricing",
+    "label": "Prix",
+    "fields": [
+        {
+            "name": "price",
+            "type": "number",
+            "label": "Prix",
+            "placeholder": "Ex: 25 000 000",
+            "required": true,
+            "min": 0,
+            "step": 10000,
+            "currency": "XOF"
+        },
+        {
+            "name": "priceType",
+            "type": "select",
+            "label": "Type de prix",
+            "required": true,
+            "options": [
+                {
+                    "label": "Fixe",
+                    "value": "fixed"
+                },
+                {
+                    "label": "À partir de",
+                    "value": "from"
+                },
+                {
+                    "label": "Négociable",
+                    "value": "negotiable"
+                }
+            ]
+        },
+        {
+            "name": "chargesIncluded",
+            "type": "radio",
+            "label": "Charges incluses",
+            "options": [
+                {
+                    "label": "Oui",
+                    "value": "yes"
+                },
+                {
+                    "label": "Non",
+                    "value": "no"
+                }
+            ],
+            "visibleIf": {
+                "postType": [
+                    "long-term-location",
+                    "short-term-location"
+                ]
+            }
+        }
+    ]
+}

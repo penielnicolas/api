@@ -1,0 +1,28 @@
+{
+    "id": "surface",
+    "label": "Surface",
+    "fields": [
+        {
+            "name": "surface",
+            "type": "number",
+            "label": "Surface (m²)",
+            "placeholder": "Ex: 120",
+            "required": true,
+            "min": 5,
+            "step": 1
+        },
+        {
+            "name": "landSurface",
+            "type": "number",
+            "label": "Superficie du terrain (m²)",
+            "placeholder": "Ex: 500",
+            "visibleIf": {
+                "realEstateType": [
+                    "land"
+                ]
+            },
+            "min": 10,
+            "step": 1
+        }
+    ]
+}

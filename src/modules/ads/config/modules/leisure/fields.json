@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Loisirs"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",               "required": true },
+    "description":          { "type": "textarea",  "label": "Description",                       "required": false },
+    "photos":               { "type": "images",    "label": "Photos",                            "required": true,  "max": 8 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                       "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable",                   "required": false },
+    "etat":                 { "type": "select",    "label": "État",                              "required": true,  "options": ["Neuf", "Très bon état", "Bon état", "État correct"] },
+    "quantite":             { "type": "number",    "label": "Quantité disponible",               "required": false, "min": 1 },
+    "livraison":            { "type": "boolean",   "label": "Livraison disponible",              "required": false },
+    "ville":                { "type": "select",    "label": "Ville",                             "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / Quartier",                "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur / organisateur",     "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                         "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                          "required": false },
+    "type_vendeur":         { "type": "select",    "label": "Vous êtes",                         "required": true,  "options": ["Particulier", "Boutique / Revendeur", "Club / Association", "Organisateur professionnel"] },
+
+    "type_sport":           { "type": "select",    "label": "Sport / Activité",                  "required": true,  "options": ["Football", "Basketball", "Volleyball", "Natation", "Tennis", "Fitness / Musculation", "Arts martiaux / Boxe", "Athlétisme / Running", "Cyclisme", "Yoga / Pilates", "Danse", "Rugby", "Autres sports"] },
+    "type_article_sport":   { "type": "select",    "label": "Type d'article",                    "required": true,  "options": ["Équipement complet", "Vêtements de sport", "Chaussures de sport", "Accessoires", "Matériel d'entraînement", "Protection / Sécurité", "Sac de sport"] },
+    "marque_sport":         { "type": "text",      "label": "Marque",                            "required": false },
+    "taille_sport":         { "type": "select",    "label": "Taille",                            "required": false, "options": ["XS", "S", "M", "L", "XL", "XXL", "Taille unique", "Non applicable"] },
+
+    "type_camping":         { "type": "select",    "label": "Type d'article",                    "required": true,  "options": ["Tente", "Sac de couchage", "Matelas gonflable", "Réchaud / Gaz", "Lampe / Torche", "Sac à dos randonnée", "Ustensiles de camp", "Vêtements outdoor", "Accessoires", "Kit complet camping"] },
+    "capacite_tente":       { "type": "select",    "label": "Capacité (personnes)",              "required": false, "options": ["1 personne", "2 personnes", "3–4 personnes", "5 personnes et plus"] },
+    "saison":               { "type": "select",    "label": "Saison / Usage",                    "required": false, "options": ["Toutes saisons", "Saison sèche", "Saison des pluies", "Tropical"] },
+
+    "type_plage":           { "type": "select",    "label": "Type d'article",                    "required": true,  "options": ["Maillot de bain", "Accessoires de plage", "Matelas / Chaise longue", "Parasol", "Équipement de plongée", "Bouée / Matelas gonflable", "Jeux de plage", "Sac de plage", "Crème solaire / Soins"] },
+    "taille_maillot":       { "type": "select",    "label": "Taille",                            "required": false, "options": ["XS", "S", "M", "L", "XL", "XXL", "Taille unique"] },
+    "genre_plage":          { "type": "select",    "label": "Genre",                             "required": false, "options": ["Femme", "Homme", "Enfant", "Mixte"] },
+
+    "type_livre":           { "type": "select",    "label": "Type",                              "required": true,  "options": ["Roman", "Essai / Non-fiction", "Manuel scolaire", "Livre universitaire", "Bande dessinée / Manga", "Livre religieux", "Livre de développement personnel", "Livre jeunesse", "Revue / Magazine", "Autre"] },
+    "titre_livre":          { "type": "text",      "label": "Titre du livre",                    "required": true },
+    "auteur":               { "type": "text",      "label": "Auteur",                            "required": false },
+    "langue_livre":         { "type": "select",    "label": "Langue",                            "required": true,  "options": ["Français", "Anglais", "Arabe", "Autre"] },
+    "edition":              { "type": "text",      "label": "Édition / Année",                   "required": false },
+    "nb_exemplaires":       { "type": "number",    "label": "Nombre d'exemplaires",              "required": false },
+
+    "type_instrument":      { "type": "select",    "label": "Type d'instrument",                 "required": true,  "options": ["Guitare", "Basse", "Batterie / Percussions", "Clavier / Piano", "Saxophone / Cuivres", "Flûte", "Djembé / Tam-tam", "Balafon", "Kora", "Microphone", "Enceinte / Sono", "Table de mixage", "Autre"] },
+    "marque_instrument":    { "type": "text",      "label": "Marque",                            "required": false },
+    "type_usage_musique":   { "type": "select",    "label": "Usage",                             "required": false, "options": ["Débutant", "Intermédiaire", "Professionnel", "Studio"] },
+    "accessoires_inclus":   { "type": "textarea",  "label": "Accessoires inclus",                "required": false },
+
+    "type_media":           { "type": "select",    "label": "Type",                              "required": true,  "options": ["DVD / Blu-ray", "CD / Album", "Clé USB avec contenu", "Abonnement streaming (code)", "Affiche / Poster", "Carte de collection", "Autre"] },
+    "titre_media":          { "type": "text",      "label": "Titre",                             "required": true },
+    "genre_media":          { "type": "select",    "label": "Genre",                             "required": false, "options": ["Action / Aventure", "Comédie", "Drame", "Horreur", "Animation", "Documentaire", "Nollywood / Africain", "Bollywood", "Série TV", "Autre"] },
+    "langue_media":         { "type": "select",    "label": "Langue / Sous-titres",              "required": false, "options": ["Français", "Anglais", "VF sous-titré", "VO sous-titré FR", "Multilingue"] },
+
+    "type_jeu":             { "type": "select",    "label": "Type de jeu",                       "required": true,  "options": ["Jeu de société classique", "Jeu de cartes", "Puzzle / Casse-tête", "Jeu éducatif", "Jeu de stratégie", "Dominos / Ludo", "Jeu africain traditionnel (Awalé...)", "Jeu de dés", "Autre"] },
+    "age_min":              { "type": "select",    "label": "Âge minimum",                       "required": false, "options": ["3 ans+", "6 ans+", "8 ans+", "10 ans+", "12 ans+", "16 ans+", "Adulte"] },
+    "nb_joueurs":           { "type": "text",      "label": "Nombre de joueurs",                 "required": false },
+    "langue_jeu":           { "type": "select",    "label": "Langue",                            "required": false, "options": ["Français", "Anglais", "Sans langue (universel)"] },
+
+    "type_jardin":          { "type": "select",    "label": "Type d'article",                    "required": true,  "options": ["Plante d'intérieur", "Plante de jardin", "Arbre fruitier", "Semences / Graines", "Outil de jardinage", "Pot / Jardinière", "Engrais / Terreau", "Mobilier de jardin", "Barbecue / Braai", "Système d'arrosage", "Autre"] },
+    "type_plante":          { "type": "text",      "label": "Espèce / Variété",                  "required": false },
+    "dimensions_mobilier":  { "type": "text",      "label": "Dimensions (si mobilier)",          "required": false },
+    "usage_exterieur":      { "type": "boolean",   "label": "Résistant aux intempéries",         "required": false },
+
+    "type_bienetre":        { "type": "select",    "label": "Type",                              "required": true,  "options": ["Produit de soin naturel", "Huile essentielle / Arôme", "Appareil de massage", "Tapis de yoga / Méditation", "Diffuseur / Encens", "Produit minceur / Détox", "Complément alimentaire naturel", "Accessoire spa / Hammam", "Autre"] },
+    "origine_produit":      { "type": "select",    "label": "Origine",                           "required": false, "options": ["Naturel / Bio", "Artisanal local", "Importé", "Pharmaceutique"] },
+    "certification":        { "type": "boolean",   "label": "Certifié / Homologué",              "required": false },
+
+    "type_sortie":          { "type": "select",    "label": "Type d'activité / sortie",          "required": true,  "options": ["Concert / Spectacle", "Soirée / Festival", "Sport collectif (inscription)", "Randonnée / Excursion", "Atelier créatif", "Cours de danse", "Karaoké / Animation", "Visite touristique", "Activité nautique", "Paintball / Laser game", "Escape game", "Autre"] },
+    "date_evenement":       { "type": "date",      "label": "Date de l'événement",               "required": true },
+    "heure_debut":          { "type": "time",      "label": "Heure de début",                    "required": false },
+    "lieu_evenement":       { "type": "text",      "label": "Lieu précis",                       "required": true },
+    "nb_places":            { "type": "number",    "label": "Nombre de places disponibles",      "required": false },
+    "age_minimum":          { "type": "select",    "label": "Âge minimum",                       "required": false, "options": ["Tout public", "12 ans+", "16 ans+", "18 ans+"] },
+    "prix_entree":          { "type": "number",    "label": "Prix d'entrée (FCFA)",              "required": true },
+    "gratuit":              { "type": "boolean",   "label": "Entrée gratuite",                   "required": false },
+    "reservations":         { "type": "boolean",   "label": "Réservation obligatoire",           "required": false }
+  }
+}

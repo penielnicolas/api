@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Loisirs"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_contact_loisir",
+      "label": "Vendeur / Organisateur",
+      "fields": ["type_vendeur",  "livraison"]
+    },
+    {
+      "id": "fg_article_base",
+      "label": "Annonce",
+      "fields": ["titre_annonce", "prix", "prix_negociable", "etat", "quantite", "description"]
+    },
+    {
+      "id": "fg_sport",
+      "label": "Sport & fitness",
+      "fields": ["type_sport", "type_article_sport", "marque_sport", "taille_sport"]
+    },
+    {
+      "id": "fg_camping",
+      "label": "Camping & randonnée",
+      "fields": ["type_camping", "capacite_tente", "saison"]
+    },
+    {
+      "id": "fg_plage",
+      "label": "Piscine & plage",
+      "fields": ["type_plage", "taille_maillot", "genre_plage"]
+    },
+    {
+      "id": "fg_livre",
+      "label": "Livre",
+      "fields": ["type_livre", "titre_livre", "auteur", "langue_livre", "edition", "nb_exemplaires"]
+    },
+    {
+      "id": "fg_instrument",
+      "label": "Instrument & musique",
+      "fields": ["type_instrument", "marque_instrument", "type_usage_musique", "accessoires_inclus"]
+    },
+    {
+      "id": "fg_media",
+      "label": "Cinéma & séries",
+      "fields": ["type_media", "titre_media", "genre_media", "langue_media"]
+    },
+    {
+      "id": "fg_jeu",
+      "label": "Jeu de société",
+      "fields": ["type_jeu", "age_min", "nb_joueurs", "langue_jeu"]
+    },
+    {
+      "id": "fg_jardin",
+      "label": "Jardinage & extérieur",
+      "fields": ["type_jardin", "type_plante", "dimensions_mobilier", "usage_exterieur"]
+    },
+    {
+      "id": "fg_bienetre",
+      "label": "Bien-être & relaxation",
+      "fields": ["type_bienetre", "origine_produit", "certification"]
+    },
+    {
+      "id": "fg_sortie",
+      "label": "Sortie & événement",
+      "fields": ["type_sortie", "date_evenement", "heure_debut", "lieu_evenement", "nb_places", "age_minimum", "prix_entree", "gratuit", "reservations"]
+    }
+  ]
+}

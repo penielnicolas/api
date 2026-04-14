@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Emploi"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_recruteur",
+      "label": "Recruteur & contact",
+      "fields": ["nom_entreprise", "type_recruteur", "secteur_activite", "taille_entreprise", "email_candidature", "lien_candidature"]
+    },
+    {
+      "id": "fg_poste_base",
+      "label": "Le poste",
+      "fields": ["titre_poste", "description_poste", "nb_postes", "date_prise_poste", "date_limite_candidature"]
+    },
+    {
+      "id": "fg_localisation_emploi",
+      "label": "Localisation",
+      "fields": ["teletravail"]
+    },
+    {
+      "id": "fg_contrat",
+      "label": "Contrat",
+      "fields": ["type_contrat", "duree_contrat"]
+    },
+    {
+      "id": "fg_remuneration",
+      "label": "Rémunération & avantages",
+      "fields": ["salaire_min", "salaire_max", "salaire_visible", "avantages"]
+    },
+    {
+      "id": "fg_profil_requis",
+      "label": "Profil recherché",
+      "fields": ["niveau_etude", "experience_requise", "competences", "langues"]
+    },
+    {
+      "id": "fg_freelance",
+      "label": "Mission freelance",
+      "fields": ["domaine_freelance", "type_mission", "budget_mission", "duree_mission", "livrable", "mode_travail"]
+    },
+    {
+      "id": "fg_stage",
+      "label": "Stage",
+      "fields": ["domaine_stage", "duree_stage", "stage_remunere", "montant_gratification", "attestation"]
+    },
+    {
+      "id": "fg_formation",
+      "label": "Formation",
+      "fields": ["intitule_formation", "domaine_formation", "niveau_formation", "format_formation", "duree_formation", "prix_formation", "financement_dispo", "certification", "nom_organisme", "date_debut_formation"]
+    },
+    {
+      "id": "fg_interim",
+      "label": "Intérim",
+      "fields": ["agence_interim", "duree_interim", "horaires", "taux_journalier"]
+    }
+  ]
+}

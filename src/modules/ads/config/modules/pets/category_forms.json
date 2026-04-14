@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Animaux"
+  },
+
+  "category_forms": [
+    {
+      "slug": "dogs",
+      "label": "Chiens",
+      "form_groups": ["fg_annonce_animal", "fg_chien", "fg_animal_base", "fg_animal_sante", "fg_contact_animal"]
+    },
+    {
+      "slug": "cats",
+      "label": "Chats",
+      "form_groups": ["fg_annonce_animal", "fg_chat", "fg_animal_base", "fg_animal_sante", "fg_contact_animal"]
+    },
+    {
+      "slug": "birds",
+      "label": "Oiseaux",
+      "note": "fg_animal_base fusionné dans fg_oiseau — age et sexe déjà présents",
+      "form_groups": ["fg_annonce_animal", "fg_oiseau", "fg_animal_sante", "fg_contact_animal"]
+    },
+    {
+      "slug": "rabbits",
+      "label": "Lapins",
+      "form_groups": ["fg_annonce_animal", "fg_lapin", "fg_animal_sante", "fg_contact_animal"]
+    },
+    {
+      "slug": "reptiles",
+      "label": "Reptiles",
+      "note": "venimeux et cites sont des champs critiques — affichage prioritaire côté UI",
+      "form_groups": ["fg_annonce_animal", "fg_reptile", "fg_animal_sante", "fg_contact_animal"]
+    },
+    {
+      "slug": "poultry",
+      "label": "Poulets & Volailles",
+      "note": "espece_ferme filtré sur volailles côté UI",
+      "form_groups": ["fg_annonce_animal", "fg_ferme", "fg_contact_animal"]
+    },
+    {
+      "slug": "sheep-goats",
+      "label": "Moutons & Chèvres",
+      "note": "espece_ferme filtré sur ovins/caprins côté UI",
+      "form_groups": ["fg_annonce_animal", "fg_ferme", "fg_contact_animal"]
+    },
+    {
+      "slug": "cattle",
+      "label": "Bovins",
+      "note": "espece_ferme filtré sur bovins côté UI",
+      "form_groups": ["fg_annonce_animal", "fg_ferme", "fg_contact_animal"]
+    },
+    {
+      "slug": "pigs",
+      "label": "Porcs",
+      "note": "espece_ferme filtré sur porcins côté UI",
+      "form_groups": ["fg_annonce_animal", "fg_ferme", "fg_contact_animal"]
+    },
+    {
+      "slug": "animals-products",
+      "label": "Matériel & Alimentation",
+      "note": "etat_produit masqué pour aliments neufs — forcé à Neuf",
+      "form_groups": ["fg_annonce_animal", "fg_produit_animal", "fg_contact_animal"]
+    },
+    {
+      "slug": "animal-services",
+      "label": "Services pour animaux",
+      "note": "fg_annonce_animal simplifié — prix remplacé par prix_service, etat et quantite masqués",
+      "form_groups": ["fg_service_animal", "fg_contact_animal"]
+    }
+  ]
+}

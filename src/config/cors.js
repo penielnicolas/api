@@ -10,8 +10,9 @@ const allowedOrigins = isProduction ? [
     'http://localhost:3006',
     'http://localhost:3007',
     'http://localhost:3008',
-
+    'http://localhost:4000',
     'http://localhost:3009',
+    'http://localhost:5173'
 ] : [
     'https://adscity.net',
     'https://auth.adscity.net',
@@ -39,7 +40,7 @@ const corsOptions = {
         }
     },
     credentials: true, // ✅ pour envoyer les cookies
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
     allowedHeaders: [
         'Content-Type',
         'Authorization',

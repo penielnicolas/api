@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Automobile"
+  },
+  "fields": {
+    "marque": {
+      "type": "text",
+      "label": "Marque",
+      "required": true
+    },
+    "modele": {
+      "type": "text",
+      "label": "Modèle",
+      "required": true
+    },
+    "annee": {
+      "type": "number",
+      "label": "Année",
+      "required": true,
+      "min": 1970,
+      "max": 2025
+    },
+    "etat": {
+      "type": "select",
+      "label": "État du véhicule",
+      "required": true,
+      "options": [
+        "Neuf",
+        "Très bon état",
+        "Bon état",
+        "À réviser"
+      ]
+    },
+    "couleur": {
+      "type": "text",
+      "label": "Couleur",
+      "required": false
+    },
+    "prix": {
+      "type": "number",
+      "label": "Prix (FCFA)",
+      "required": true
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Description",
+      "required": false
+    },
+    "carburant": {
+      "type": "select",
+      "label": "Carburant",
+      "required": true,
+      "options": [
+        "Essence",
+        "Diesel",
+        "Hybride",
+        "Électrique",
+        "GPL"
+      ]
+    },
+    "cylindree": {
+      "type": "number",
+      "label": "Cylindrée (cc)",
+      "required": false
+    },
+    "puissance_cv": {
+      "type": "number",
+      "label": "Puissance (CV)",
+      "required": false
+    },
+    "transmission": {
+      "type": "select",
+      "label": "Transmission",
+      "required": true,
+      "options": [
+        "Manuelle",
+        "Automatique",
+        "Semi-automatique"
+      ]
+    },
+    "kilometrage": {
+      "type": "number",
+      "label": "Kilométrage (km)",
+      "required": true
+    },
+    "nb_portes": {
+      "type": "select",
+      "label": "Nombre de portes",
+      "required": false,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "nb_places": {
+      "type": "number",
+      "label": "Nombre de places",
+      "required": false
+    },
+    "climatisation": {
+      "type": "boolean",
+      "label": "Climatisation",
+      "required": false
+    },
+    "direction_assistee": {
+      "type": "boolean",
+      "label": "Direction assistée",
+      "required": false
+    },
+    "type_carrosserie": {
+      "type": "select",
+      "label": "Type de carrosserie",
+      "required": false,
+      "options": [
+        "Berline",
+        "SUV / 4x4",
+        "Break",
+        "Coupé",
+        "Cabriolet",
+        "Monospace",
+        "Pick-up",
+        "Citadine"
+      ]
+    },
+    "dossier_douane": {
+      "type": "boolean",
+      "label": "Dédouanée",
+      "required": true
+    },
+    "visite_technique": {
+      "type": "boolean",
+      "label": "Visite technique à jour",
+      "required": false
+    },
+    "premiere_main": {
+      "type": "boolean",
+      "label": "Première main",
+      "required": false
+    },
+    "ptac": {
+      "type": "number",
+      "label": "PTAC (kg)",
+      "required": false
+    },
+    "charge_utile": {
+      "type": "number",
+      "label": "Charge utile (kg)",
+      "required": true
+    },
+    "nombre_essieux": {
+      "type": "select",
+      "label": "Nombre d'essieux",
+      "required": false,
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5+"
+      ]
+    },
+    "type_benne": {
+      "type": "select",
+      "label": "Type de benne",
+      "required": false,
+      "options": [
+        "Benne basculante",
+        "Plateau",
+        "Citerne",
+        "Frigorifique",
+        "Bétaillère",
+        "Aucune"
+      ]
+    },
+    "cabine": {
+      "type": "select",
+      "label": "Type de cabine",
+      "required": false,
+      "options": [
+        "Jour",
+        "Couchette simple",
+        "Couchette double"
+      ]
+    },
+    "type_engin": {
+      "type": "select",
+      "label": "Type d'engin",
+      "required": true,
+      "options": [
+        "Excavatrice",
+        "Bulldozer",
+        "Grue",
+        "Chargeuse",
+        "Compacteur",
+        "Niveleuse",
+        "Bétonnière"
+      ]
+    },
+    "heures_usage": {
+      "type": "number",
+      "label": "Heures d'usage (h)",
+      "required": false
+    },
+    "type_tracteur": {
+      "type": "select",
+      "label": "Type de tracteur",
+      "required": false,
+      "options": [
+        "À roues",
+        "À chenilles"
+      ]
+    },
+    "puissance_tracteur": {
+      "type": "number",
+      "label": "Puissance (CV)",
+      "required": false
+    },
+    "type_remorque": {
+      "type": "select",
+      "label": "Type de remorque",
+      "required": true,
+      "options": [
+        "Plateau",
+        "Bâchée",
+        "Citerne",
+        "Porte-voitures",
+        "Frigo",
+        "Benne"
+      ]
+    },
+    "longueur_remorque": {
+      "type": "number",
+      "label": "Longueur (m)",
+      "required": false
+    },
+    "prix_journalier": {
+      "type": "number",
+      "label": "Prix / jour (FCFA)",
+      "required": true
+    },
+    "prix_hebdo": {
+      "type": "number",
+      "label": "Prix / semaine (FCFA)",
+      "required": false
+    },
+    "caution": {
+      "type": "number",
+      "label": "Caution (FCFA)",
+      "required": false
+    },
+    "duree_min": {
+      "type": "number",
+      "label": "Durée minimum (jours)",
+      "required": false
+    },
+    "chauffeur_inclus": {
+      "type": "boolean",
+      "label": "Chauffeur inclus",
+      "required": false
+    },
+    "disponibilite": {
+      "type": "date",
+      "label": "Disponible à partir du",
+      "required": false
+    },
+    "kilometrage_inclus": {
+      "type": "number",
+      "label": "Km inclus / jour",
+      "required": false
+    },
+    "type_moto": {
+      "type": "select",
+      "label": "Type de moto",
+      "required": true,
+      "options": [
+        "Moto Jakarta / Woro-woro",
+        "Scooter",
+        "Moto cross",
+        "Moto routière",
+        "Tricycle / Keke"
+      ]
+    },
+    "permis_requis": {
+      "type": "boolean",
+      "label": "Permis requis",
+      "required": false
+    },
+    "type_embarcation": {
+      "type": "select",
+      "label": "Type d'embarcation",
+      "required": true,
+      "options": [
+        "Pirogue motorisée",
+        "Vedette",
+        "Bateau de pêche",
+        "Ferry / Bac",
+        "Hors-bord"
+      ]
+    },
+    "capacite_passagers": {
+      "type": "number",
+      "label": "Capacité passagers",
+      "required": false
+    },
+    "longueur_m": {
+      "type": "number",
+      "label": "Longueur (m)",
+      "required": false
+    },
+    "motorisation_marine": {
+      "type": "select",
+      "label": "Motorisation",
+      "required": false,
+      "options": [
+        "Moteur hors-bord",
+        "Moteur in-bord",
+        "Voile",
+        "Rame"
+      ]
+    },
+    "immatriculation_port": {
+      "type": "boolean",
+      "label": "Immatriculée",
+      "required": false
+    },
+    "type_piece": {
+      "type": "select",
+      "label": "Type d'accessoire",
+      "required": true,
+      "options": [
+        "Pièce moteur",
+        "Carrosserie",
+        "Électronique / Auto-radio",
+        "Pneus / Jantes",
+        "Suspension / Freins",
+        "Intérieur / Sellerie",
+        "Accessoire GPS / Sécurité",
+        "Autre"
+      ]
+    },
+    "compatibilite": {
+      "type": "text",
+      "label": "Compatible avec",
+      "required": false
+    },
+    "etat_piece": {
+      "type": "select",
+      "label": "État",
+      "required": true,
+      "options": [
+        "Neuf",
+        "Occasion - bon état",
+        "Occasion - à vérifier"
+      ]
+    },
+    "reference": {
+      "type": "text",
+      "label": "Référence / OEM",
+      "required": false
+    },
+    "origine": {
+      "type": "select",
+      "label": "Origine",
+      "required": false,
+      "options": [
+        "Origine constructeur",
+        "Aftermarket",
+        "Récupération"
+      ]
+    }
+  }
+}

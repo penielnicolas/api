@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Pour les enfants"
+  },
+
+  "category_forms": [
+    {
+      "slug": "kids-clothing",
+      "label": "Vêtements enfants",
+      "form_groups": ["fg_base_enfant", "fg_vetement_enfant", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "kids-shoes",
+      "label": "Chaussures enfants",
+      "form_groups": ["fg_base_enfant", "fg_chaussure_enfant", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "toys",
+      "label": "Jouets",
+      "form_groups": ["fg_base_enfant", "fg_jouet", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "educational-toys",
+      "label": "Jeux éducatifs",
+      "form_groups": ["fg_base_enfant", "fg_educatif", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "baby-care",
+      "label": "Puériculture (bébé)",
+      "form_groups": ["fg_base_enfant", "fg_puericulture", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "kids-furniture",
+      "label": "Lits et meubles enfants",
+      "form_groups": ["fg_base_enfant", "fg_meuble_enfant", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "school-supplies",
+      "label": "Fournitures scolaires",
+      "form_groups": ["fg_base_enfant", "fg_fourniture", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "backpacks-bags",
+      "label": "Cartables et sacs",
+      "form_groups": ["fg_base_enfant", "fg_cartable", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "kids-books",
+      "label": "Livres pour enfants",
+      "form_groups": ["fg_base_enfant", "fg_livre", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "strollers-accessories",
+      "label": "Poussettes et accessoires",
+      "form_groups": ["fg_base_enfant", "fg_poussette", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "baby-feeding",
+      "label": "Biberons et alimentation bébé",
+      "form_groups": ["fg_base_enfant", "fg_biberon", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "baby-diapers-hygiene",
+      "label": "Couches et hygiène bébé",
+      "form_groups": ["fg_base_enfant", "fg_couche", "fg_localisation_vente", "fg_contact_vente"]
+    }
+  ]
+}

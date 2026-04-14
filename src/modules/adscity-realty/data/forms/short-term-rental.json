@@ -1,0 +1,27 @@
+{
+    "_meta": {
+        "postType": "short-term-rental",
+        "country": "CI",
+        "version": "1.0"
+    },
+    "apartment": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ],
+    "house": [
+        "common",
+        "pricing",
+        "surface",
+        "rooms",
+        "amenities"
+    ],
+    "studio": [
+        "common",
+        "pricing",
+        "rooms",
+        "amenities"
+    ]
+}

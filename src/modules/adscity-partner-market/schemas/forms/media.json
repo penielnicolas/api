@@ -1,0 +1,25 @@
+{
+    "group": "media",
+    "title": "Photos & Vidéos",
+    "fields": [
+        {
+            "key": "images",
+            "type": "file",
+            "label": "Photos du produit",
+            "required": true,
+            "accept": "image/*",
+            "maxFiles": 8,
+            "description": "Minimum 3 photos recommandées. Formats acceptés: JPG, PNG, WEBP. Taille max: 5MB par photo."
+        },
+        {
+            "key": "videos",
+            "type": "file",
+            "label": "Vidéos démonstration",
+            "required": false,
+            "accept": "video/*",
+            "maxFiles": 2,
+            "maxSize": 50,
+            "description": "Vidéos courtes montrant le produit en fonctionnement"
+        }
+    ]
+}

@@ -1,15 +1,35 @@
 const cloudinary = require('cloudinary').v2;
 
-// Configuration de Cloudinary
+// ✅ Vérification des variables d'environnement
+const requiredEnvVars = [
+    'CLOUDINARY_CLOUD_NAME',
+    'CLOUDINARY_API_KEY',
+    'CLOUDINARY_API_SECRET'
+];
+
+const missingVars = requiredEnvVars.filter(varName => !process.env[varName]);
+
+if (missingVars.length > 0) {
+    console.error('❌ Variables Cloudinary manquantes:', missingVars);
+    throw new Error(`Variables d'environnement Cloudinary manquantes: ${missingVars.join(', ')}`);
+}
+
+// ✅ Configuration de Cloudinary
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
     api_secret: process.env.CLOUDINARY_API_SECRET,
-    secure: true // Utiliser HTTPS
+    secure: true
 });
 
-// Test de la connexion
+// ✅ Test de connexion
 const testCloudConnection = async () => {
+    console.log('🚀 === TEST DE CONNEXION CLOUDINARY ===\n');
+
+    if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+        throw new Error('Configuration Cloudinary incomplète');
+    }
+
     try {
         const result = await cloudinary.api.ping();
         console.log('✅ Connexion Cloudinary réussie');
@@ -20,39 +40,17 @@ const testCloudConnection = async () => {
     }
 };
 
-// Créer des dossiers pour l'organisation
-const createFolders = async () => {
-    const folders = ['avatars', 'listings', 'messages'];
-
-    try {
-        for (const folder of folders) {
-            await cloudinary.api.create_folder(`adscity/${folder}`);
-        }
-        console.log('✅ Dossiers Cloudinary créés');
-    } catch (error) {
-        // Les dossiers existent peut-être déjà
-        if (!error.message.includes('already exists')) {
-            console.error('❌ Erreur création dossiers Cloudinary:', error.message);
-        }
+// ✅ Vérifier que la configuration est valide
+const validateCloudinaryConfig = () => {
+    const config = cloudinary.config();
+    if (!config.cloud_name || !config.api_key || !config.api_secret) {
+        throw new Error('Configuration Cloudinary incomplète');
     }
+    console.log('✅ Configuration Cloudinary validée');
 };
 
-// Initialiser Cloudinary
-const initializeCloudinary = async () => {
-    try {
-        await testCloudConnection();
-        // await createFolders();
-        console.log('🚀 Cloudinary initialisé avec succès');
-    } catch (error) {
-        console.error('❌ Échec initialisation Cloudinary:', error.message);
-    }
+module.exports = {
+    cloudinary,
+    testCloudConnection,
+    validateCloudinaryConfig
 };
-
-// Initialiser au démarrage si les variables d'environnement sont présentes
-if (process.env.CLOUDINARY_CLOUD_NAME &&
-    process.env.CLOUDINARY_API_KEY &&
-    process.env.CLOUDINARY_API_SECRET) {
-    initializeCloudinary();
-};
-
-module.exports = { cloudinary, initializeCloudinary, testCloudConnection };

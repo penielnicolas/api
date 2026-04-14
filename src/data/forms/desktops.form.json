@@ -12,7 +12,7 @@
         {
             "name": "brand",
             "label": "Marque",
-            "type": "select",
+            "type": "text",
             "required": true,
             "options": []
         },
@@ -30,6 +30,10 @@
                 "AMD Ryzen 5",
                 "AMD Ryzen 7",
                 "AMD Ryzen 9",
+                "Apple M1",
+                "Apple M2",
+                "Apple M3",
+                "Apple M4",
                 "Autre"
             ]
         },

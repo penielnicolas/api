@@ -32,15 +32,28 @@
             padding: 30px;
         }
 
-        .verification-code {
-            background-color: #b2d6f1;
-            border-left: 4px solid #ff6162;
-            padding: 15px;
-            margin: 20px 0;
-            font-size: 24px;
+        .verification-button {
+            display: inline-block;
+            background-color: #417abc;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
             font-weight: bold;
-            text-align: center;
-            color: #333;
+            margin: 20px 0;
+            transition: background-color 0.2s;
+        }
+
+        .verification-button:hover {
+            background-color: #2a4f7a;
+        }
+
+        .fallback-link {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #6c757d;
+            word-break: break-all;
         }
 
         .expiry-note {
@@ -70,15 +83,26 @@
                         <%= lastName %>
                 </strong>,</p>
             <p>Merci de vous être inscrit sur <strong>AdsCity</strong>.</p>
-            <p>Pour finaliser votre inscription, veuillez entrer le code de vérification ci-dessus pour vérifier votre
-                adresse
+            <p>Pour finaliser votre inscription, veuillez cliquer sur le bouton ci-dessous pour vérifier votre adresse
                 email :</p>
-            <div class="verification-code">
-                <%= code %>
+
+            <div style="text-align: center;">
+                <a href="<%= verificationUrl %>" class="verification-button">
+                    Vérifier mon email
+                </a>
             </div>
-            <div class="expiry-info">
-                ⏱️ Ce code expirera dans: <span class="timer" id="timer">24:00:00</span>
+
+            <p class="expiry-note">⏱️ Ce lien expirera le <strong>
+                    <%= expiry %>
+                </strong>.</p>
+
+            <div class="fallback-link">
+                Si le bouton ne fonctionne pas, copiez et collez ce lien dans votre navigateur :<br>
+                <a href="<%= verificationUrl %>">
+                    <%= verificationUrl %>
+                </a>
             </div>
+
             <p>Si vous n'avez pas demandé cette vérification, veuillez ignorer cet email.</p>
             <p>Cordialement,</p>
             <p>L'équipe AdsCity Sécurité</p>
@@ -95,6 +119,5 @@
         </div>
     </div>
 </body>
-
 
 </html>

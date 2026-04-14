@@ -58,10 +58,20 @@ const reportLimiter = rateLimit({
     }
 });
 
+const webhookRateLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, // 1 heure
+    max: 60, // 60 rapports par heure
+    message: {
+        status: 'error',
+        message: 'Limite de rapports atteinte. Réessayez dans une heure.'
+    }
+});
+
 module.exports = {
     rateLimiter,
     authLimiter,
     uploadLimiter,
     postLimiter,
-    reportLimiter
+    reportLimiter,
+    webhookRateLimiter
 };

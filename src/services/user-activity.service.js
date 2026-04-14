@@ -137,6 +137,189 @@ class ActivityService {
             return null;
         }
     }
+
+    /**
+ * Formate les statistiques rapides
+ */
+
+    static async formatStats(user, analysis) {
+        const verifiedEmails = user.emails.filter(email => email.verified).length;
+        const verifiedPhones = user.phones.filter(phone => phone.verified).length;
+
+        const now = new Date();
+        const activeSessions = user.sessions.filter(session =>
+            new Date(session.expiresAt) > now
+        ).length;
+
+        const last30Days = new Date();
+        last30Days.setDate(last30Days.getDate() - 30);
+        const recentActivities = user.securityLogs.filter(log =>
+            new Date(log.timestamp) > last30Days
+        ).length;
+
+        return {
+            verifiedEmails,
+            verifiedPhones,
+            totalSessions: activeSessions,
+            recentActivities
+        };
+    };
+
+    /**
+ * Formate les sections de sécurité
+ */
+    static async formatSections(user, analysis) {
+        return {
+            authentication: {
+                title: "Authentification",
+                items: [
+                    {
+                        id: 'primary-email',
+                        label: 'Email principal vérifié',
+                        description: 'Votre adresse email principale est vérifiée',
+                        status: analysis.details.emails.primaryVerified ? 'enabled' : 'missing'
+                    },
+                    {
+                        id: 'backup-email',
+                        label: 'Email de secours',
+                        description: 'Ajoutez un email de secours pour la récupération',
+                        status: analysis.details.emails.verifiedCount > 1 ? 'enabled' : 'missing'
+                    },
+                    {
+                        id: 'phone-verification',
+                        label: 'Téléphone vérifié',
+                        description: 'Numéro de téléphone pour la vérification',
+                        status: analysis.details.phones.primaryVerified ? 'enabled' : 'missing'
+                    },
+                    {
+                        id: 'password-strength',
+                        label: 'Force du mot de passe',
+                        description: 'Mot de passe fort et récent',
+                        status: analysis.details.password.passwordAgeDays < 180 ? 'enabled' : 'review'
+                    }
+                ],
+                status: getSectionStatus(['primary-email', 'phone-verification', 'password-strength'], analysis)
+            },
+            sessions: {
+                title: "Sessions et Appareils",
+                items: [
+                    {
+                        id: 'active-sessions',
+                        label: 'Sessions actives',
+                        description: `${analysis.details.sessions.activeCount} session(s) en cours`,
+                        status: analysis.details.sessions.activeCount <= 5 ? 'active' : 'review'
+                    },
+                    {
+                        id: 'suspicious-activity',
+                        label: 'Activité suspecte',
+                        description: 'Aucune activité suspecte détectée',
+                        status: analysis.details.sessions.suspiciousCount === 0 ? 'active' : 'review'
+                    },
+                    {
+                        id: 'recent-logins',
+                        label: 'Connexions récentes',
+                        description: 'Toutes les connexions sont légitimes',
+                        status: analysis.details.activities.failedLoginAttempts === 0 ? 'active' : 'review'
+                    }
+                ],
+                status: getSectionStatus(['active-sessions', 'suspicious-activity', 'recent-logins'], analysis)
+            },
+            security: {
+                title: "Sécurité Avancée",
+                items: [
+                    {
+                        id: '2fa',
+                        label: 'Authentification à deux facteurs',
+                        description: 'Protection supplémentaire pour votre compte',
+                        status: 'missing' // À implémenter si vous avez la 2FA
+                    },
+                    {
+                        id: 'recovery-codes',
+                        label: 'Codes de récupération',
+                        description: 'Codes pour accéder à votre compte en cas de problème',
+                        status: 'missing'
+                    },
+                    {
+                        id: 'security-alerts',
+                        label: 'Alertes de sécurité',
+                        description: 'Notifications pour les activités suspectes',
+                        status: 'inactive'
+                    }
+                ],
+                status: 'review'
+            },
+            privacy: {
+                title: "Confidentialité",
+                items: [
+                    {
+                        id: 'data-export',
+                        label: 'Export des données',
+                        description: 'Téléchargez une copie de vos données',
+                        status: 'inactive'
+                    },
+                    {
+                        id: 'account-activity',
+                        label: 'Historique des activités',
+                        description: 'Consultez toutes les activités de votre compte',
+                        status: 'active'
+                    },
+                    {
+                        id: 'third-party-apps',
+                        label: 'Applications tierces',
+                        description: 'Gérez les applications connectées à votre compte',
+                        status: user.securityLogs.length > 0 ? 'review' : 'inactive'
+                    }
+                ],
+                status: 'active'
+            }
+        };
+    };
+
+    /**
+ * Détermine le statut d'une section basé sur ses items
+ */
+    static async getSectionStatus(itemIds, analysis) {
+        const section = formatSections({}, analysis).authentication; // Référence pour les items
+
+        let hasMissing = false;
+        let hasReview = false;
+
+        itemIds.forEach(itemId => {
+            const item = section.items.find(i => i.id === itemId);
+            if (item) {
+                if (item.status === 'missing') hasMissing = true;
+                if (item.status === 'review') hasReview = true;
+            }
+        });
+
+        if (hasMissing) return 'needs-attention';
+        if (hasReview) return 'needs-review';
+        return 'secure';
+    };
+
+    /**
+ * Formate la dernière activité
+ */
+    static async formatLastActivity(securityLogs) {
+        if (!securityLogs || securityLogs.length === 0) {
+            return 'Aucune activité récente';
+        }
+
+        const lastActivity = securityLogs[0].timestamp;
+        const now = new Date();
+        const diffMs = now - new Date(lastActivity);
+        const diffMins = Math.floor(diffMs / (1000 * 60));
+        const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+        if (diffMins < 60) {
+            return `Il y a ${diffMins} minute${diffMins > 1 ? 's' : ''}`;
+        } else if (diffHours < 24) {
+            return `Il y a ${diffHours} heure${diffHours > 1 ? 's' : ''}`;
+        } else {
+            return `Il y a ${diffDays} jour${diffDays > 1 ? 's' : ''}`;
+        }
+    };
 }
 
 module.exports = ActivityService;

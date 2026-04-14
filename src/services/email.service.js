@@ -98,6 +98,9 @@ class EmailService {
         });
     }
 
+    // Envoi de l'email de mot de passe modifié
+    static async sendPasswordChangedEmail(user) {}
+
     static async sendOtpToEmail(user, code) {
         const templatePath = path.join(
             __dirname,

@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Emploi"
+  },
+
+  "fields": {
+
+    "titre_poste":            { "type": "text",     "label": "Intitulé du poste",                 "required": true },
+    "description_poste":      { "type": "textarea", "label": "Description du poste",              "required": true },
+    "photos":                 { "type": "images",   "label": "Visuels / Logo",                    "required": false, "max": 3 },
+
+    "nom_entreprise":         { "type": "text",     "label": "Nom de l'entreprise",               "required": true },
+    "secteur_activite":       { "type": "select",   "label": "Secteur d'activité",                "required": true,  "options": ["Agriculture / Agro-industrie", "BTP / Génie civil", "Commerce / Distribution", "Banque / Finance / Assurance", "Télécommunications / IT", "Santé / Pharmacie", "Éducation / Formation", "Transport / Logistique", "Hôtellerie / Restauration", "Industrie / Manufacture", "Mines / Pétrole / Énergie", "Media / Communication", "ONG / Humanitaire", "Administration publique", "Autre"] },
+    "taille_entreprise":      { "type": "select",   "label": "Taille de l'entreprise",            "required": false, "options": ["1–10 employés", "11–50 employés", "51–200 employés", "200+ employés"] },
+    "type_recruteur":         { "type": "select",   "label": "Vous êtes",                         "required": true,  "options": ["Employeur direct", "Cabinet de recrutement", "Agence d'intérim", "ONG / Organisme international"] },
+    "contact_recruteur":      { "type": "text",     "label": "Nom du contact RH",                 "required": false },
+    "contact_tel":            { "type": "phone",    "label": "Téléphone",                         "required": false },
+    "whatsapp":               { "type": "phone",    "label": "WhatsApp",                          "required": false },
+    "email_candidature":      { "type": "email",    "label": "Email de candidature",              "required": true },
+    "lien_candidature":       { "type": "url",      "label": "Lien de candidature (si externe)",  "required": false },
+
+    "ville":                  { "type": "select",   "label": "Ville",                             "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Plusieurs villes", "Télétravail", "Autre"] },
+    "commune":                { "type": "text",     "label": "Commune / Zone",                    "required": false },
+    "teletravail":            { "type": "select",   "label": "Télétravail",                       "required": false, "options": ["Non", "Partiel", "Total"] },
+
+    "type_contrat":           { "type": "select",   "label": "Type de contrat",                   "required": true,  "options": ["CDI", "CDD", "Contrat de projet", "Stage", "Intérim", "Freelance / Mission", "Bénévolat / Volontariat"] },
+    "duree_contrat":          { "type": "text",     "label": "Durée du contrat",                  "required": false },
+    "date_prise_poste":       { "type": "date",     "label": "Date de prise de poste",            "required": false },
+    "date_limite_candidature":{ "type": "date",     "label": "Date limite de candidature",        "required": false },
+    "nb_postes":              { "type": "number",   "label": "Nombre de postes",                  "required": false, "min": 1 },
+
+    "salaire_min":            { "type": "number",   "label": "Salaire min (FCFA / mois)",         "required": false },
+    "salaire_max":            { "type": "number",   "label": "Salaire max (FCFA / mois)",         "required": false },
+    "salaire_visible":        { "type": "boolean",  "label": "Afficher le salaire",               "required": false },
+    "avantages":              { "type": "multicheck","label": "Avantages",                         "required": false, "options": ["Transport", "Logement", "Repas", "Assurance maladie", "Téléphone", "Véhicule de fonction", "13e mois", "Prime de rendement"] },
+
+    "niveau_etude":           { "type": "select",   "label": "Niveau d'étude requis",             "required": true,  "options": ["Aucun diplôme requis", "BEPC / Brevet", "BAC", "BAC+2 (BTS, DUT)", "BAC+3 (Licence)", "BAC+4 (Maîtrise)", "BAC+5 (Master, Ingénieur)", "BAC+8 (Doctorat)"] },
+    "experience_requise":     { "type": "select",   "label": "Expérience requise",                "required": true,  "options": ["Aucune (débutant accepté)", "1–2 ans", "3–5 ans", "5–10 ans", "10 ans et plus"] },
+    "competences":            { "type": "textarea", "label": "Compétences requises",              "required": false },
+    "langues":                { "type": "multicheck","label": "Langues requises",                  "required": false, "options": ["Français", "Anglais", "Arabe", "Dioula", "Autre langue locale"] },
+
+    "domaine_freelance":      { "type": "select",   "label": "Domaine de la mission",             "required": true,  "options": ["Développement web / mobile", "Design graphique / UI-UX", "Rédaction / Traduction", "Marketing digital / SEO", "Comptabilité / Finance", "Juridique", "Consulting / Conseil", "BTP / Architecture", "Audiovisuel / Photo", "Autre"] },
+    "type_mission":           { "type": "select",   "label": "Type de mission",                   "required": true,  "options": ["Ponctuelle", "Récurrente", "Temps partiel", "Projet long terme"] },
+    "budget_mission":         { "type": "number",   "label": "Budget (FCFA)",                     "required": false },
+    "duree_mission":          { "type": "text",     "label": "Durée estimée",                     "required": false },
+    "livrable":               { "type": "textarea", "label": "Livrables attendus",                "required": false },
+    "mode_travail":           { "type": "select",   "label": "Mode de travail",                   "required": false, "options": ["Sur site", "À distance", "Mixte"] },
+
+    "domaine_stage":          { "type": "select",   "label": "Domaine du stage",                  "required": true,  "options": ["Informatique / Tech", "Gestion / Commerce", "Droit", "Communication / Marketing", "Finance / Comptabilité", "Ingénierie / BTP", "Santé", "Sciences sociales", "Agriculture", "Autre"] },
+    "duree_stage":            { "type": "select",   "label": "Durée du stage",                    "required": true,  "options": ["1 mois", "2 mois", "3 mois", "4–6 mois", "6 mois et plus"] },
+    "stage_remunere":         { "type": "boolean",  "label": "Stage rémunéré",                    "required": true },
+    "montant_gratification":  { "type": "number",   "label": "Gratification (FCFA / mois)",       "required": false },
+    "attestation":            { "type": "boolean",  "label": "Attestation / Convention fournie",  "required": false },
+
+    "intitule_formation":     { "type": "text",     "label": "Intitulé de la formation",          "required": true },
+    "domaine_formation":      { "type": "select",   "label": "Domaine",                           "required": true,  "options": ["Informatique / Digital", "Gestion / Entrepreneuriat", "Langues", "BTP / Métiers techniques", "Santé / Paramédical", "Finance / Comptabilité", "Marketing / Communication", "Agriculture", "Art / Mode / Créatif", "Développement personnel", "Autre"] },
+    "niveau_formation":       { "type": "select",   "label": "Niveau requis",                     "required": false, "options": ["Ouvert à tous", "BEPC minimum", "BAC minimum", "BAC+2 minimum", "Professionnel en activité"] },
+    "format_formation":       { "type": "select",   "label": "Format",                            "required": true,  "options": ["Présentiel", "En ligne", "Hybride"] },
+    "duree_formation":        { "type": "text",     "label": "Durée",                             "required": true },
+    "prix_formation":         { "type": "number",   "label": "Coût (FCFA)",                       "required": true },
+    "financement_dispo":      { "type": "boolean",  "label": "Financement / Bourse disponible",   "required": false },
+    "certification":          { "type": "boolean",  "label": "Certification / Diplôme délivré",   "required": false },
+    "nom_organisme":          { "type": "text",     "label": "Nom de l'organisme de formation",   "required": true },
+    "date_debut_formation":   { "type": "date",     "label": "Date de début",                     "required": false },
+
+    "agence_interim":         { "type": "text",     "label": "Nom de l'agence d'intérim",         "required": true },
+    "duree_interim":          { "type": "text",     "label": "Durée de la mission",               "required": true },
+    "horaires":               { "type": "select",   "label": "Horaires",                          "required": false, "options": ["Temps plein", "Temps partiel", "Nuit", "Week-end", "Posté / Roulement"] },
+    "taux_journalier":        { "type": "number",   "label": "Taux journalier (FCFA)",            "required": false }
+  }
+}

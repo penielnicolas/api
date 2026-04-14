@@ -1,0 +1,99 @@
+{
+    "children": {
+        "villas": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Villas"
+        },
+        "land": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface"
+            ],
+            "label": "Terrains"
+        },
+        "agricultural-land": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface"
+            ],
+            "label": "Terres agricoles"
+        },
+        "apartments": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Appartements"
+        },
+        "furnished-apartments": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Appartements meublés"
+        },
+        "buildings": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Immeubles"
+        },
+        "office-business": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Bureaux/Commerce"
+        },
+        "rooms": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Chambres"
+        },
+        "shared-rent": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms",
+                "amenities"
+            ],
+            "label": "Colocation"
+        },
+        "studios": {
+            "modules": [
+                "common",
+                "pricing",
+                "surface",
+                "rooms"
+            ],
+            "label": "Studios"
+        }
+    }
+}

@@ -1,0 +1,125 @@
+{
+    "slug": "house-sale",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Villa 6 pièces à vendre avec cour – Riviera Faya",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "rooms",
+            "label": "Nombre de pièces",
+            "type": "number",
+            "min": 2,
+            "required": true
+        },
+        {
+            "name": "bedrooms",
+            "label": "Chambres",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "bathrooms",
+            "label": "Salles de bain",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "builtSurface",
+            "label": "Surface bâtie (m²)",
+            "type": "number",
+            "min": 40,
+            "required": true
+        },
+        {
+            "name": "landSurface",
+            "label": "Superficie du terrain (m²)",
+            "type": "number",
+            "min": 100,
+            "required": true
+        },
+        {
+            "name": "floors",
+            "label": "Nombre de niveaux",
+            "type": "select",
+            "options": [
+                "Plain-pied",
+                "R+1",
+                "R+2",
+                "R+3"
+            ],
+            "required": true
+        },
+        {
+            "name": "amenities",
+            "label": "Équipements / Commodités",
+            "type": "checkbox",
+            "options": [
+                "Cour",
+                "Jardin",
+                "Garage",
+                "Dépendance",
+                "Clôture",
+                "Accès goudronné",
+                "Sécurité"
+            ],
+            "required": false
+        },
+        {
+            "name": "condition",
+            "label": "État du bien",
+            "type": "select",
+            "options": [
+                "Très bon état",
+                "Bon état",
+                "À rénover"
+            ],
+            "required": true
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix de vente",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "legalDocuments",
+            "label": "Documents disponibles",
+            "type": "checkbox",
+            "options": [
+                "ACD",
+                "Titre foncier",
+                "Arrêté de concession",
+                "Attestation de propriété",
+                "Attestation villageoise"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description de la maison / villa",
+            "type": "textarea",
+            "placeholder": "Décrivez la maison, l’état général, la cour, le quartier, l’accès…",
+            "required": true,
+            "minLength": 120
+        }
+    ]
+}

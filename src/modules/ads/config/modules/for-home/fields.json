@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Pour la maison"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",                  "required": true },
+    "description":          { "type": "textarea",  "label": "Description du produit",              "required": true },
+    "photos":               { "type": "images",    "label": "Photos du produit",                   "required": true, "max": 8 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                         "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable",                     "required": false },
+    "etat_produit":         { "type": "select",    "label": "État du produit",                     "required": true,  "options": ["Neuf (jamais utilisé)", "Comme neuf", "Très bon état", "Bon état", "État correct", "À restaurer"] },
+    "ville":                { "type": "select",    "label": "Ville de vente",                      "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / quartier",                  "required": false },
+    "livraison_possible":   { "type": "boolean",   "label": "Livraison possible",                  "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur",                      "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                           "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                            "required": false },
+
+    "type_meuble":          { "type": "select",    "label": "Type de meuble",                      "required": true,  "options": ["Canapé / Sofa", "Fauteuil", "Lit / Sommier", "Matelas", "Armoire", "Commode / Buffet", "Table à manger", "Chaise / Tabouret", "Bureau", "Bibliothèque / Étagère", "Meuble télé / Meuble TV", "Table basse", "Buffet / Vaisselier", "Miroir", "Desserte / Chariot", "Paravent", "Autre"] },
+    "matiere_meuble":       { "type": "select",    "label": "Matière principale",                  "required": false, "options": ["Bois massif", "Bois plaqué / MDF", "Métal / Fer", "Verre", "Rotin / Osier", "Tissu / Velours", "Cuir / Similicuir", "Plastique / Résine", "Marbre", "Autre"] },
+    "couleur_meuble":       { "type": "text",      "label": "Couleur(s)",                          "required": false },
+    "dimensions_meuble":    { "type": "text",      "label": "Dimensions (L x P x H en cm)",        "required": false },
+    "style_meuble":         { "type": "select",    "label": "Style",                               "required": false, "options": ["Moderne / Contemporain", "Scandinave", "Industriel", "Bohème", "Africain / Tissé", "Classique", "Rustique", "Minimaliste", "Designer", "Autre"] },
+    "materiau_local":       { "type": "boolean",   "label": "Fabriqué localement (artisanat ivoirien)", "required": false },
+
+    "type_meuble_enfant":   { "type": "select",    "label": "Type de meuble enfant",               "required": true,  "options": ["Lit bébé (à barreaux)", "Lit enfant (évolutif)", "Lit superposé", "Commode / Table à langer", "Armoire enfant", "Bureau enfant", "Chaise / Fauteuil enfant", "Table de jeu / activité", "Étagère / Bibliothèque enfant", "Berceau", "Tour d'observation / Montessori", "Autre"] },
+    "age_enfant":           { "type": "select",    "label": "Âge recommandé",                      "required": false, "options": ["0-6 mois", "6-12 mois", "1-3 ans", "3-6 ans", "6-12 ans", "+12 ans"] },
+    "matiere_meuble_enfant":{ "type": "select",    "label": "Matière",                             "required": false, "options": ["Bois", "MDF", "Plastique", "Métal", "Tissu", "Autre"] },
+    "normes_securite":      { "type": "boolean",   "label": "Aux normes de sécurité (NF, CE)",     "required": false },
+    "transformable":        { "type": "boolean",   "label": "Meuble évolutif / transformable",     "required": false },
+
+    "type_cuisine":         { "type": "select",    "label": "Type d'article de cuisine",           "required": true,  "options": ["Électroménager (hors petit électrique)", "Petit électroménager", "Ustensile de cuisine", "Batterie de cuisine (casseroles, poêles)", "Coutellerie", "Plan de travail / Table", "Rangement cuisine", "Hotellerie / Professionnel", "Autre"] },
+    "sous_type_electro":    { "type": "select",    "label": "Type d'électroménager",               "required": false, "options": ["Réfrigérateur / Congélateur", "Cuisinière / Four / Gazinière", "Micro-ondes", "Lave-vaisselle", "Hotte aspirante", "Lave-linge", "Sèche-linge"] },
+    "sous_type_petit_electro": { "type": "select", "label": "Type de petit électroménager",         "required": false, "options": ["Mixeur / Blender", "Robot pâtissier", "Grille-pain", "Bouilloire", "Cafetière", "Friteuse", "Autocuiseur (Cookeo)", "Presse-agrumes", "Hachoir", "Centrifugeuse"] },
+    "marque_cuisine":       { "type": "text",      "label": "Marque",                              "required": false },
+    "energie_cuisine":      { "type": "select",    "label": "Énergie",                             "required": false, "options": ["Électrique", "Gaz", "Mixte", "Sans objet"] },
+    "materiau_cuisine":     { "type": "select",    "label": "Matière (ustensiles)",               "required": false, "options": ["Inox", "Fonte", "Aluminium", "Téflon / Antiadhésif", "Céramique", "Bois", "Silicone", "Verre", "Autre"] },
+
+    "type_textile":         { "type": "select",    "label": "Type de textile / tissu",             "required": true,  "options": ["Rideau / Voilage", "Tapis / Moquette", "Coussin / Plaid", "Draps / Parure de lit", "Couverture / Édredon", "Serviette / Essuie-mains", "Nappe / Set de table", "Torchon / Manique", "Tissu au mètre / Pagne", "Housse de canapé / Protecteur", "Autre"] },
+    "matiere_textile":      { "type": "select",    "label": "Matière",                             "required": false, "options": ["Coton", "Polyester", "Lin", "Laine", "Velours", "Microfibre", "Soie", "Pagne / Wax", "Kente / Bogolan", "Autre"] },
+    "dimensions_textile":   { "type": "text",      "label": "Dimensions / Taille",                 "required": false },
+    "couleur_textile":      { "type": "text",      "label": "Couleur / Motif",                     "required": false },
+    "tissu_local":          { "type": "boolean",   "label": "Tissu africain (wax, kente, bogolan)", "required": false },
+
+    "type_vaisselle":       { "type": "select",    "label": "Type d'article",                      "required": true,  "options": ["Assiettes / Plats", "Bol / Saladier", "Verres / Tasses", "Mugs", "Couverts (cuillères, fourchettes, couteaux)", "Plats de service / Plat à four", "Ramequins / Pots", "Boîte de conservation", "Bouteille / Carafe", "Passoire / Égouttoir", "Planche à découper", "Service complet (lot)", "Autre"] },
+    "matiere_vaisselle":    { "type": "select",    "label": "Matière",                             "required": false, "options": ["Céramique / Porcelaine", "Faïence", "Verre", "Cristal", "Inox", "Bois", "Plastique / Mélanine", "Silicone", "Autre"] },
+    "nombre_pieces":        { "type": "number",    "label": "Nombre de pièces / couverts",         "required": false },
+    "lot_complet":          { "type": "boolean",   "label": "Lot complet (service XX personnes)",  "required": false },
+
+    "type_plante":          { "type": "select",    "label": "Type de plante",                      "required": true,  "options": ["Plante d'intérieur", "Plante d'extérieur", "Arbuste / Petit arbre", "Plante grasse / Cactus", "Plante verte", "Plante fleurie", "Orchidée", "Bonsaï", "Plante artificielle / Fausse plante", "Arbre fruitier (jeune plant)", "Autre"] },
+    "nom_plante":           { "type": "text",      "label": "Nom de la plante (si connu)",         "required": false },
+    "hauteur_plante":       { "type": "text",      "label": "Hauteur (cm)",                        "required": false },
+    "pot_inclus":           { "type": "boolean",   "label": "Pot / cache-pot inclus",              "required": false, "default": true },
+    "materiau_pot":         { "type": "select",    "label": "Matière du pot",                      "required": false, "options": ["Terre cuite", "Plastique", "Ciment", "Fibre / Résine", "Rotin", "Autre"] },
+    "exterieur_soleil":     { "type": "boolean",   "label": "Résiste au soleil direct",            "required": false },
+    "entretien_facile":     { "type": "boolean",   "label": "Facile d'entretien",                  "required": false },
+    "plante_locale":        { "type": "boolean",   "label": "Plante locale / tropicale",           "required": false }
+  }
+}

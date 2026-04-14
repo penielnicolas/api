@@ -1,0 +1,115 @@
+{
+    "slug": "room-rental",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Chambre autonome à louer – Cocody Angré",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "roomType",
+            "label": "Type de chambre",
+            "type": "select",
+            "options": [
+                "Chambre simple",
+                "Chambre avec sanitaire interne",
+                "Chambre autonome"
+            ],
+            "required": true
+        },
+        {
+            "name": "furnished",
+            "label": "Meublée",
+            "type": "radio",
+            "options": [
+                "Non",
+                "Oui"
+            ],
+            "required": true
+        },
+        {
+            "name": "sharedFacilities",
+            "label": "Espaces partagés",
+            "type": "checkbox",
+            "options": [
+                "Cuisine",
+                "Cour",
+                "Salle de bain",
+                "WC"
+            ],
+            "required": false
+        },
+        {
+            "name": "utilities",
+            "label": "Charges",
+            "type": "checkbox",
+            "options": [
+                "Eau incluse",
+                "Électricité incluse",
+                "Compteur individuel"
+            ],
+            "required": false
+        },
+        {
+            "name": "price",
+            "label": "Loyer mensuel",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "deposit",
+            "label": "Caution",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "advance",
+            "label": "Avance",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois",
+                "6 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "access",
+            "label": "Accès",
+            "type": "checkbox",
+            "options": [
+                "Accès goudronné",
+                "Piste praticable"
+            ],
+            "required": false
+        },
+        {
+            "name": "availability",
+            "label": "Disponibilité",
+            "type": "select",
+            "options": [
+                "Disponible immédiatement",
+                "Disponible prochainement"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description de la chambre",
+            "type": "textarea",
+            "placeholder": "Décrivez la chambre, les sanitaires, l’environnement, l’accès…",
+            "required": true,
+            "minLength": 80
+        }
+    ]
+}

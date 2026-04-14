@@ -39,6 +39,8 @@
                 "AMD Ryzen 9",
                 "Apple M1",
                 "Apple M2",
+                "Apple M3",
+                "Apple M4",
                 "Autre"
             ]
         },
@@ -75,13 +77,26 @@
             "type": "select",
             "required": true,
             "options": [
-                "11 pouces",
-                "12 pouces",
-                "13 pouces",
-                "14 pouces",
-                "15 pouces",
-                "16 pouces",
-                "17 pouces"
+                "21 pouces",
+                "22 pouces",
+                "23 pouces",
+                "24 pouces",
+                "25 pouces",
+                "26 pouces",
+                "27 pouces",
+                "28 pouces",
+                "29 pouces",
+                "30 pouces",
+                "31 pouces",
+                "32 pouces",
+                "33 pouces",
+                "34 pouces",
+                "35 pouces",
+                "36 pouces",
+                "37 pouces",
+                "38 pouces",
+                "39 pouces",
+                "40 pouces"
             ]
         },
         {

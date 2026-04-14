@@ -1,0 +1,140 @@
+{
+    "slug": "new-villas",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Villa neuve 5 pièces avec cour – Bingerville",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "rooms",
+            "label": "Nombre de pièces",
+            "type": "number",
+            "min": 2,
+            "required": true
+        },
+        {
+            "name": "bedrooms",
+            "label": "Chambres",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "bathrooms",
+            "label": "Salles de bain",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "builtSurface",
+            "label": "Surface bâtie (m²)",
+            "type": "number",
+            "min": 40,
+            "required": true
+        },
+        {
+            "name": "landSurface",
+            "label": "Superficie du terrain (m²)",
+            "type": "number",
+            "min": 100,
+            "required": true
+        },
+        {
+            "name": "floors",
+            "label": "Nombre de niveaux",
+            "type": "select",
+            "options": [
+                "Plain-pied",
+                "R+1",
+                "R+2"
+            ],
+            "required": true
+        },
+        {
+            "name": "amenities",
+            "label": "Équipements / Commodités",
+            "type": "checkbox",
+            "options": [
+                "Cour",
+                "Jardin",
+                "Garage",
+                "Dépendance",
+                "Clôture",
+                "Sécurité 24h/24",
+                "Groupe électrogène",
+                "Piscine"
+            ],
+            "required": false
+        },
+        {
+            "name": "constructionStatus",
+            "label": "Statut de la construction",
+            "type": "select",
+            "options": [
+                "Sur plan",
+                "En construction",
+                "Livrée"
+            ],
+            "required": true
+        },
+        {
+            "name": "deliveryDate",
+            "label": "Date de livraison prévue",
+            "type": "date",
+            "required": false
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "required": true,
+            "options": [
+                "Fixe",
+                "À partir de"
+            ]
+        },
+        {
+            "name": "paymentPlan",
+            "label": "Modalités de paiement",
+            "type": "select",
+            "options": [
+                "Paiement comptant",
+                "Paiement échelonné",
+                "Crédit bancaire"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix",
+            "type": "number",
+            "min": 0
+        },
+        {
+            "name": "legalDocuments",
+            "label": "Documents disponibles",
+            "type": "checkbox",
+            "options": [
+                "ACD",
+                "CPF",
+                "Titre foncier",
+                "Arrêté de concession",
+                "Attestation villageoise"
+            ],
+            "required": false
+        },
+        {
+            "name": "description",
+            "label": "Description de la villa",
+            "type": "textarea",
+            "placeholder": "Décrivez la villa, le standing, la cour, les finitions, le quartier…",
+            "required": true,
+            "minLength": 120
+        }
+    ]
+}

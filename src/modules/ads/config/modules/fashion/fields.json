@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Mode & Accessoires"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",               "required": true },
+    "description":          { "type": "textarea",  "label": "Description",                       "required": false },
+    "photos":               { "type": "images",    "label": "Photos",                            "required": true,  "max": 10 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                       "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable",                   "required": false },
+    "etat":                 { "type": "select",    "label": "État",                              "required": true,  "options": ["Neuf avec étiquette", "Neuf sans étiquette", "Très bon état", "Bon état", "État correct"] },
+    "quantite":             { "type": "number",    "label": "Quantité disponible",               "required": false, "min": 1 },
+    "livraison":            { "type": "boolean",   "label": "Livraison disponible",              "required": false },
+    "ville":                { "type": "select",    "label": "Ville",                             "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / Quartier",                "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur",                    "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                         "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                          "required": false },
+    "type_vendeur":         { "type": "select",    "label": "Vous êtes",                         "required": true,  "options": ["Particulier", "Boutique / Revendeur", "Créateur / Styliste", "Importateur"] },
+
+    "marque":               { "type": "text",      "label": "Marque",                            "required": false },
+    "genre":                { "type": "select",    "label": "Genre",                             "required": true,  "options": ["Femme", "Homme", "Enfant fille", "Enfant garçon", "Mixte / Unisexe"] },
+    "taille_vetement":      { "type": "select",    "label": "Taille",                            "required": true,  "options": ["XS", "S", "M", "L", "XL", "XXL", "XXXL", "Sur mesure", "Taille unique"] },
+    "taille_enfant":        { "type": "select",    "label": "Taille enfant",                     "required": true,  "options": ["0–3 mois", "3–6 mois", "6–12 mois", "1–2 ans", "2–4 ans", "4–6 ans", "6–8 ans", "8–10 ans", "10–12 ans", "12–14 ans", "14–16 ans"] },
+    "couleur":              { "type": "text",      "label": "Couleur(s)",                        "required": false },
+    "matiere":              { "type": "select",    "label": "Matière principale",                "required": false, "options": ["Coton", "Lin", "Soie", "Polyester", "Dentelle", "Bazin", "Wax / Ankara", "Kente", "Bogolan", "Tissu mixte", "Autre"] },
+    "type_vetement":        { "type": "select",    "label": "Type de vêtement",                 "required": true,  "options": ["Robe", "Jupe", "Pantalon", "Chemise / Chemisier", "T-shirt", "Veste / Blazer", "Manteau", "Ensemble / Tailleur", "Sous-vêtement", "Maillot de bain", "Pyjama / Lingerie", "Sportswear", "Combinaison", "Autre"] },
+    "style_africain":       { "type": "select",    "label": "Style",                             "required": false, "options": ["Boubou", "Kaftan", "Dashiki", "Tenue de cérémonie", "Tenue de mariage", "Complet wax", "Robe wax", "Ensemble pagne", "Brodé main", "Autre"] },
+    "sur_mesure":           { "type": "boolean",   "label": "Sur mesure / Commande possible",    "required": false },
+    "delai_confection":     { "type": "text",      "label": "Délai de confection",               "required": false },
+
+    "pointure":             { "type": "select",    "label": "Pointure",                          "required": true,  "options": ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47+"] },
+    "pointure_enfant":      { "type": "select",    "label": "Pointure enfant",                   "required": true,  "options": ["18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34"] },
+    "type_chaussure":       { "type": "select",    "label": "Type de chaussure",                 "required": true,  "options": ["Escarpins / Talons", "Sandales", "Ballerines", "Baskets / Sneakers", "Mocassins / Chaussures de ville", "Bottes", "Babouches / Tongs", "Chaussures de sport", "Chaussures de sécurité", "Autre"] },
+    "matiere_chaussure":    { "type": "select",    "label": "Matière",                           "required": false, "options": ["Cuir véritable", "Cuir synthétique", "Tissu", "Caoutchouc", "Autre"] },
+    "hauteur_talon":        { "type": "select",    "label": "Hauteur du talon",                  "required": false, "options": ["Plat (0–2 cm)", "Petit talon (2–5 cm)", "Talon moyen (5–8 cm)", "Haut talon (8 cm+)"] },
+
+    "type_sac":             { "type": "select",    "label": "Type de sac",                       "required": true,  "options": ["Sac à main", "Sac à bandoulière", "Sac à dos", "Sac de voyage", "Valise", "Sac de sport", "Pochette / Clutch", "Tote bag", "Sac de marché", "Autre"] },
+    "matiere_sac":          { "type": "select",    "label": "Matière",                           "required": false, "options": ["Cuir véritable", "Cuir synthétique", "Toile", "Raphia / Paille", "Tissu wax", "Plastique rigide", "Autre"] },
+    "dimensions_valise":    { "type": "select",    "label": "Taille valise",                     "required": false, "options": ["Cabine (max 55cm)", "Moyenne (65–70cm)", "Grande (75–80cm)", "Très grande (85cm+)"] },
+    "nb_roues":             { "type": "select",    "label": "Roues",                             "required": false, "options": ["2 roues", "4 roues (spinner)"] },
+
+    "type_montre":          { "type": "select",    "label": "Type de montre",                    "required": true,  "options": ["Montre analogique", "Montre digitale", "Montre connectée (smartwatch)", "Montre de sport", "Montre de luxe"] },
+    "mouvement":            { "type": "select",    "label": "Mouvement",                         "required": false, "options": ["Quartz", "Automatique", "Solaire", "Électronique"] },
+    "matiere_bracelet":     { "type": "select",    "label": "Bracelet",                          "required": false, "options": ["Acier", "Cuir", "Caoutchouc / Silicone", "Tissu", "Or", "Autre"] },
+    "etanche":              { "type": "boolean",   "label": "Étanche",                           "required": false },
+
+    "type_bijou":           { "type": "select",    "label": "Type de bijou",                     "required": true,  "options": ["Collier", "Bracelet", "Bague", "Boucles d'oreilles", "Cheville", "Parure complète", "Pendentif", "Autre"] },
+    "matiere_bijou":        { "type": "select",    "label": "Matière",                           "required": true,  "options": ["Or 18 carats", "Or 14 carats", "Plaqué or", "Argent", "Argent plaqué", "Perles", "Pierres naturelles", "Fantaisie / Résine", "Bois / Ivoire végétal", "Cauris / Matériaux africains"] },
+    "pierre":               { "type": "text",      "label": "Pierre(s) / Ornement(s)",           "required": false },
+    "certificat_authenticite":{ "type": "boolean", "label": "Certificat d'authenticité",         "required": false },
+
+    "type_accessoire":      { "type": "select",    "label": "Type d'accessoire",                 "required": true,  "options": ["Ceinture", "Écharpe / Foulard", "Chapeau / Casquette", "Lunettes de soleil", "Gants", "Cravate / Nœud papillon", "Chèche / Turban", "Gris-gris / Bracelet traditionnel", "Porte-monnaie", "Autre"] },
+    "matiere_accessoire":   { "type": "text",      "label": "Matière",                           "required": false }
+  }
+}

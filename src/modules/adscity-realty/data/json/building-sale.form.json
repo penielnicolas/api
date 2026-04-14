@@ -1,0 +1,142 @@
+{
+    "slug": "building-sale",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Immeuble R+3 de 12 appartements à vendre – Marcory",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "floors",
+            "label": "Nombre de niveaux",
+            "type": "select",
+            "options": [
+                "R+1",
+                "R+2",
+                "R+3",
+                "R+4",
+                "R+5 et plus"
+            ],
+            "required": true
+        },
+        {
+            "name": "totalUnits",
+            "label": "Nombre total de logements",
+            "type": "number",
+            "min": 2,
+            "required": true
+        },
+        {
+            "name": "unitTypes",
+            "label": "Types de logements",
+            "type": "checkbox",
+            "options": [
+                "Chambres",
+                "Studios",
+                "Appartements 2 pièces",
+                "Appartements 3 pièces",
+                "Appartements 4 pièces et plus"
+            ],
+            "required": true
+        },
+        {
+            "name": "landSurface",
+            "label": "Superficie du terrain (m²)",
+            "type": "number",
+            "min": 150,
+            "required": true
+        },
+        {
+            "name": "builtSurface",
+            "label": "Surface bâtie totale (m²)",
+            "type": "number",
+            "min": 200,
+            "required": true
+        },
+        {
+            "name": "occupancyStatus",
+            "label": "État d’occupation",
+            "type": "select",
+            "options": [
+                "Totalement loué",
+                "Partiellement loué",
+                "Libre"
+            ],
+            "required": true
+        },
+        {
+            "name": "monthlyIncome",
+            "label": "Revenus locatifs mensuels (FCFA)",
+            "type": "number",
+            "min": 0,
+            "required": false
+        },
+        {
+            "name": "amenities",
+            "label": "Équipements",
+            "type": "checkbox",
+            "options": [
+                "Parking",
+                "Cour",
+                "Clôture",
+                "Sécurité",
+                "Compteurs individuels",
+                "Accès goudronné"
+            ],
+            "required": false
+        },
+        {
+            "name": "condition",
+            "label": "État général",
+            "type": "select",
+            "options": [
+                "Neuf",
+                "Très bon état",
+                "Bon état",
+                "À rénover"
+            ],
+            "required": true
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix de vente",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "legalDocuments",
+            "label": "Documents disponibles",
+            "type": "checkbox",
+            "options": [
+                "ACD",
+                "Titre foncier",
+                "Arrêté de concession",
+                "Permis de construire"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description de l’immeuble",
+            "type": "textarea",
+            "placeholder": "Décrivez la composition, l’état, les loyers, l’environnement…",
+            "required": true,
+            "minLength": 150
+        }
+    ]
+}

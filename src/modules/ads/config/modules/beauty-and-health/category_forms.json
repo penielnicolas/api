@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Beauté & Santé"
+  },
+
+  "category_forms": [
+    {
+      "slug": "makeup-manucure",
+      "label": "Maquillage & Manucure",
+      "form_groups": ["fg_base_beaute", "fg_maquillage", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "perfumery",
+      "label": "Parfumerie",
+      "form_groups": ["fg_base_beaute", "fg_parfum", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "device-accessories",
+      "label": "Appareils et accessoires (beauté & santé)",
+      "form_groups": ["fg_base_beaute", "fg_appareil", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "care-hygiene",
+      "label": "Soins et hygiène",
+      "form_groups": ["fg_base_beaute", "fg_soin", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "hair-products",
+      "label": "Produits capillaires",
+      "form_groups": ["fg_base_beaute", "fg_capillaire", "fg_localisation_vente", "fg_contact_vente"]
+    },
+    {
+      "slug": "medical-products",
+      "label": "Produits médicaux (matériel, soins, protection)",
+      "form_groups": ["fg_base_beaute", "fg_medical", "fg_localisation_vente", "fg_contact_vente"]
+    }
+  ]
+}

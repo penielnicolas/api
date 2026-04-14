@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Automobile"
+  },
+  "field_groups": [
+    {
+      "id": "fg_contact",
+      "label": "Contact & localisation",
+      "fields": [
+        "contact_nom",
+        "contact_tel",
+        "whatsapp",
+        "localisation",
+        "description",
+        "photos"
+      ]
+    },
+    {
+      "id": "fg_vehicle_base",
+      "label": "Informations générales",
+      "fields": [
+        "marque",
+        "modele",
+        "annee",
+        "etat",
+        "couleur",
+        "prix"
+      ]
+    },
+    {
+      "id": "fg_motorisation",
+      "label": "Motorisation & caractéristiques",
+      "fields": [
+        "carburant",
+        "cylindree",
+        "puissance_cv",
+        "transmission",
+        "kilometrage",
+        "nb_portes",
+        "nb_places",
+        "type_carrosserie",
+        "climatisation",
+        "direction_assistee"
+      ]
+    },
+    {
+      "id": "fg_admin_vehicle",
+      "label": "Situation administrative",
+      "fields": [
+        "dossier_douane",
+        "visite_technique",
+        "premiere_main"
+      ]
+    },
+    {
+      "id": "fg_heavy_vehicle",
+      "label": "Véhicule lourd",
+      "fields": [
+        "ptac",
+        "charge_utile",
+        "nombre_essieux",
+        "type_benne",
+        "cabine"
+      ]
+    },
+    {
+      "id": "fg_engin_chantier",
+      "label": "Engin de chantier",
+      "fields": [
+        "type_engin",
+        "charge_utile",
+        "heures_usage",
+        "ptac"
+      ]
+    },
+    {
+      "id": "fg_tracteur_agricole",
+      "label": "Tracteur agricole",
+      "fields": [
+        "type_tracteur",
+        "puissance_tracteur",
+        "heures_usage"
+      ]
+    },
+    {
+      "id": "fg_remorque",
+      "label": "Remorque",
+      "fields": [
+        "type_remorque",
+        "charge_utile",
+        "longueur_remorque",
+        "nombre_essieux"
+      ]
+    },
+    {
+      "id": "fg_rental",
+      "label": "Conditions de location",
+      "fields": [
+        "prix_journalier",
+        "prix_hebdo",
+        "caution",
+        "duree_min",
+        "chauffeur_inclus",
+        "disponibilite",
+        "kilometrage_inclus"
+      ]
+    },
+    {
+      "id": "fg_moto",
+      "label": "Moto / Deux-roues",
+      "fields": [
+        "type_moto",
+        "cylindree",
+        "puissance_cv",
+        "kilometrage",
+        "permis_requis"
+      ]
+    },
+    {
+      "id": "fg_maritime",
+      "label": "Transport maritime",
+      "fields": [
+        "type_embarcation",
+        "capacite_passagers",
+        "longueur_m",
+        "motorisation_marine",
+        "immatriculation_port"
+      ]
+    },
+    {
+      "id": "fg_accessory",
+      "label": "Accessoire / Pièce détachée",
+      "fields": [
+        "type_piece",
+        "compatibilite",
+        "etat_piece",
+        "reference",
+        "origine",
+        "prix"
+      ]
+    }
+  ]
+}

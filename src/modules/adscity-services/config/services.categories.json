@@ -1,0 +1,274 @@
+[
+    {
+        "name": "Bricolage & maison",
+        "slug": "bricolage-maison",
+        "image": "bricolage-maison.png",
+        "level": 1,
+        "children": [
+            {
+                "name": "Plomberie",
+                "slug": "plomberie",
+                "image": "plomberie.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Électricité",
+                "slug": "electricite",
+                "image": "electricite.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Réparations générales",
+                "slug": "reparations",
+                "image": "reparations.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Ménage & nettoyage",
+                "slug": "menage",
+                "image": "menage.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Jardinage",
+                "slug": "jardinage",
+                "image": "jardinage.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Climatisation & électroménager",
+                "slug": "electromenager",
+                "image": "electromenager.png",
+                "module": "services",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Transport & déménagement",
+        "slug": "transport-demenagement",
+        "image": "transport.png",
+        "level": 1,
+        "children": [
+            {
+                "name": "Coursiers",
+                "slug": "coursiers",
+                "image": "coursiers.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Transport de marchandises",
+                "slug": "transport-marchandises",
+                "image": "transport-marchandises.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Déménagement",
+                "slug": "demenagement",
+                "image": "demenagement.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Location de véhicules",
+                "slug": "location-vehicules",
+                "image": "location-vehicules.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Voitures d'occasion",
+                "slug": "used-cars",
+                "image": "used-cars.png",
+                "module": "auto",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Beauté & bien-être",
+        "slug": "beaute-bien-etre",
+        "image": "beaute.png",
+        "level": 1,
+        "children": [
+            {
+                "name": "Coiffure",
+                "slug": "coiffure",
+                "image": "coiffure.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Manucure & pédicure",
+                "slug": "manucure",
+                "image": "manucure.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Maquillage",
+                "slug": "maquillage",
+                "image": "maquillage.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Soins visage & corps",
+                "slug": "soins-corps",
+                "image": "soins.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Massages",
+                "slug": "massages",
+                "image": "massages.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Coiffure à domicile",
+                "slug": "coiffure-domicile",
+                "image": "coiffure-domicile.png",
+                "module": "services",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Soutien & formation",
+        "slug": "soutien-formation",
+        "image": "formation.png",
+        "level": 1,
+        "children": [
+            {
+                "name": "Cours particuliers",
+                "slug": "cours-particuliers",
+                "image": "cours.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Cours de langues",
+                "slug": "cours-langues",
+                "image": "langues.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Cours de conduite",
+                "slug": "cours-conduite",
+                "image": "conduite.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Soutien scolaire",
+                "slug": "soutien-scolaire",
+                "image": "soutien.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Formation informatique",
+                "slug": "formation-informatique",
+                "image": "formation-info.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Cours de musique",
+                "slug": "cours-musique",
+                "image": "musique.png",
+                "module": "services",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Services professionnels",
+        "slug": "services-professionnels",
+        "image": "professionnels.png",
+        "level": 1,
+        "children": [
+            {
+                "name": "Aide informatique",
+                "slug": "aide-informatique",
+                "image": "aide-info.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Design d'intérieur",
+                "slug": "design-interieur",
+                "image": "design.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Services juridiques",
+                "slug": "services-juridiques",
+                "image": "juridique.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Comptabilité",
+                "slug": "comptabilite",
+                "image": "compta.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Photographie & vidéo",
+                "slug": "photographie",
+                "image": "photo.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Traduction",
+                "slug": "traduction",
+                "image": "traduction.png",
+                "module": "services",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Santé & bien-être animal",
+        "slug": "sante-animale",
+        "image": "animaux.png",
+        "level": 1,
+        "children": [
+            {
+                "name": "Toilettage",
+                "slug": "toilettage",
+                "image": "toilettage.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Garde d'animaux",
+                "slug": "garde-animaux",
+                "image": "garde-animaux.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Promenade de chiens",
+                "slug": "promenade-chiens",
+                "image": "promenade.png",
+                "module": "services",
+                "level": 2
+            }
+        ]
+    }
+]

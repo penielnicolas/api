@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Emploi"
+  },
+
+  "category_forms": [
+    {
+      "slug": "job-offers",
+      "label": "Offres d'emploi",
+      "note": "type_contrat limité à CDI, CDD, Contrat de projet côté UI",
+      "form_groups": ["fg_poste_base", "fg_contrat", "fg_localisation_emploi", "fg_remuneration", "fg_profil_requis", "fg_recruteur"]
+    },
+    {
+      "slug": "internships",
+      "label": "Stages",
+      "note": "type_contrat forcé à Stage côté UI",
+      "form_groups": ["fg_poste_base", "fg_stage", "fg_localisation_emploi", "fg_profil_requis", "fg_recruteur"]
+    },
+    {
+      "slug": "freelance-missions",
+      "label": "Freelance & missions",
+      "note": "type_contrat forcé à Freelance / Mission côté UI",
+      "form_groups": ["fg_poste_base", "fg_freelance", "fg_localisation_emploi", "fg_profil_requis", "fg_recruteur"]
+    },
+    {
+      "slug": "vocational-training",
+      "label": "Formation professionnelle",
+      "note": "Formulaire orienté organisme de formation, pas recruteur",
+      "form_groups": ["fg_formation", "fg_localisation_emploi", "fg_recruteur"]
+    },
+    {
+      "slug": "temporary-work",
+      "label": "Intérim",
+      "note": "type_contrat forcé à Intérim côté UI",
+      "form_groups": ["fg_poste_base", "fg_interim", "fg_contrat", "fg_localisation_emploi", "fg_remuneration", "fg_profil_requis", "fg_recruteur"]
+    }
+  ]
+}

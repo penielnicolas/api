@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Animaux"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_contact_animal",
+      "label": "Vendeur / Prestataire",
+      "fields": ["type_vendeur", "livraison"]
+    },
+    {
+      "id": "fg_annonce_animal",
+      "label": "Annonce",
+      "fields": ["titre_annonce", "photos", "prix", "prix_negociable", "gratuit", "description"]
+    },
+    {
+      "id": "fg_animal_sante",
+      "label": "Santé & documents",
+      "fields": ["vaccine", "vermifuge", "sterilise", "puce_electronique", "carnet_sante"]
+    },
+    {
+      "id": "fg_animal_base",
+      "label": "Informations générales",
+      "fields": ["age_animal", "sexe_animal", "couleur_robe", "lof_pedigree"]
+    },
+    {
+      "id": "fg_chien",
+      "label": "Chien",
+      "fields": ["race_chien", "taille_chien", "usage_chien"]
+    },
+    {
+      "id": "fg_chat",
+      "label": "Chat",
+      "fields": ["race_chat", "poil_chat", "interieur_exterieur"]
+    },
+    {
+      "id": "fg_oiseau",
+      "label": "Oiseau",
+      "fields": ["espece_oiseau", "age_animal", "sexe_animal", "parle", "bague", "cage_incluse"]
+    },
+    {
+      "id": "fg_lapin",
+      "label": "Lapin",
+      "fields": ["espece_lapin", "age_animal", "sexe_animal", "couleur_robe"]
+    },
+    {
+      "id": "fg_reptile",
+      "label": "Reptile",
+      "fields": ["espece_reptile", "age_animal", "sexe_animal", "venimeux", "cites", "terrarium_inclus"]
+    },
+    {
+      "id": "fg_ferme",
+      "label": "Animal de ferme",
+      "fields": ["espece_ferme", "nb_animaux", "age_ferme", "poids_estime", "prix_unitaire", "vente_lot", "traitement_veto"]
+    },
+    {
+      "id": "fg_produit_animal",
+      "label": "Produit / Matériel",
+      "fields": ["type_produit_animal", "animal_cible", "marque_produit", "poids_contenu", "etat_produit"]
+    },
+    {
+      "id": "fg_service_animal",
+      "label": "Service",
+      "fields": ["type_service", "prix_service", "prix_type_service", "deplacement", "animaux_acceptes", "qualification"]
+    }
+  ]
+}

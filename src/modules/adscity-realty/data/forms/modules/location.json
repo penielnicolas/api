@@ -1,0 +1,32 @@
+{
+    "id": "location",
+    "label": "Localisation du bien",
+    "fields": [
+        {
+            "name": "city",
+            "type": "city-autocomplete",
+            "label": "Ville",
+            "placeholder": "Ex: Abidjan, Bouaké, San-Pédro",
+            "required": true,
+            "source": {
+                "type": "api",
+                "endpoint": "/cities/ci"
+            }
+        },
+        {
+            "name": "district",
+            "type": "district-autocomplete",
+            "label": "Quartier / Commune",
+            "placeholder": "Ex: Cocody, Yopougon",
+            "requiredIf": {
+                "city": [
+                    "Abidjan"
+                ]
+            },
+            "source": {
+                "type": "api",
+                "endpoint": "/cities/ci/{city}/districts"
+            }
+        }
+    ]
+}

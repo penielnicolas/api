@@ -1,0 +1,44 @@
+{
+    "id": "images",
+    "label": "Photos & médias",
+    "fields": [
+        {
+            "name": "images",
+            "type": "image-upload",
+            "label": "Photos du bien",
+            "required": true,
+            "min": 3,
+            "max": 15,
+            "accept": [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ],
+            "maxSizeMB": 5,
+            "helperText": "Ajoutez au moins 3 photos de qualité. La première sera utilisée comme photo principale."
+        },
+        {
+            "name": "coverIndex",
+            "type": "number",
+            "label": "Photo principale",
+            "default": 0,
+            "hidden": true
+        },
+        {
+            "name": "video",
+            "type": "video-upload",
+            "label": "Vidéo (optionnel)",
+            "accept": [
+                "video/mp4",
+                "video/webm"
+            ],
+            "maxSizeMB": 50,
+            "visibleIf": {
+                "postType": [
+                    "sale",
+                    "long-term-location"
+                ]
+            }
+        }
+    ]
+}

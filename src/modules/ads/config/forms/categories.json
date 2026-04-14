@@ -1,0 +1,69 @@
+{
+    "categories": [
+        {
+            "id": "real-estate",
+            "label": "Immobilier",
+            "config-file": "real-estate.json"
+        },
+        {
+            "id": "auto",
+            "label": "Automobile",
+            "config-file": "auto.json"
+        },
+        {
+            "id": "phones-tablets",
+            "label": "Téléphones et tablettes",
+            "config-file": "phones-tablets.json"
+        },
+        {
+            "id": "fashion-and-beauty",
+            "label": "Mode et beauté",
+            "config-file": "fashion-and-beauty.json"
+        },
+        {
+            "id": "electronics",
+            "label": "Informatique & Électronique",
+            "config-file": "electronics.json"
+        },
+        {
+            "id": "home-appliances",
+            "label": "Maison & Électroménager",
+            "config-file": "home-appliances.json"
+        },
+        {
+            "id": "kids-baby",
+            "label": "Enfants & Bébé",
+            "config-file": "kids-baby.json"
+        },
+        {
+            "id": "jobs",
+            "label": "Emploi",
+            "config-file": "jobs.json"
+        },
+        {
+            "id": "services",
+            "label": "Services",
+            "config-file": "services.json"
+        },
+        {
+            "id": "industrial",
+            "label": "Matériaux & Industrie",
+            "config-file": "industrial.json"
+        },
+        {
+            "id": "pets",
+            "label": "Animaux",
+            "config-file": "pets.json"
+        },
+        {
+            "id": "leisure",
+            "label": "Loisirs & Divertissements",
+            "config-file": "leisure.json"
+        },
+        {
+            "id": "food-and-nutrition",
+            "label": "Alimentation & Nutrition",
+            "config-file": "food-and-nutrition.json"
+        }
+    ]
+}

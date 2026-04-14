@@ -1,0 +1,111 @@
+{
+    "slug": "apartment-sale",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Appartement 4 pièces à vendre – Cocody Angré",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "rooms",
+            "label": "Nombre de pièces",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "bedrooms",
+            "label": "Chambres",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "bathrooms",
+            "label": "Salles de bain",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "surface",
+            "label": "Superficie (m²)",
+            "type": "number",
+            "min": 10,
+            "required": true
+        },
+        {
+            "name": "floor",
+            "label": "Étage",
+            "type": "number",
+            "min": 0,
+            "required": false
+        },
+        {
+            "name": "amenities",
+            "label": "Équipements / Commodités",
+            "type": "checkbox",
+            "options": [
+                "Ascenseur",
+                "Parking",
+                "Sécurité",
+                "Climatisation",
+                "Balcon"
+            ],
+            "required": false
+        },
+        {
+            "name": "condition",
+            "label": "État du bien",
+            "type": "select",
+            "options": [
+                "Neuf",
+                "Très bon état",
+                "Bon état",
+                "À rénover"
+            ],
+            "required": true
+        },
+        {
+            "name": "priceType",
+            "label": "Type de prix",
+            "type": "select",
+            "options": [
+                "Fixe",
+                "Négociable",
+                "À partir de"
+            ],
+            "required": true
+        },
+        {
+            "name": "price",
+            "label": "Prix de vente",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "legalDocuments",
+            "label": "Documents disponibles",
+            "type": "checkbox",
+            "options": [
+                "ACD",
+                "Titre foncier",
+                "Arrêté de concession",
+                "Attestation de propriété"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description de l'appartement",
+            "type": "textarea",
+            "placeholder": "Décrivez l’appartement, l’état général, l’immeuble, le quartier…",
+            "required": true,
+            "minLength": 120
+        }
+    ]
+}

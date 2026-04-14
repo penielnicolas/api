@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Beauté & Santé"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",                  "required": true },
+    "description":          { "type": "textarea",  "label": "Description du produit",              "required": true },
+    "photos":               { "type": "images",    "label": "Photos du produit",                   "required": true, "max": 8 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                         "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable",                     "required": false },
+    "etat_produit":         { "type": "select",    "label": "État du produit",                     "required": true,  "options": ["Neuf (jamais utilisé)", "Comme neuf", "Très bon état", "Bon état", "État correct", "Usage unique / Testé"] },
+    "ville":                { "type": "select",    "label": "Ville de vente",                      "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / quartier",                  "required": false },
+    "livraison_possible":   { "type": "boolean",   "label": "Livraison possible",                  "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur",                      "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                           "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                            "required": false },
+
+    "type_maquillage":      { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Fond de teint / CC Cream", "Correcteur / Anti-cernes", "Poudre (libre / compacte)", "Blush / Highlighter", "Fard à paupières", "Eye-liner / Khôl", "Mascara", "Rouge à lèvres / Lipstick", "Gloss / Lip oil", "Crayon à lèvres", "Démaquillant", "Pinceaux / Spatules", "Pose ongles (faux ongles)", "Vernis à ongles", "Lampe UV/LED ongles", "Lot maquillage", "Autre"] },
+    "marque_maquillage":    { "type": "text",      "label": "Marque",                              "required": false },
+    "couleur_maquillage":   { "type": "text",      "label": "Couleur / Teinte / Nuancier",         "required": false },
+    "teinte_peau":          { "type": "select",    "label": "Teinte recommandée (fond de teint)",  "required": false, "options": ["Claire (Clair)", "Moyenne (Cappuccino)", "Foncée (Chocolat)", "Très foncée (Ebène)", "Toutes teintes"] },
+    "non_comedogene":       { "type": "boolean",   "label": "Non comédogène",                      "required": false },
+    "hypoallergenique":     { "type": "boolean",   "label": "Hypoallergénique",                    "required": false },
+
+    "type_parfum":          { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Parfum (Extrait)", "Eau de parfum (EDP)", "Eau de toilette (EDT)", "Eau de Cologne", "Brume corporelle", "Déodorant / Anti-transpirant", "Parfum voiture / Ambiance", "Lot échantillons / Déclinaisons", "Autre"] },
+    "marque_parfum":        { "type": "text",      "label": "Marque",                              "required": true },
+    "nom_parfum":           { "type": "text",      "label": "Nom du parfum",                       "required": true },
+    "contenance_ml":        { "type": "number",    "label": "Contenance (ml)",                     "required": false },
+    "genre_parfum":         { "type": "select",    "label": "Genre",                               "required": false, "options": ["Femme", "Homme", "Mixte / Unisexe"] },
+    "frais_emballage":      { "type": "boolean",   "label": "Emballage d'origine / scellé",        "required": false },
+
+    "type_appareil":        { "type": "select",    "label": "Type d'appareil",                     "required": true,  "options": ["Sèche-cheveux", "Fer à lisser / Boucleur", "Tondeuse à cheveux / Barbier", "Rasoir électrique", "Appareil de soin du visage (nettoyeur)", "Masque LED / Lumière", "Appareil de massage", "Pèse-personne électronique", "Tensiomètre / Tensio", "Glucomètre / Lecteur glycémie", "Thermomètre électronique", "Nebuliseur / Inhalateur", "Lampe UV/LED (ongles)", "Autre"] },
+    "marque_appareil":      { "type": "text",      "label": "Marque",                              "required": false },
+    "modele_appareil":      { "type": "text",      "label": "Modèle",                              "required": false },
+    "puissance_watts":      { "type": "number",    "label": "Puissance (Watts)",                   "required": false },
+    "batterie_rechargeable":{ "type": "boolean",   "label": "Batterie rechargeable",               "required": false },
+    "accessoires_inclus":   { "type": "text",      "label": "Accessoires inclus (embouts, brosses, etc.)", "required": false },
+    "certification_medicale": { "type": "boolean", "label": "Certification médicale / CE",         "required": false },
+    "neuf_occasion":        { "type": "select",    "label": "Neuf ou occasion",                    "required": false, "options": ["Neuf", "Occasion (peu servi)", "Occasion (état correct)"] },
+
+    "type_soin":            { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Crème hydratante / Corps", "Gel douche / Savon liquide", "Savon solide (Marseille, Dudu Osun)", "Gommage / Exfoliant", "Huile corporelle / Massage", "Déodorant / Anti-transpirant", "Crème solaire / SPF", "Anti-moustique / Répulsif", "Dentifrice / Brossette", "Lot hygiène", "Autre"] },
+    "marque_soin":          { "type": "text",      "label": "Marque",                              "required": false },
+    "type_peau":            { "type": "select",    "label": "Type de peau (crèmes)",               "required": false, "options": ["Peau normale", "Peau sèche", "Peau grasse", "Peau mixte", "Peau sensible", "Toutes peaux"] },
+    "sans_paraben":         { "type": "boolean",   "label": "Sans parabens",                       "required": false },
+    "sans_sulfate":         { "type": "boolean",   "label": "Sans sulfates",                       "required": false },
+    "naturel_bio":          { "type": "boolean",   "label": "Produit naturel / Bio / Artisanal",   "required": false },
+    "produit_africain":     { "type": "boolean",   "label": "Produit africain (karité, cacao, etc.)", "required": false },
+    "contenance_ml_soin":   { "type": "number",    "label": "Contenance (ml / g)",                 "required": false },
+    "scelle_hygiene":       { "type": "boolean",   "label": "Produit scellé / Neuf",               "required": false },
+
+    "type_capillaire":      { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Shampoing", "Après-shampoing", "Masque capillaire", "Huile capillaire (coco, ricin, argan)", "Sérums / Brillance", "Lait / Crème coiffante", "Gel / Wax / Fixateur", "Soin défrisant / Lissage", "Soin naturels (shea, aloe vera)", "Colorant / Teinture", "Permanent / Défrisant", "Lot capillaire", "Autre"] },
+    "marque_capillaire":    { "type": "text",      "label": "Marque",                              "required": false },
+    "type_cheveux":         { "type": "select",    "label": "Type de cheveux cible",               "required": false, "options": ["Cheveux crépus / afro", "Cheveux bouclés / frisés", "Cheveux lisses / défrisés", "Cheveux naturels / transition", "Cheveux abîmés / colorés", "Tous types"] },
+    "sans_silicone":        { "type": "boolean",   "label": "Sans silicone",                       "required": false },
+    "sans_alcool":          { "type": "boolean",   "label": "Sans alcool",                         "required": false },
+    "produit_africain_cap": { "type": "boolean",   "label": "Produit naturel / africain (beurre de karité, etc.)", "required": false },
+
+    "type_medical":         { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Masque chirurgical / Protection", "Gel hydroalcoolique", "Pansement / Compresse / Sparadrap", "Thermomètre", "Tensiomètre / Tensio", "Glucomètre / Lecteur glycémie", "Oxymètre de pouls", "Nebuliseur / Inhalateur", "Orthèse / Attelle / Cane", "Fauteuil roulant", "Lit médicalisé", "Bas de contention", "Matériel de perfusion / Seringue", "Pilulier / Boîte à médicaments", "Autre"] },
+    "marque_medicale":      { "type": "text",      "label": "Marque",                              "required": false },
+    "certifie_medical":     { "type": "boolean",   "label": "Certifié / Norme CE / FDA",           "required": false },
+    "prescription_requise": { "type": "boolean",   "label": "Nécessite une prescription",          "required": false },
+    "etat_materiel":        { "type": "select",    "label": "État du matériel",                    "required": false, "options": ["Neuf", "Occasion (fonctionne parfaitement)", "Occasion (état correct)", "Pour pièces"] },
+    "garantie_medicale":    { "type": "boolean",   "label": "Garantie restante",                   "required": false }
+  }
+}

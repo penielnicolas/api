@@ -1,0 +1,21 @@
+{
+    "group": "common",
+    "title": "Informations générales",
+    "fields": [
+        {
+            "key": "title",
+            "type": "text",
+            "label": "Titre du produit",
+            "required": true,
+            "minLength": 5,
+            "maxLength": 120
+        },
+        {
+            "key": "description",
+            "type": "textarea",
+            "label": "Description",
+            "required": true,
+            "minLength": 20
+        }
+    ]
+}

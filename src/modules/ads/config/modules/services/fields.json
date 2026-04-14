@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Services"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",                "required": true },
+    "description":          { "type": "textarea",  "label": "Description du service",             "required": true },
+    "photos":               { "type": "images",    "label": "Photos / Réalisations",              "required": false, "max": 8 },
+    "ville":                { "type": "select",    "label": "Ville d'intervention",               "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Toute la Côte d'Ivoire", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / Zone couverte",            "required": false },
+    "deplacement":          { "type": "boolean",   "label": "Déplacement à domicile",             "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du prestataire / entreprise",    "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                          "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                           "required": false },
+    "type_prestataire":     { "type": "select",    "label": "Vous êtes",                          "required": true,  "options": ["Particulier / Auto-entrepreneur", "Artisan", "PME / Entreprise", "Agence", "Freelance"] },
+    "experience_ans":       { "type": "select",    "label": "Années d'expérience",                "required": false, "options": ["Moins d'1 an", "1–3 ans", "3–5 ans", "5–10 ans", "10 ans et plus"] },
+    "disponibilite":        { "type": "select",    "label": "Disponibilité",                      "required": false, "options": ["Immédiate", "Sous 48h", "Sous 1 semaine", "Sur rendez-vous"] },
+    "devis_gratuit":        { "type": "boolean",   "label": "Devis gratuit",                      "required": false },
+    "prix":                 { "type": "number",    "label": "Prix indicatif (FCFA)",              "required": false },
+    "prix_type":            { "type": "select",    "label": "Tarification",                       "required": false, "options": ["Prix fixe", "À partir de", "Par heure", "Par jour", "Par km", "Sur devis"] },
+    "garantie":             { "type": "boolean",   "label": "Garantie sur la prestation",         "required": false },
+    "assurance":            { "type": "boolean",   "label": "Assuré / Couverture RC",             "required": false },
+
+    "type_transport":       { "type": "select",    "label": "Type de service",                    "required": true,  "options": ["Transport de personnes (VTC)", "Transport de marchandises", "Déménagement", "Livraison express (moto)", "Livraison inter-villes", "Expédition internationale", "Location de véhicule avec chauffeur", "Transport scolaire", "Ambulance / Transport médical"] },
+    "type_vehicule":        { "type": "select",    "label": "Véhicule utilisé",                   "required": false, "options": ["Moto / Jakarta", "Tricycle (Keke)", "Voiture", "Minibus / Gbaka", "Camionnette", "Camion", "Remorque"] },
+    "capacite_transport":   { "type": "text",      "label": "Capacité / Tonnage",                 "required": false },
+    "zone_couverture":      { "type": "text",      "label": "Zones couvertes",                    "required": false },
+    "suivi_livraison":      { "type": "boolean",   "label": "Suivi en temps réel",                "required": false },
+    "assurance_marchandise":{ "type": "boolean",   "label": "Assurance marchandise",              "required": false },
+
+    "type_renovation":      { "type": "select",    "label": "Type de prestation",                 "required": true,  "options": ["Peinture intérieure", "Peinture extérieure", "Carrelage / Faïence", "Faux plafond", "Menuiserie bois", "Menuiserie aluminium / PVC", "Revêtement de sol", "Plomberie finition", "Électricité finition", "Décoration intérieure", "Pose de parquet", "Ravalement de façade", "Autre"] },
+    "surface_travaux":      { "type": "number",    "label": "Surface concernée (m²)",             "required": false },
+    "type_bien_travaux":    { "type": "select",    "label": "Type de bien",                       "required": false, "options": ["Appartement", "Villa", "Bureau / Commerce", "Immeuble", "Autre"] },
+    "fournitures_incluses": { "type": "boolean",   "label": "Fournitures incluses",               "required": false },
+    "delai_travaux":        { "type": "text",      "label": "Délai estimé",                       "required": false },
+
+    "type_reparation":      { "type": "select",    "label": "Type de réparation / entretien",     "required": true,  "options": ["Plomberie", "Électricité", "Climatisation / Froid", "Électroménager", "Téléphonie / Smartphone", "Informatique / PC", "Télévision / Écran", "Groupe électrogène", "Pompe hydraulique", "Moto / Vélo", "Auto / Camion", "Serrurerie", "Toiture / Étanchéité", "Fosse septique", "Autre"] },
+    "marque_reparee":       { "type": "text",      "label": "Marques prises en charge",           "required": false },
+    "intervention_urgente": { "type": "boolean",   "label": "Intervention d'urgence disponible",  "required": false },
+    "pieces_incluses":      { "type": "boolean",   "label": "Pièces de rechange incluses",        "required": false },
+
+    "type_nettoyage":       { "type": "select",    "label": "Type de nettoyage",                  "required": true,  "options": ["Nettoyage de maison / appartement", "Nettoyage de bureau / commerce", "Nettoyage après travaux / chantier", "Nettoyage de vitres", "Lavage de voiture", "Nettoyage de canapés / moquettes", "Désinfection / Déparasitage", "Nettoyage de fin de bail", "Nettoyage de chantier", "Entretien régulier (contrat)"] },
+    "frequence_nettoyage":  { "type": "select",    "label": "Fréquence possible",                 "required": false, "options": ["Ponctuel", "Hebdomadaire", "Bi-mensuel", "Mensuel", "Sur contrat"] },
+    "produits_fournis":     { "type": "boolean",   "label": "Produits fournis",                   "required": false },
+    "nb_agents":            { "type": "number",    "label": "Nombre d'agents disponibles",        "required": false },
+
+    "type_beaute":          { "type": "select",    "label": "Type de prestation",                 "required": true,  "options": ["Coiffure femme", "Coiffure homme (barbier)", "Tresses / Nattes / Locks", "Maquillage", "Manucure / Pédicure", "Épilation", "Soins du visage", "Massage / Spa", "Extension de cils", "Microblading / Tatouage sourcils", "Henné / Tatouage temporaire", "Coiffure à domicile", "Maquillage mariage / événement"] },
+    "lieu_prestation":      { "type": "select",    "label": "Lieu de la prestation",              "required": true,  "options": ["En salon", "À domicile", "Les deux"] },
+    "pour_qui":             { "type": "select",    "label": "Pour qui",                           "required": false, "options": ["Femmes", "Hommes", "Enfants", "Tous"] },
+    "sur_rdv":              { "type": "boolean",   "label": "Sur rendez-vous uniquement",         "required": false },
+
+    "type_construction":    { "type": "select",    "label": "Type de travaux",                    "required": true,  "options": ["Construction neuve (gros œuvre)", "Extension / Agrandissement", "Fondations", "Maçonnerie / Murs", "Charpente / Toiture", "Béton armé / Dalle", "Terrassement / VRD", "Démolition", "Réhabilitation / Restructuration", "Construction clé en main"] },
+    "type_construction_bien":{ "type": "select",   "label": "Type de bien à construire",          "required": false, "options": ["Villa / Maison", "Immeuble", "Bureau / Commerce", "Entrepôt", "Clôture / Portail", "Autre"] },
+    "surface_construction": { "type": "number",    "label": "Surface à construire (m²)",          "required": false },
+    "plan_architecte":      { "type": "boolean",   "label": "Plan architecte disponible",         "required": false },
+    "agrement_btp":         { "type": "boolean",   "label": "Agréé BTP / CEPICI",                "required": false },
+    "reference_chantiers":  { "type": "boolean",   "label": "Références chantiers disponibles",   "required": false },
+
+    "type_service_biz":     { "type": "select",    "label": "Type de service",                    "required": true,  "options": ["Comptabilité / Audit", "Juridique / Notariat", "Marketing digital / Réseaux sociaux", "Création de site web / App", "Graphisme / Identité visuelle", "Rédaction / Traduction", "Ressources humaines / Recrutement", "Import / Export / Dédouanement", "Secrétariat / Assistanat", "Photographe / Vidéaste", "Communication / RP", "Conseil en gestion / Stratégie", "Impression / Imprimerie", "Autre"] },
+    "secteur_client":       { "type": "select",    "label": "Secteur client cible",               "required": false, "options": ["Tous secteurs", "Commerce / Retail", "BTP / Immobilier", "Santé", "Éducation", "Restauration / Hôtellerie", "ONG / Associations", "Administration publique", "Startups / Tech", "Autre"] },
+    "taille_client":        { "type": "select",    "label": "Taille d'entreprise cible",          "required": false, "options": ["Micro-entreprise / Auto-entrepreneur", "PME (10–200 salariés)", "Grande entreprise", "Tous"] },
+    "contrat_possible":     { "type": "boolean",   "label": "Contrat de prestation possible",     "required": false },
+    "reference_clients":    { "type": "boolean",   "label": "Références clients disponibles",     "required": false },
+
+    "type_formation":       { "type": "select",    "label": "Type de cours / formation",          "required": true,  "options": ["Cours particuliers (primaire)", "Cours particuliers (secondaire)", "Soutien scolaire BAC", "Cours universitaires", "Langues étrangères", "Informatique / Bureautique", "Couture / Mode", "Cuisine / Pâtisserie", "Permis de conduire (moniteur)", "Musique / Chant", "Arts plastiques", "Préparation concours", "Formation professionnelle certifiante", "Autre"] },
+    "matiere":              { "type": "text",      "label": "Matière(s) / Spécialité(s)",         "required": true },
+    "niveau_eleve":         { "type": "select",    "label": "Niveau des élèves",                  "required": false, "options": ["Maternelle / Primaire", "Collège / Lycée", "Terminale / BAC", "Université", "Adulte / Professionnel", "Tous niveaux"] },
+    "format_cours":         { "type": "select",    "label": "Format",                             "required": true,  "options": ["Présentiel à domicile", "Présentiel en centre", "En ligne (visio)", "Groupe", "Individuel", "Les deux"] },
+    "prix_heure":           { "type": "number",    "label": "Prix / heure (FCFA)",                "required": false },
+    "premier_cours_gratuit":{ "type": "boolean",   "label": "Premier cours gratuit / essai",      "required": false },
+    "diplome_enseignant":   { "type": "text",      "label": "Diplôme / Qualification",            "required": false },
+
+    "type_installation":    { "type": "select",    "label": "Type d'installation",                "required": true,  "options": ["Climatisation", "Panneau solaire / Énergie solaire", "Groupe électrogène", "Pompe à eau / Forage", "Antenne TV / Parabole", "Caméra de surveillance / CCTV", "Alarme / Sécurité", "Réseau informatique / Fibre", "Portail automatique", "Système d'interphone", "Ascenseur", "Enseigne lumineuse", "Autre"] },
+    "marque_installation":  { "type": "text",      "label": "Marques installées",                 "required": false },
+    "fourniture_materiel":  { "type": "boolean",   "label": "Fourniture du matériel incluse",     "required": false },
+    "maintenance_apres":    { "type": "boolean",   "label": "Contrat de maintenance disponible",  "required": false },
+    "certification_install":{ "type": "boolean",   "label": "Technicien certifié",                "required": false }
+  }
+}

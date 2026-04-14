@@ -1,0 +1,912 @@
+[
+    {
+        "name": "Automobile",
+        "slug": "auto",
+        "image": "auto.png",
+        "module": "auto",
+        "level": 1,
+        "children": [
+            {
+                "name": "Voitures d'occasion",
+                "slug": "used-cars",
+                "image": "used-cars.png",
+                "module": "auto",
+                "level": 2
+            },
+            {
+                "name": "Voitures neuves",
+                "slug": "new-cars",
+                "image": "new-cars.png",
+                "module": "auto",
+                "level": 2
+            },
+            {
+                "name": "Location de voiture",
+                "slug": "rent-cars",
+                "image": "rent-cars.png",
+                "module": "auto",
+                "level": 2
+            },
+            {
+                "name": "Accessoires",
+                "slug": "cars-parts",
+                "image": "cars-parts.png",
+                "module": "auto",
+                "level": 2
+            },
+            {
+                "name": "Camions et matériel spécial",
+                "slug": "trucks-special-equipment",
+                "image": "trucks-special-equipment.png",
+                "module": "auto",
+                "level": 2,
+                "children": [
+                    {
+                        "name": "Camions",
+                        "slug": "trucks",
+                        "image": "trucks.png",
+                        "level": 3
+                    },
+                    {
+                        "name": "Tracteur agricole",
+                        "slug": "agricultural-tractor",
+                        "image": "agricultural-tractor.png",
+                        "level": 3
+                    },
+                    {
+                        "name": "Tracteurs routiers",
+                        "slug": "tractor-trucks",
+                        "image": "tractor-trucks.png",
+                        "level": 3
+                    },
+                    {
+                        "name": "Remorques",
+                        "slug": "trailers",
+                        "image": "trailers.png",
+                        "level": 3
+                    },
+                    {
+                        "name": "Camion excavator",
+                        "slug": "excavator-truck",
+                        "image": "excavator-truck.png",
+                        "level": 3
+                    }
+                ]
+            },
+            {
+                "name": "Location d'équipement spécial",
+                "slug": "rent-special-equipment",
+                "image": "rent-special-equipment.png",
+                "module": "auto",
+                "level": 2
+            },
+            {
+                "name": "Motocycles",
+                "slug": "motocycles",
+                "image": "motocycles.png",
+                "module": "auto",
+                "level": 2
+            },
+            {
+                "name": "Transports maritime",
+                "slug": "water-transport",
+                "image": "water-transport.png",
+                "module": "auto",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Immobilier",
+        "slug": "real-estate",
+        "image": "real-estate.png",
+        "module": "real-estate",
+        "level": 1,
+        "children": [
+            {
+                "name": "Appartements",
+                "slug": "apartments",
+                "image": "apartments.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Villas",
+                "slug": "villas",
+                "image": "villas.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Immeubles",
+                "slug": "buildings",
+                "image": "buildings.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Bureaux & Commerces",
+                "slug": "commercial-office",
+                "image": "commercial-office.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Appartements meublés",
+                "slug": "furnished-apartments",
+                "image": "furnished-apartments.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Maisons de vacances",
+                "slug": "holiday-home",
+                "image": "holiday-home.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Studio",
+                "slug": "studio",
+                "image": "studio.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Chambres",
+                "slug": "rooms",
+                "image": "rooms.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Terrains",
+                "slug": "land",
+                "image": "land.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Logement social",
+                "slug": "social-housing",
+                "image": "social-housing.png",
+                "module": "real-estate",
+                "level": 2
+            },
+            {
+                "name": "Terrains agricoles",
+                "slug": "agricultural-land",
+                "image": "agricultural-land.png",
+                "module": "real-estate",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Emploi",
+        "slug": "jobs",
+        "image": "jobs.png",
+        "module": "jobs",
+        "level": 1,
+        "children": [
+            {
+                "name": "Offres d'emploi",
+                "slug": "job-offers",
+                "image": "job-offers.png",
+                "module": "jobs",
+                "level": 2
+            },
+            {
+                "name": "Stages",
+                "slug": "internships",
+                "image": "internships.png",
+                "module": "jobs",
+                "level": 2
+            },
+            {
+                "name": "Freelance et missions",
+                "slug": "freelance-missions",
+                "image": "freelance-missions.png",
+                "module": "jobs",
+                "level": 2
+            },
+            {
+                "name": "Formation professionnelle",
+                "slug": "vocational-training",
+                "image": "vocational-training.png",
+                "module": "jobs",
+                "level": 2
+            },
+            {
+                "name": "Intérim",
+                "slug": "temporary-work",
+                "image": "temporary-work.png",
+                "module": "jobs",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Mode & Accessoires",
+        "slug": "fashion",
+        "image": "fashion.png",
+        "module": "fashion",
+        "level": 1,
+        "children": [
+            {
+                "name": "Vêtements femmes",
+                "slug": "women-clothing",
+                "image": "women-clothing.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Vêtements hommes",
+                "slug": "men-clothing",
+                "image": "men-clothing.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Vêtements enfants",
+                "slug": "kids-clothing",
+                "image": "kids-clothing.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Tenues africaines",
+                "slug": "african-clothing",
+                "image": "african-clothing.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Chaussures femmes",
+                "slug": "women-shoes",
+                "image": "women-shoes.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Chaussures hommes",
+                "slug": "men-shoes",
+                "image": "men-shoes.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Chaussures enfants",
+                "slug": "kids-shoes",
+                "image": "kids-shoes.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Sac à main",
+                "slug": "handbag",
+                "image": "handbag.png",
+                "module": "fashion",
+                "level": 2
+            },
+            {
+                "name": "Sac à dos",
+                "slug": "backpack",
+                "image": "backpack.png",
+                "module": "fashion",
+                "level": 3
+            },
+            {
+                "name": "Valises & bagages",
+                "slug": "suitcases",
+                "image": "suitcases.png",
+                "module": "fashion",
+                "level": 3
+            },
+            {
+                "name": "Montres",
+                "slug": "watches",
+                "image": "watches.png",
+                "module": "fashion",
+                "level": 3
+            },
+            {
+                "name": "Bijoux",
+                "slug": "jewelry",
+                "image": "jewelry.png",
+                "module": "fashion",
+                "level": 3
+            },
+            {
+                "name": "Accessoires",
+                "slug": "accessories",
+                "image": "accessories.png",
+                "module": "fashion",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Loisirs",
+        "slug": "leisure",
+        "image": "leisure.png",
+        "module": "leisure",
+        "level": 1,
+        "children": [
+            {
+                "name": "Sport et fitness",
+                "slug": "sports-fitness",
+                "image": "sports-fitness.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Camping et randonnée",
+                "slug": "camping-hiking",
+                "image": "camping-hiking.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Piscine et plage",
+                "slug": "pool-beach",
+                "image": "pool-beach.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Livres et lecture",
+                "slug": "books-reading",
+                "image": "books-reading.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Musique et instruments",
+                "slug": "music-instruments",
+                "image": "music-instruments.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Cinéma et séries",
+                "slug": "movies-series",
+                "image": "movies-series.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Jeux de société",
+                "slug": "board-games",
+                "image": "board-games.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Jardinage et extérieur",
+                "slug": "gardening-outdoors",
+                "image": "gardening-outdoors.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Bien-être et relaxation",
+                "slug": "wellness-relaxation",
+                "image": "wellness-relaxation.png",
+                "module": "leisure",
+                "level": 2
+            },
+            {
+                "name": "Sorties et activités",
+                "slug": "outings-activities",
+                "image": "outings-activities.png",
+                "module": "leisure",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Animaux",
+        "slug": "pets",
+        "image": "pets.png",
+        "module": "pets",
+        "level": 1,
+        "children": [
+            {
+                "name": "Chiens",
+                "slug": "dogs",
+                "image": "dogs.png",
+                "module": "pets",
+                "level": 2
+            },
+            {
+                "name": "Chats",
+                "slug": "cats",
+                "image": "cats.png",
+                "module": "pets",
+                "level": 2
+            },
+            {
+                "name": "Oiseaux",
+                "slug": "birds",
+                "image": "birds.png",
+                "module": "pets",
+                "level": 2
+            },
+            {
+                "name": "Lapins",
+                "slug": "rabbits",
+                "image": "rabbits.png",
+                "module": "pets",
+                "level": 2
+            },
+            {
+                "name": "Reptiles",
+                "slug": "reptiles",
+                "image": "reptiles.png",
+                "module": "pets",
+                "level": 2
+            },
+            {
+                "name": "Animaux de ferme",
+                "slug": "farm-animals",
+                "module": "pets",
+                "level": 2,
+                "children": [
+                    {
+                        "name": "Poulets & Volailles",
+                        "slug": "poultry",
+                        "level": 3
+                    },
+                    {
+                        "name": "Moutons & Chèvres",
+                        "slug": "sheep-goats",
+                        "level": 3
+                    },
+                    {
+                        "name": "Bovins",
+                        "slug": "cattle",
+                        "level": 3
+                    },
+                    {
+                        "name": "Porcs",
+                        "slug": "pigs",
+                        "level": 3
+                    }
+                ]
+            },
+            {
+                "name": "Matériel & Alimentation pour animaux",
+                "slug": "animals-products",
+                "image": "animals-products.png",
+                "module": "pets",
+                "level": 2
+            },
+            {
+                "name": "Services pour animaux",
+                "slug": "animal-services",
+                "image": "animal-services.png",
+                "module": "pets",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Matériaux & Industrie",
+        "slug": "industrial",
+        "image": "industrial.png",
+        "module": "industrial",
+        "level": 1,
+        "children": [
+            {
+                "name": "Matériaux de construction",
+                "slug": "construction-materials",
+                "image": "construction-materials.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Quincaillerie",
+                "slug": "hardware",
+                "image": "hardware.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Outillage professionnel",
+                "slug": "professional-tools",
+                "image": "professional-tools.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Machines industrielles",
+                "slug": "industrial-machinery",
+                "image": "industrial-machinery.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Produits chimiques",
+                "slug": "chemicals",
+                "image": "chemicals.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Emballages",
+                "slug": "packaging",
+                "image": "packaging.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Équipements agroalimentaires",
+                "slug": "agri-food-equipment",
+                "image": "agri-food-equipment.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Matériel de manutention",
+                "slug": "handling-equipment",
+                "image": "handling-equipment.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Équipements de protection (EPI)",
+                "slug": "safety-equipment",
+                "image": "safety-equipment.png",
+                "module": "industrial",
+                "level": 2
+            },
+            {
+                "name": "Location de matériel BTP",
+                "slug": "construction-rental",
+                "image": "construction-rental.png",
+                "module": "industrial",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Services",
+        "slug": "services",
+        "image": "services.png",
+        "module": "services",
+        "level": 1,
+        "children": [
+            {
+                "name": "Transport et expédition",
+                "slug": "transportation-and-delivery",
+                "image": "transportation-and-delivery.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Réparation et finition",
+                "slug": "renovation-and-finishing",
+                "image": "renovation-and-finishing.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Réparation et entretien",
+                "slug": "repair-and-maintenance",
+                "image": "repair-and-maintenance.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Nettoyage",
+                "slug": "cleaning",
+                "image": "cleaning.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Beauté",
+                "slug": "beauty",
+                "image": "beauty.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Construction",
+                "slug": "construction",
+                "image": "construction.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Services aux entreprises",
+                "slug": "business-services",
+                "image": "business-services.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Formation, cours, répétiteurs",
+                "slug": "training-courses-tutors",
+                "image": "training-courses-tutors.png",
+                "module": "services",
+                "level": 2
+            },
+            {
+                "name": "Installation d'équipements",
+                "slug": "equipment-installation",
+                "image": "equipment-installation.png",
+                "module": "services",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Electronique",
+        "slug": "electronics",
+        "image": "electronics.png",
+        "module": "electronics",
+        "level": 1,
+        "children": [
+            {
+                "name": "Téléphones",
+                "slug": "phones",
+                "image": "phones.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Ordinateurs portables",
+                "slug": "laptops",
+                "image": "laptops.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Ordinateurs de bureau",
+                "slug": "desktops",
+                "image": "desktops.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Télévisions",
+                "slug": "tvs",
+                "image": "tvs.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Haut parleurs",
+                "slug": "speakers",
+                "image": "speakers.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Accessoires informatiques",
+                "slug": "computer-accessories",
+                "image": "computer-accessories.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Tablettes",
+                "slug": "tablets",
+                "image": "tablets.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Consoles de jeu",
+                "slug": "game-consoles",
+                "image": "game-consoles.png",
+                "module": "electronics",
+                "level": 2
+            },
+            {
+                "name": "Ecouteurs",
+                "slug": "headphones",
+                "image": "headphones.png",
+                "module": "electronics",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Pour la maison",
+        "slug": "for-home",
+        "image": "for-home.png",
+        "module": "for-home",
+        "level": 1,
+        "children": [
+            {
+                "name": "Mobilier et décoration",
+                "slug": "furniture-decoration",
+                "image": "furniture-decoration.png",
+                "module": "for-home",
+                "level": 2
+            },
+            {
+                "name": "Meubles pour enfants",
+                "slug": "children-furniture",
+                "image": "children-furniture.png",
+                "module": "for-home",
+                "level": 2
+            },
+            {
+                "name": "Cuisines",
+                "slug": "kitchens",
+                "image": "kitchens.png",
+                "module": "for-home",
+                "level": 2
+            },
+            {
+                "name": "Textiles, tissus et tapis",
+                "slug": "textiles-fabrics-carpets",
+                "image": "textiles-fabrics-carpets.png",
+                "module": "for-home",
+                "level": 2
+            },
+            {
+                "name": "Vaisselle et produits de cuisine",
+                "slug": "dishes-kitchen-products",
+                "image": "dishes-kitchen-products.png",
+                "module": "for-home",
+                "level": 2
+            },
+            {
+                "name": "Plantes",
+                "slug": "plants",
+                "image": "plants.png",
+                "module": "for-home",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Pour les enfants",
+        "slug": "for-kids",
+        "image": "for-kids.png",
+        "module": "for-kids",
+        "level": 1,
+        "children": [
+            {
+                "name": "Vêtements enfants",
+                "slug": "kids-clothing",
+                "image": "kids-clothing.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Chaussures enfants",
+                "slug": "kids-shoes",
+                "image": "kids-shoes.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Jouets",
+                "slug": "toys",
+                "image": "toys.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Jeux éducatifs",
+                "slug": "educational-toys",
+                "image": "educational-toys.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Puériculture (bébé)",
+                "slug": "baby-care",
+                "image": "baby-care.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Lits et meubles enfants",
+                "slug": "kids-furniture",
+                "image": "kids-furniture.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Fournitures scolaires",
+                "slug": "school-supplies",
+                "image": "school-supplies.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Cartables et sacs",
+                "slug": "backpacks-bags",
+                "image": "backpacks-bags.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Livres pour enfants",
+                "slug": "kids-books",
+                "image": "kids-books.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Poussettes et accessoires",
+                "slug": "strollers-accessories",
+                "image": "strollers-accessories.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Biberons et alimentation bébé",
+                "slug": "baby-feeding",
+                "image": "baby-feeding.png",
+                "module": "for-kids",
+                "level": 2
+            },
+            {
+                "name": "Couches et hygiène bébé",
+                "slug": "baby-diapers-hygiene",
+                "image": "baby-diapers-hygiene.png",
+                "module": "for-kids",
+                "level": 2
+            }
+        ]
+    },
+    {
+        "name": "Beauté & Santé",
+        "slug": "beauty-and-health",
+        "image": "beauty-and-health.png",
+        "module": "beauty-and-health",
+        "level": 1,
+        "children": [
+            {
+                "name": "Maquillage & Manucure",
+                "slug": "makeup-manucure",
+                "image": "makeup-manucure.png",
+                "module": "beauty-and-health",
+                "level": 2
+            },
+            {
+                "name": "Parfumerie",
+                "slug": "perfumery",
+                "image": "perfumery.png",
+                "module": "beauty-and-health",
+                "level": 2
+            },
+            {
+                "name": "Appareils et accessoires",
+                "slug": "device-accessories",
+                "image": "device-accessories.png",
+                "module": "beauty-and-health",
+                "level": 2
+            },
+            {
+                "name": "Soins et hygiène",
+                "slug": "care-hygiene",
+                "image": "care-hygiene.png",
+                "module": "beauty-and-health",
+                "level": 2
+            },
+            {
+                "name": "Produits capillaires",
+                "slug": "hair-products",
+                "image": "hair-products.png",
+                "module": "beauty-and-health",
+                "level": 2
+            },
+            {
+                "name": "Produits médicaux",
+                "slug": "medical-products",
+                "image": "medical-products.png",
+                "module": "beauty-and-health",
+                "level": 2
+            }
+        ]
+    }
+]

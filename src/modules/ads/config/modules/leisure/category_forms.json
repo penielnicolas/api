@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Loisirs"
+  },
+
+  "category_forms": [
+    {
+      "slug": "sports-fitness",
+      "label": "Sport & fitness",
+      "form_groups": ["fg_article_base", "fg_sport", "fg_contact_loisir"]
+    },
+    {
+      "slug": "camping-hiking",
+      "label": "Camping & randonnée",
+      "form_groups": ["fg_article_base", "fg_camping", "fg_contact_loisir"]
+    },
+    {
+      "slug": "pool-beach",
+      "label": "Piscine & plage",
+      "note": "taille_maillot et genre_plage masqués si type_plage ≠ maillot",
+      "form_groups": ["fg_article_base", "fg_plage", "fg_contact_loisir"]
+    },
+    {
+      "slug": "books-reading",
+      "label": "Livres & lecture",
+      "note": "prix peut être 0 pour dons / échanges",
+      "form_groups": ["fg_article_base", "fg_livre", "fg_contact_loisir"]
+    },
+    {
+      "slug": "music-instruments",
+      "label": "Musique & instruments",
+      "form_groups": ["fg_article_base", "fg_instrument", "fg_contact_loisir"]
+    },
+    {
+      "slug": "movies-series",
+      "label": "Cinéma & séries",
+      "note": "etat masqué pour abonnements streaming",
+      "form_groups": ["fg_article_base", "fg_media", "fg_contact_loisir"]
+    },
+    {
+      "slug": "board-games",
+      "label": "Jeux de société",
+      "form_groups": ["fg_article_base", "fg_jeu", "fg_contact_loisir"]
+    },
+    {
+      "slug": "gardening-outdoors",
+      "label": "Jardinage & extérieur",
+      "note": "etat masqué pour plantes et semences",
+      "form_groups": ["fg_article_base", "fg_jardin", "fg_contact_loisir"]
+    },
+    {
+      "slug": "wellness-relaxation",
+      "label": "Bien-être & relaxation",
+      "form_groups": ["fg_article_base", "fg_bienetre", "fg_contact_loisir"]
+    },
+    {
+      "slug": "outings-activities",
+      "label": "Sorties & activités",
+      "note": "fg_article_base simplifié : prix = prix_entree, etat masqué, quantite = nb_places",
+      "form_groups": ["fg_sortie", "fg_contact_loisir"]
+    }
+  ]
+}

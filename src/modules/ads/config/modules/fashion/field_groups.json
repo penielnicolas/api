@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Mode & Accessoires"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_contact_mode",
+      "label": "Vendeur & contact",
+      "fields": ["type_vendeur", "livraison"]
+    },
+    {
+      "id": "fg_annonce_base",
+      "label": "Annonce",
+      "fields": ["titre_annonce", "prix", "prix_negociable", "etat", "quantite", "description"]
+    },
+    {
+      "id": "fg_vetement",
+      "label": "Vêtement",
+      "fields": ["type_vetement", "genre", "taille_vetement", "couleur", "marque", "matiere"]
+    },
+    {
+      "id": "fg_vetement_enfant",
+      "label": "Vêtement enfant",
+      "fields": ["type_vetement", "genre", "taille_enfant", "couleur", "marque", "matiere"]
+    },
+    {
+      "id": "fg_africain",
+      "label": "Tenue africaine",
+      "fields": ["style_africain", "genre", "taille_vetement", "matiere", "couleur", "sur_mesure", "delai_confection"]
+    },
+    {
+      "id": "fg_chaussure",
+      "label": "Chaussure",
+      "fields": ["type_chaussure", "pointure", "couleur", "marque", "matiere_chaussure", "hauteur_talon"]
+    },
+    {
+      "id": "fg_chaussure_enfant",
+      "label": "Chaussure enfant",
+      "fields": ["type_chaussure", "pointure_enfant", "couleur", "marque", "matiere_chaussure"]
+    },
+    {
+      "id": "fg_sac",
+      "label": "Sac",
+      "fields": ["type_sac", "couleur", "marque", "matiere_sac"]
+    },
+    {
+      "id": "fg_valise",
+      "label": "Valise / Bagage",
+      "fields": ["type_sac", "couleur", "marque", "matiere_sac", "dimensions_valise", "nb_roues"]
+    },
+    {
+      "id": "fg_montre",
+      "label": "Montre",
+      "fields": ["type_montre", "marque", "mouvement", "matiere_bracelet", "couleur", "etanche"]
+    },
+    {
+      "id": "fg_bijou",
+      "label": "Bijou",
+      "fields": ["type_bijou", "matiere_bijou", "pierre", "couleur", "marque", "certificat_authenticite"]
+    },
+    {
+      "id": "fg_accessoire",
+      "label": "Accessoire",
+      "fields": ["type_accessoire", "couleur", "marque", "matiere_accessoire"]
+    }
+  ]
+}

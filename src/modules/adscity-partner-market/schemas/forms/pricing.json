@@ -1,0 +1,61 @@
+{
+    "group": "pricing",
+    "title": "Prix & Stock",
+    "fields": [
+        {
+            "key": "price",
+            "type": "number",
+            "label": "Prix",
+            "required": true,
+            "min": 0,
+            "suffix": "FCFA"
+        },
+        {
+            "key": "stock",
+            "type": "number",
+            "label": "Quantité disponible",
+            "required": true,
+            "min": 1,
+            "default": 1,
+            "description": "Nombre d'unités disponibles à la vente"
+        },
+        {
+            "key": "negotiable",
+            "type": "boolean",
+            "label": "Prix négociable",
+            "default": false
+        },
+        {
+            "key": "warranty",
+            "type": "select",
+            "label": "Garantie",
+            "options": [
+                {
+                    "value": "none",
+                    "label": "Pas de garantie"
+                },
+                {
+                    "value": "1_month",
+                    "label": "1 mois"
+                },
+                {
+                    "value": "3_months",
+                    "label": "3 mois"
+                },
+                {
+                    "value": "6_months",
+                    "label": "6 mois"
+                },
+                {
+                    "value": "12_months",
+                    "label": "12 mois"
+                },
+                {
+                    "value": "24_months",
+                    "label": "24 mois"
+                }
+            ],
+            "default": "none"
+        }
+    ]
+}

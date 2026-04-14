@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Pour les enfants"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_base_enfant",
+      "label": "Informations générales",
+      "fields": ["titre_annonce", "description", "prix", "prix_negociable", "etat_produit", "age_min_mois", "age_max_mois"]
+    },
+    {
+      "id": "fg_localisation_vente",
+      "label": "Lieu de vente",
+      "fields": ["livraison_possible"]
+    },
+    {
+      "id": "fg_vetement_enfant",
+      "label": "Détails vêtements",
+      "fields": ["type_vetement_enfant", "taille_vetement", "genre_vetement", "matiere_vetement", "couleur_vetement", "marque_vetement"]
+    },
+    {
+      "id": "fg_chaussure_enfant",
+      "label": "Détails chaussures",
+      "fields": ["type_chaussure", "pointure_chaussure", "marque_chaussure"]
+    },
+    {
+      "id": "fg_jouet",
+      "label": "Détails jouets",
+      "fields": ["type_jouet", "marque_jouet", "piles_incluses", "notice_incluse"]
+    },
+    {
+      "id": "fg_educatif",
+      "label": "Détails jeux éducatifs",
+      "fields": ["type_educatif", "matiere_educative"]
+    },
+    {
+      "id": "fg_puericulture",
+      "label": "Détails puériculture",
+      "fields": ["type_puericulture", "marque_puericulture"]
+    },
+    {
+      "id": "fg_meuble_enfant",
+      "label": "Détails meubles enfants",
+      "fields": ["type_meuble_enfant_ici", "matiere_meuble_enfant_ici", "normes_securite_meuble", "transformable_meuble"]
+    },
+    {
+      "id": "fg_fourniture",
+      "label": "Détails fournitures scolaires",
+      "fields": ["type_fourniture", "marque_fourniture", "lot_quantite"]
+    },
+    {
+      "id": "fg_cartable",
+      "label": "Détails cartables et sacs",
+      "fields": ["type_cartable", "personnage_cartable"]
+    },
+    {
+      "id": "fg_livre",
+      "label": "Détails livres",
+      "fields": ["type_livre", "langue_livre", "auteur_livre"]
+    },
+    {
+      "id": "fg_poussette",
+      "label": "Détails poussettes et accessoires",
+      "fields": ["type_poussette", "marque_poussette", "reclinable", "capote_pluie_incluse", "moustiquaire_incluse"]
+    },
+    {
+      "id": "fg_biberon",
+      "label": "Détails biberons et alimentation",
+      "fields": ["type_biberon", "matiere_biberon", "contenance_ml", "lot_biberons"]
+    },
+    {
+      "id": "fg_couche",
+      "label": "Détails couches et hygiène",
+      "fields": ["type_couche", "taille_couche", "nombre_couches", "marque_couche"]
+    }
+  ]
+}

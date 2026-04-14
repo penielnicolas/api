@@ -1,0 +1,3 @@
+const IVOIRE_CITIES = [
+    {}
+];

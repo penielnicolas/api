@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Matériaux & Industrie"
+  },
+
+  "category_forms": [
+    {
+      "slug": "construction-materials",
+      "label": "Matériaux de construction",
+      "form_groups": ["fg_base_industrie", "fg_materiau", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "hardware",
+      "label": "Quincaillerie (fixations, visserie, etc.)",
+      "form_groups": ["fg_base_industrie", "fg_quincaillerie", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "professional-tools",
+      "label": "Outillage professionnel (électroportatif, BTP)",
+      "form_groups": ["fg_base_industrie", "fg_outillage", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "industrial-machinery",
+      "label": "Machines industrielles",
+      "form_groups": ["fg_base_industrie", "fg_machine", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "chemicals",
+      "label": "Produits chimiques (solvants, colles, traitements)",
+      "form_groups": ["fg_base_industrie", "fg_chimique", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "packaging",
+      "label": "Emballages (cartons, sacs, films)",
+      "form_groups": ["fg_base_industrie", "fg_emballage", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "agri-food-equipment",
+      "label": "Équipements agroalimentaires",
+      "form_groups": ["fg_base_industrie", "fg_agro", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "handling-equipment",
+      "label": "Matériel de manutention (chariots, transpalettes)",
+      "form_groups": ["fg_base_industrie", "fg_manutention", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "safety-equipment",
+      "label": "Équipements de protection individuelle (EPI)",
+      "form_groups": ["fg_base_industrie", "fg_epi", "fg_localisation_industrielle", "fg_contact_pro"]
+    },
+    {
+      "slug": "construction-rental",
+      "label": "Location de matériel BTP",
+      "note": "Champs de prix adaptés pour la location (jour/semaine/mois)",
+      "form_groups": ["fg_base_industrie", "fg_location", "fg_localisation_industrielle", "fg_contact_pro"]
+    }
+  ]
+}

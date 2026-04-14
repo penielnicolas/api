@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Électronique"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",                  "required": true },
+    "description":          { "type": "textarea",  "label": "Description du produit",              "required": true },
+    "photos":               { "type": "images",    "label": "Photos du produit",                   "required": true, "max": 8 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                         "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable",                     "required": false },
+    "etat_produit":         { "type": "select",    "label": "État du produit",                     "required": true,  "options": ["Neuf (jamais utilisé)", "Comme neuf", "Très bon état", "Bon état", "État correct (fonctionne)", "Pour pièces / Réparation"] },
+    "garantie_mois":        { "type": "number",    "label": "Garantie restante (mois)",            "required": false },
+    "garantie_fabricant":   { "type": "boolean",   "label": "Garantie fabricant encore valide",    "required": false },
+    "facture_disponible":   { "type": "boolean",   "label": "Facture d'achat disponible",          "required": false },
+    "boite_emballage":      { "type": "boolean",   "label": "Boîte / emballage d'origine",         "required": false },
+    "accessoires_inclus":   { "type": "text",      "label": "Accessoires inclus (chargeur, câble, etc.)", "required": false },
+    "ville":                { "type": "select",    "label": "Ville de vente",                      "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / quartier",                  "required": false },
+    "livraison_possible":   { "type": "boolean",   "label": "Livraison possible",                  "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur",                      "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                           "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                            "required": false },
+
+    "marque_telephone":     { "type": "select",    "label": "Marque",                              "required": true,  "options": ["Apple (iPhone)", "Samsung", "Xiaomi", "Huawei", "Oppo", "Tecno", "Infinix", "Itel", "Nokia", "Google Pixel", "OnePlus", "Autre"] },
+    "modele_telephone":     { "type": "text",      "label": "Modèle exact (ex: iPhone 13, Galaxy A54)", "required": true },
+    "stockage_telephone":   { "type": "select",    "label": "Stockage",                            "required": true,  "options": ["16 Go", "32 Go", "64 Go", "128 Go", "256 Go", "512 Go", "1 To"] },
+    "ram_telephone":        { "type": "select",    "label": "Mémoire RAM",                         "required": false, "options": ["2 Go", "3 Go", "4 Go", "6 Go", "8 Go", "12 Go", "16 Go"] },
+    "couleur_telephone":    { "type": "text",      "label": "Couleur",                             "required": false },
+    "double_sim":           { "type": "boolean",   "label": "Double SIM",                          "required": false },
+    "debloque_tous_operateurs": { "type": "boolean", "label": "Débloqué tous opérateurs (free)",    "required": false },
+    "batterie_sante":       { "type": "select",    "label": "État de la batterie (si occasion)",   "required": false, "options": ["Excellente (90-100%)", "Très bonne (75-90%)", "Bonne (50-75%)", "À remplacer", "Ne s'applique pas (neuf)"] },
+
+    "marque_ordi":          { "type": "select",    "label": "Marque",                              "required": true,  "options": ["Apple (MacBook)", "Dell", "HP", "Lenovo", "Asus", "Acer", "MSI", "Toshiba", "Microsoft Surface", "Autre"] },
+    "modele_ordi":          { "type": "text",      "label": "Modèle exact",                        "required": true },
+    "processeur":           { "type": "text",      "label": "Processeur (ex: Intel Core i5, Apple M1)", "required": false },
+    "ram_ordi":             { "type": "select",    "label": "Mémoire RAM",                         "required": true,  "options": ["2 Go", "4 Go", "8 Go", "16 Go", "32 Go", "64 Go"] },
+    "stockage_ordi":        { "type": "select",    "label": "Stockage",                            "required": true,  "options": ["64 Go eMMC", "128 Go SSD", "256 Go SSD", "512 Go SSD", "1 To SSD", "1 To HDD", "2 To HDD", "Plus"] },
+    "taille_ecran_ordi":    { "type": "text",      "label": "Taille d'écran (pouces)",             "required": false },
+    "carte_graphique":      { "type": "text",      "label": "Carte graphique",                     "required": false },
+    "syst_exploitation":    { "type": "select",    "label": "Système d'exploitation",              "required": false, "options": ["Windows 10", "Windows 11", "macOS", "Linux", "Chrome OS", "Sans OS"] },
+    "autonomie_batterie":   { "type": "text",      "label": "Autonomie batterie (heures)",         "required": false },
+
+    "marque_tv":            { "type": "select",    "label": "Marque",                              "required": true,  "options": ["Samsung", "LG", "Sony", "TCL", "Hisense", "Philips", "Panasonic", "Skyworth", "Autre"] },
+    "taille_ecran_tv":      { "type": "select",    "label": "Taille d'écran (pouces)",             "required": true,  "options": ["24\"", "32\"", "40\"", "43\"", "50\"", "55\"", "65\"", "75\"", "85\"", "Plus"] },
+    "type_tv":              { "type": "select",    "label": "Type d'écran",                        "required": true,  "options": ["LED", "QLED", "OLED", "4K UHD", "8K", "Smart TV", "Non Smart"] },
+    "resolution_tv":        { "type": "select",    "label": "Résolution",                          "required": false, "options": ["HD Ready (720p)", "Full HD (1080p)", "4K Ultra HD", "8K"] },
+    "smart_tv":             { "type": "boolean",   "label": "Smart TV (connectée)",                "required": false },
+    "telecommande_incluse": { "type": "boolean",   "label": "Télécommande incluse",                "required": false, "default": true },
+    "fixation_murale":      { "type": "boolean",   "label": "Support mural inclus",                "required": false },
+
+    "marque_audio":         { "type": "select",    "label": "Marque",                              "required": true,  "options": ["JBL", "Sony", "Bose", "Marshall", "Harman Kardon", "LG", "Samsung", "Xiaomi", "Autre"] },
+    "type_hp":              { "type": "select",    "label": "Type",                                "required": true,  "options": ["Enceinte Bluetooth nomade", "Enceinte connectée (WiFi)", "Barre de son", "Home Cinéma", "Enceinte de studio", "Hi-Fi / Ampli + enceintes", "Karaoké", "Subwoofer"] },
+    "puissance_hp":         { "type": "text",      "label": "Puissance (RMS / Watts)",             "required": false },
+    "bluetooth":            { "type": "boolean",   "label": "Bluetooth",                           "required": false },
+    "radio_fm":             { "type": "boolean",   "label": "Radio FM",                            "required": false },
+    "usb_sd":               { "type": "boolean",   "label": "Port USB / SD",                       "required": false },
+
+    "type_accessoire":      { "type": "select",    "label": "Type d'accessoire",                   "required": true,  "options": ["Clavier", "Souris", "Écran / Moniteur", "Disque dur externe / SSD", "Clé USB", "Câble / Chargeur", "Station d'accueil", "Webcam", "Microphone", "Casque (voir catégorie Écouteurs)", "Sacoche / Housse", "Ventilateur refroidissement", "Support ordinateur", "Hub USB", "Adaptateur", "Autre"] },
+    "marque_accessoire":    { "type": "text",      "label": "Marque",                              "required": false },
+    "compatibilite":        { "type": "text",      "label": "Compatibilité (PC, Mac, etc.)",       "required": false },
+
+    "marque_tablette":      { "type": "select",    "label": "Marque",                              "required": true,  "options": ["Apple (iPad)", "Samsung (Galaxy Tab)", "Huawei", "Lenovo", "Xiaomi", "Amazon Fire", "Autre"] },
+    "modele_tablette":      { "type": "text",      "label": "Modèle exact",                        "required": true },
+    "stockage_tablette":    { "type": "select",    "label": "Stockage",                            "required": true,  "options": ["32 Go", "64 Go", "128 Go", "256 Go", "512 Go", "1 To"] },
+    "wifi_4g":              { "type": "select",    "label": "Connectivité",                        "required": false, "options": ["WiFi uniquement", "WiFi + 4G/LTE"] },
+    "stylet_inclus":        { "type": "boolean",   "label": "Stylet (Apple Pencil / S Pen) inclus", "required": false },
+
+    "type_console":         { "type": "select",    "label": "Type de console",                     "required": true,  "options": ["Stationnaire (PS5, Xbox, Switch)", "Console portable (Switch Lite, Steam Deck)", "Rétrogaming / Ancienne console"] },
+    "marque_console":       { "type": "select",    "label": "Marque",                              "required": true,  "options": ["Sony PlayStation", "Microsoft Xbox", "Nintendo", "Sega", "Autre"] },
+    "modele_console":       { "type": "select",    "label": "Modèle",                              "required": true,  "options": ["PS4", "PS4 Pro", "PS5", "PS5 Digital", "Xbox One", "Xbox Series S", "Xbox Series X", "Nintendo Switch", "Nintendo Switch OLED", "Nintendo Switch Lite", "PS3", "Xbox 360", "Wii", "Autre"] },
+    "stockage_console":     { "type": "select",    "label": "Stockage interne",                    "required": false, "options": ["128 Go", "256 Go", "500 Go", "1 To", "2 To"] },
+    "manettes_incluses":    { "type": "number",    "label": "Nombre de manettes incluses",         "required": false, "default": 1 },
+    "jeux_inclus":          { "type": "text",      "label": "Jeux inclus (séparés par virgules)",  "required": false },
+    "compte_digital":       { "type": "boolean",   "label": "Compte PlayStation/Xbox/Nintendo avec jeux digitaux", "required": false },
+
+    "type_ecouteur":        { "type": "select",    "label": "Type d'écouteur / casque",            "required": true,  "options": ["Intra-auriculaire (écouteurs)", "Casque circum-auriculaire", "Casque supra-auriculaire", "True Wireless (sans fil, type AirPods)", "Bluetooth classique", "Filaire", "Gaming", "Réduction de bruit active (ANC)"] },
+    "marque_ecouteur":      { "type": "select",    "label": "Marque",                              "required": true,  "options": ["Apple (AirPods)", "Samsung (Galaxy Buds)", "Sony", "JBL", "Xiaomi", "Huawei", "Bose", "Beats", "Sennheiser", "Autre"] },
+    "modele_ecouteur":      { "type": "text",      "label": "Modèle",                              "required": false },
+    "reduction_bruit":      { "type": "boolean",   "label": "Réduction de bruit active (ANC)",     "required": false },
+    "boitier_charge":       { "type": "boolean",   "label": "Boîtier de charge inclus (TWS)",      "required": false },
+    "cables_inclus":        { "type": "boolean",   "label": "Câbles inclus",                       "required": false, "default": true }
+  }
+}

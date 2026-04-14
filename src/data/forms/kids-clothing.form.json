@@ -10,17 +10,6 @@
             "maxLength": 140
         },
         {
-            "name": "listingType",
-            "label": "Type d'annonce",
-            "type": "select",
-            "required": true,
-            "options": [
-                "Vente",
-                "Échange",
-                "Don / Gratuit"
-            ]
-        },
-        {
             "name": "clothingType",
             "label": "Type de vêtement",
             "type": "select",

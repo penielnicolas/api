@@ -1,0 +1,135 @@
+{
+    "id": "amenities",
+    "label": "Équipements et commodités",
+    "fields": [
+        {
+            "name": "amenities",
+            "type": "checkbox-group",
+            "label": "Équipements disponibles",
+            "options": [
+                {
+                    "label": "Cuisine équipée",
+                    "value": "equipped-kitchen"
+                },
+                {
+                    "label": "Climatisation",
+                    "value": "air-conditioning"
+                },
+                {
+                    "label": "Ventilation",
+                    "value": "ventilation"
+                },
+                 {
+                    "label": "Électricité",
+                    "value": "electricity"
+                },
+                {
+                    "label": "Chauffage",
+                    "value": "heating"
+                },
+                {
+                    "label": "Ascenseur",
+                    "value": "elevator"
+                },
+                {
+                    "label": "Parking",
+                    "value": "parking"
+                },
+                {
+                    "label": "Piscine",
+                    "value": "swimming-pool"
+                },
+                {
+                    "label": "Jardin",
+                    "value": "garden"
+                },
+                {
+                    "label": "Terrasse/Balcon",
+                    "value": "terrace"
+                },
+                {
+                    "label": "Système de sécurité",
+                    "value": "security-system"
+                },
+                {
+                    "label": "Générateur/Group électrogène",
+                    "value": "generator"
+                },
+                {
+                    "label": "Panneaux solaires",
+                    "value": "solar-panels"
+                },
+                {
+                    "label": "Eau courante",
+                    "value": "running-water"
+                },
+                {
+                    "label": "Connexion internet",
+                    "value": "internet"
+                },
+                {
+                    "label": "Télévision",
+                    "value": "tv"
+                },
+                {
+                    "label": "Câble/TV satellite",
+                    "value": "cable-tv"
+                },
+                {
+                    "label": "Lave-linge",
+                    "value": "washing-machine"
+                },
+                {
+                    "label": "Lave-vaisselle",
+                    "value": "dishwasher"
+                }
+            ]
+        },
+        {
+            "name": "additionalAmenities",
+            "type": "textarea",
+            "label": "Autres équipements (précisez)",
+            "placeholder": "Listez d'autres équipements non mentionnés ci-dessus...",
+            "maxLength": 500
+        },
+        {
+            "name": "proximity",
+            "type": "checkbox-group",
+            "label": "Proximité et environnement",
+            "options": [
+                {
+                    "label": "Écoles",
+                    "value": "schools"
+                },
+                {
+                    "label": "Supermarchés/Marchés",
+                    "value": "markets"
+                },
+                {
+                    "label": "Transports en commun",
+                    "value": "public-transport"
+                },
+                {
+                    "label": "Hôpitaux/Cliniques",
+                    "value": "hospitals"
+                },
+                {
+                    "label": "Restaurants",
+                    "value": "restaurants"
+                },
+                {
+                    "label": "Banques",
+                    "value": "banks"
+                },
+                {
+                    "label": "Espaces verts",
+                    "value": "green-spaces"
+                },
+                {
+                    "label": "Centre commercial",
+                    "value": "mall"
+                }
+            ]
+        }
+    ]
+}

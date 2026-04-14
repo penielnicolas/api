@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Matériaux & Industrie"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_base_industrie",
+      "label": "Informations générales",
+      "fields": ["titre_annonce", "description", "prix", "prix_negociable", "etat_produit", "quantite_disponible", "prix_gros"]
+    },
+    {
+      "id": "fg_localisation_industrielle",
+      "label": "Localisation & logistique",
+      "fields": ["zone_industrielle", "livraison_possible", "transport_inclus"]
+    },
+    {
+      "id": "fg_contact_pro",
+      "label": "Contact professionnel",
+      "fields": ["type_pro_vendeur"]
+    },
+    {
+      "id": "fg_materiau",
+      "label": "Détails matériaux de construction",
+      "fields": ["type_materiau", "marque_materiau", "certification", "origine_materiau", "unite_vente"]
+    },
+    {
+      "id": "fg_quincaillerie",
+      "label": "Détails quincaillerie",
+      "fields": ["type_quincaillerie", "marque_quincaillerie", "materiau_quincaillerie", "dimensions_quincaillerie"]
+    },
+    {
+      "id": "fg_outillage",
+      "label": "Détails outillage professionnel",
+      "fields": ["type_outillage", "marque_outillage", "puissance_outillage", "alimentation", "diametre_disque_max", "accessoires_outils"]
+    },
+    {
+      "id": "fg_machine",
+      "label": "Détails machines industrielles",
+      "fields": ["type_machine", "marque_machine", "annee_fabrication", "puissance_machine", "tension_machine", "capacite_production", "installation_service", "formation_incluse", "piece_detachee"]
+    },
+    {
+      "id": "fg_chimique",
+      "label": "Détails produits chimiques",
+      "fields": ["type_chimique", "marque_chimique", "contenance_litre", "concentration", "fiche_securite", "transport_dangereux"]
+    },
+    {
+      "id": "fg_emballage",
+      "label": "Détails emballages",
+      "fields": ["type_emballage", "dimensions_emballage", "materiau_emballage", "personnalisable", "recycle_ecologique"]
+    },
+    {
+      "id": "fg_agro",
+      "label": "Détails équipements agroalimentaires",
+      "fields": ["type_agro", "marque_agro", "materiau_agro", "capacite_agro", "norme_alimentaire"]
+    },
+    {
+      "id": "fg_manutention",
+      "label": "Détails matériel de manutention",
+      "fields": ["type_manutention", "marque_manutention", "capacite_levage_kg", "hauteur_levage_m", "energie_manutention", "certification_manutention"]
+    },
+    {
+      "id": "fg_epi",
+      "label": "Détails équipements de protection (EPI)",
+      "fields": ["type_epi", "marque_epi", "certification_epi", "taille_epi", "lot_epi_quantite"]
+    },
+    {
+      "id": "fg_location",
+      "label": "Détails location de matériel BTP",
+      "fields": ["type_location", "duree_min_location", "prix_journalier", "prix_hebdomadaire", "prix_mensuel", "chauffeur_inclus", "carburant_inclus", "assurance_location", "livraison_chantier"]
+    }
+  ]
+}

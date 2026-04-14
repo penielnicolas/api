@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Mode & Accessoires"
+  },
+
+  "category_forms": [
+    {
+      "slug": "women-clothing",
+      "label": "Vêtements femmes",
+      "note": "genre forcé à Femme côté UI",
+      "form_groups": ["fg_annonce_base", "fg_vetement", "fg_contact_mode"]
+    },
+    {
+      "slug": "men-clothing",
+      "label": "Vêtements hommes",
+      "note": "genre forcé à Homme côté UI",
+      "form_groups": ["fg_annonce_base", "fg_vetement", "fg_contact_mode"]
+    },
+    {
+      "slug": "kids-clothing",
+      "label": "Vêtements enfants",
+      "note": "taille_vetement remplacée par taille_enfant côté UI",
+      "form_groups": ["fg_annonce_base", "fg_vetement_enfant", "fg_contact_mode"]
+    },
+    {
+      "slug": "african-clothing",
+      "label": "Tenues africaines",
+      "note": "matiere orientée wax/bazin/bogolan, sur_mesure mis en avant",
+      "form_groups": ["fg_annonce_base", "fg_africain", "fg_contact_mode"]
+    },
+    {
+      "slug": "women-shoes",
+      "label": "Chaussures femmes",
+      "note": "genre forcé à Femme, hauteur_talon visible",
+      "form_groups": ["fg_annonce_base", "fg_chaussure", "fg_contact_mode"]
+    },
+    {
+      "slug": "men-shoes",
+      "label": "Chaussures hommes",
+      "note": "genre forcé à Homme, hauteur_talon masqué côté UI",
+      "form_groups": ["fg_annonce_base", "fg_chaussure", "fg_contact_mode"]
+    },
+    {
+      "slug": "kids-shoes",
+      "label": "Chaussures enfants",
+      "note": "pointure remplacée par pointure_enfant côté UI",
+      "form_groups": ["fg_annonce_base", "fg_chaussure_enfant", "fg_contact_mode"]
+    },
+    {
+      "slug": "handbag",
+      "label": "Sacs à main",
+      "note": "type_sac filtré sur sac à main, bandoulière, pochette côté UI",
+      "form_groups": ["fg_annonce_base", "fg_sac", "fg_contact_mode"]
+    },
+    {
+      "slug": "backpack",
+      "label": "Sacs à dos",
+      "note": "type_sac forcé à Sac à dos côté UI",
+      "form_groups": ["fg_annonce_base", "fg_sac", "fg_contact_mode"]
+    },
+    {
+      "slug": "suitcases",
+      "label": "Valises & bagages",
+      "note": "dimensions_valise et nb_roues activés",
+      "form_groups": ["fg_annonce_base", "fg_valise", "fg_contact_mode"]
+    },
+    {
+      "slug": "watches",
+      "label": "Montres",
+      "form_groups": ["fg_annonce_base", "fg_montre", "fg_contact_mode"]
+    },
+    {
+      "slug": "jewelry",
+      "label": "Bijoux",
+      "note": "matiere_bijou inclut cauris et matériaux africains",
+      "form_groups": ["fg_annonce_base", "fg_bijou", "fg_contact_mode"]
+    },
+    {
+      "slug": "accessories",
+      "label": "Accessoires",
+      "note": "type_accessoire inclut chèche, turban et gris-gris",
+      "form_groups": ["fg_annonce_base", "fg_accessoire", "fg_contact_mode"]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Immobilier"
+  },
+  
+  "category_forms": [
+    {
+      "slug": "apartments",
+      "label": "Appartements",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_logement_base", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "villas",
+      "label": "Villas",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_logement_base", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "studio",
+      "label": "Studio",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_logement_base", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "rooms",
+      "label": "Chambres",
+      "note": "nb_pieces et nb_chambres limités à 1 côté UI",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_logement_base", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "furnished-apartments",
+      "label": "Appartements meublés",
+      "note": "meuble forcé à true côté UI",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_logement_base", "fg_meuble", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "holiday-home",
+      "label": "Maisons de vacances",
+      "note": "transaction forcée à Location courte durée côté UI",
+      "form_groups": ["fg_localisation", "fg_logement_base", "fg_meuble", "fg_courte_duree", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "buildings",
+      "label": "Immeubles",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_immeuble", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "commercial-office",
+      "label": "Bureaux & Commerces",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_commercial", "fg_equipements", "fg_contact_immo"]
+    },
+    {
+      "slug": "land",
+      "label": "Terrains",
+      "note": "transaction limitée à Vente côté UI",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_terrain", "fg_contact_immo"]
+    },
+    {
+      "slug": "agricultural-land",
+      "label": "Terrains agricoles",
+      "note": "transaction limitée à Vente ou Location côté UI",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_terrain_agricole", "fg_contact_immo"]
+    },
+    {
+      "slug": "social-housing",
+      "label": "Logement social",
+      "form_groups": ["fg_transaction", "fg_localisation", "fg_logement_base", "fg_equipements", "fg_social", "fg_contact_immo"]
+    }
+  ]
+}

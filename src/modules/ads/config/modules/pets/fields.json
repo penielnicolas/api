@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Animaux"
+  },
+  "fields": {
+    "titre_annonce": {
+      "type": "text",
+      "label": "Titre de l'annonce",
+      "required": true
+    },
+    "description": {
+      "type": "textarea",
+      "label": "Description",
+      "required": false
+    },
+    "prix": {
+      "type": "number",
+      "label": "Prix (FCFA)",
+      "required": true
+    },
+    "prix_negociable": {
+      "type": "boolean",
+      "label": "Prix négociable",
+      "required": false
+    },
+    "gratuit": {
+      "type": "boolean",
+      "label": "Gratuit / Don",
+      "required": false
+    },
+    "livraison": {
+      "type": "boolean",
+      "label": "Livraison / Transport possible",
+      "required": false
+    },
+    "contact_nom": {
+      "type": "text",
+      "label": "Nom du vendeur / prestataire",
+      "required": true
+    },
+    "type_vendeur": {
+      "type": "select",
+      "label": "Vous êtes",
+      "required": true,
+      "options": [
+        "Particulier",
+        "Éleveur",
+        "Animalerie",
+        "Vétérinaire",
+        "Refuge / Association"
+      ]
+    },
+    "race": {
+      "type": "text",
+      "label": "Race",
+      "required": false
+    },
+    "age_animal": {
+      "type": "select",
+      "label": "Âge",
+      "required": true,
+      "options": [
+        "Moins de 2 mois",
+        "2–6 mois",
+        "6–12 mois",
+        "1–3 ans",
+        "3–7 ans",
+        "7 ans et plus"
+      ]
+    },
+    "sexe_animal": {
+      "type": "select",
+      "label": "Sexe",
+      "required": true,
+      "options": [
+        "Mâle",
+        "Femelle",
+        "Non déterminé"
+      ]
+    },
+    "couleur_robe": {
+      "type": "text",
+      "label": "Couleur / Robe",
+      "required": false
+    },
+    "lof_pedigree": {
+      "type": "boolean",
+      "label": "LOF / Pedigree",
+      "required": false
+    },
+    "vaccine": {
+      "type": "boolean",
+      "label": "Vacciné",
+      "required": false
+    },
+    "vermifuge": {
+      "type": "boolean",
+      "label": "Vermifugé",
+      "required": false
+    },
+    "sterilise": {
+      "type": "boolean",
+      "label": "Stérilisé / Castré",
+      "required": false
+    },
+    "puce_electronique": {
+      "type": "boolean",
+      "label": "Pucé électroniquement",
+      "required": false
+    },
+    "carnet_sante": {
+      "type": "boolean",
+      "label": "Carnet de santé fourni",
+      "required": false
+    },
+    "race_chien": {
+      "type": "select",
+      "label": "Race",
+      "required": false,
+      "options": [
+        "Berger Allemand",
+        "Rottweiler",
+        "Boerboel",
+        "Labrador",
+        "Golden Retriever",
+        "Caniche",
+        "Chihuahua",
+        "Bichon",
+        "Boxer",
+        "Bulldog",
+        "Husky",
+        "Pitbull / American Bully",
+        "Basenji (race africaine)",
+        "Azawakh (race africaine)",
+        "Croisé / Bâtard",
+        "Autre"
+      ]
+    },
+    "taille_chien": {
+      "type": "select",
+      "label": "Gabarit",
+      "required": false,
+      "options": [
+        "Très petit (< 5 kg)",
+        "Petit (5–10 kg)",
+        "Moyen (10–25 kg)",
+        "Grand (25–45 kg)",
+        "Très grand (> 45 kg)"
+      ]
+    },
+    "usage_chien": {
+      "type": "select",
+      "label": "Usage",
+      "required": false,
+      "options": [
+        "Animal de compagnie",
+        "Chien de garde",
+        "Chien de chasse",
+        "Chien policier / Travail",
+        "Élevage"
+      ]
+    },
+    "race_chat": {
+      "type": "select",
+      "label": "Race",
+      "required": false,
+      "options": [
+        "Européen / Chat de maison",
+        "Siamois",
+        "Persan",
+        "Maine Coon",
+        "Abyssin",
+        "Bengal",
+        "Ragdoll",
+        "British Shorthair",
+        "Croisé",
+        "Autre"
+      ]
+    },
+    "poil_chat": {
+      "type": "select",
+      "label": "Type de poil",
+      "required": false,
+      "options": [
+        "Poil court",
+        "Poil long",
+        "Sans poil (Sphynx)"
+      ]
+    },
+    "interieur_exterieur": {
+      "type": "select",
+      "label": "Mode de vie",
+      "required": false,
+      "options": [
+        "Intérieur uniquement",
+        "Extérieur uniquement",
+        "Intérieur / Extérieur"
+      ]
+    },
+    "espece_oiseau": {
+      "type": "select",
+      "label": "Espèce",
+      "required": true,
+      "options": [
+        "Perroquet gris du Gabon",
+        "Perruche",
+        "Canari",
+        "Tourterelle",
+        "Pigeon voyageur",
+        "Pintade",
+        "Poussin / Poulet ornemental",
+        "Caille",
+        "Paon",
+        "Autre"
+      ]
+    },
+    "parle": {
+      "type": "boolean",
+      "label": "Parle / Imite (perroquet)",
+      "required": false
+    },
+    "bague": {
+      "type": "boolean",
+      "label": "Bagué",
+      "required": false
+    },
+    "cage_incluse": {
+      "type": "boolean",
+      "label": "Cage incluse",
+      "required": false
+    },
+    "espece_lapin": {
+      "type": "select",
+      "label": "Race / Espèce",
+      "required": false,
+      "options": [
+        "Lapin nain",
+        "Lapin bélier",
+        "Rex",
+        "Angora",
+        "Californien",
+        "Lapin de chair (élevage)",
+        "Autre"
+      ]
+    },
+    "espece_reptile": {
+      "type": "select",
+      "label": "Espèce",
+      "required": true,
+      "options": [
+        "Tortue terrestre",
+        "Tortue aquatique",
+        "Gecko",
+        "Caméléon",
+        "Boa / Python",
+        "Varan",
+        "Agame",
+        "Autre"
+      ]
+    },
+    "venimeux": {
+      "type": "boolean",
+      "label": "Venimeux",
+      "required": true
+    },
+    "cites": {
+      "type": "boolean",
+      "label": "Document CITES / Permis",
+      "required": false
+    },
+    "terrarium_inclus": {
+      "type": "boolean",
+      "label": "Terrarium inclus",
+      "required": false
+    },
+    "espece_ferme": {
+      "type": "select",
+      "label": "Espèce",
+      "required": true,
+      "options": [
+        "Poulet de chair",
+        "Poulet pondeuse",
+        "Pintade",
+        "Dinde",
+        "Canard",
+        "Oie",
+        "Mouton",
+        "Chèvre",
+        "Bouc",
+        "Bélier",
+        "Bœuf / Vache",
+        "Veau",
+        "Taureau",
+        "Porc",
+        "Porcelet",
+        "Truie"
+      ]
+    },
+    "nb_animaux": {
+      "type": "number",
+      "label": "Nombre d'animaux",
+      "required": true
+    },
+    "poids_estime": {
+      "type": "number",
+      "label": "Poids estimé (kg)",
+      "required": false
+    },
+    "age_ferme": {
+      "type": "select",
+      "label": "Âge / Stade",
+      "required": false,
+      "options": [
+        "Poussin / Portée",
+        "Jeune (< 6 mois)",
+        "Adulte",
+        "Reproducteur",
+        "Prêt à l'abattage"
+      ]
+    },
+    "prix_unitaire": {
+      "type": "boolean",
+      "label": "Prix à l'unité",
+      "required": false
+    },
+    "vente_lot": {
+      "type": "boolean",
+      "label": "Vente par lot",
+      "required": false
+    },
+    "traitement_veto": {
+      "type": "boolean",
+      "label": "Suivi vétérinaire effectué",
+      "required": false
+    },
+    "type_produit_animal": {
+      "type": "select",
+      "label": "Type de produit",
+      "required": true,
+      "options": [
+        "Croquettes / Aliments secs",
+        "Pâtée / Aliments humides",
+        "Friandises",
+        "Alimentation volaille / bétail",
+        "Cage / Enclos / Niche",
+        "Laisse / Collier / Harnais",
+        "Litière / Substrat",
+        "Jouets",
+        "Accessoires soins / Hygiène",
+        "Vêtements pour animaux",
+        "Aquarium / Terrarium",
+        "Autre"
+      ]
+    },
+    "animal_cible": {
+      "type": "select",
+      "label": "Pour quel animal",
+      "required": true,
+      "options": [
+        "Chien",
+        "Chat",
+        "Oiseau",
+        "Lapin",
+        "Reptile",
+        "Volaille / Bétail",
+        "Tous animaux"
+      ]
+    },
+    "marque_produit": {
+      "type": "text",
+      "label": "Marque",
+      "required": false
+    },
+    "poids_contenu": {
+      "type": "text",
+      "label": "Poids / Contenance",
+      "required": false
+    },
+    "etat_produit": {
+      "type": "select",
+      "label": "État",
+      "required": true,
+      "options": [
+        "Neuf",
+        "Très bon état",
+        "Bon état"
+      ]
+    },
+    "type_service": {
+      "type": "select",
+      "label": "Type de service",
+      "required": true,
+      "options": [
+        "Consultation vétérinaire",
+        "Vaccination à domicile",
+        "Toilettage / Bain",
+        "Pension / Garderie",
+        "Dressage / Éducation",
+        "Saillie / Reproduction",
+        "Transport d'animaux",
+        "Vente d'aliments à la ferme",
+        "Désinfection / Déparasitage élevage",
+        "Autre"
+      ]
+    },
+    "deplacement": {
+      "type": "boolean",
+      "label": "Déplacement à domicile",
+      "required": false
+    },
+    "prix_service": {
+      "type": "number",
+      "label": "Prix du service (FCFA)",
+      "required": true
+    },
+    "prix_type_service": {
+      "type": "select",
+      "label": "Tarification",
+      "required": false,
+      "options": [
+        "Par séance",
+        "Par jour",
+        "Par semaine",
+        "Par mois",
+        "Sur devis"
+      ]
+    },
+    "animaux_acceptes": {
+      "type": "multicheck",
+      "label": "Animaux pris en charge",
+      "required": false,
+      "options": [
+        "Chiens",
+        "Chats",
+        "Oiseaux",
+        "Lapins",
+        "Reptiles",
+        "Volaille / Bétail"
+      ]
+    },
+    "qualification": {
+      "type": "text",
+      "label": "Qualification / Diplôme",
+      "required": false
+    }
+  }
+}

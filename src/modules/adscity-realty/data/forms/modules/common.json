@@ -1,0 +1,81 @@
+{
+    "id": "common",
+    "label": "Informations générales",
+    "fields": [
+        {
+            "name": "title",
+            "type": "text",
+            "label": "Titre de l'annonce",
+            "placeholder": "Ex: Appartement 3 pièces à Cocody",
+            "required": true,
+            "minLength": 10,
+            "maxLength": 120
+        },
+        {
+            "name": "description",
+            "type": "textarea",
+            "label": "Description",
+            "placeholder": "Décrivez le bien, son environnement, ses avantages...",
+            "required": true,
+            "minLength": 50,
+            "maxLength": 3000
+        },
+        {
+            "name": "condition",
+            "type": "select",
+            "label": "État du bien",
+            "required": true,
+            "options": [
+                {
+                    "label": "Neuf",
+                    "value": "new"
+                },
+                {
+                    "label": "Bon état",
+                    "value": "good"
+                },
+                {
+                    "label": "À rénover",
+                    "value": "to-renovate"
+                }
+            ]
+        },
+        {
+            "name": "availability",
+            "type": "select",
+            "label": "Disponibilité",
+            "required": true,
+            "options": [
+                {
+                    "label": "Immédiate",
+                    "value": "immediate"
+                },
+                {
+                    "label": "Dans moins d'un mois",
+                    "value": "1-month"
+                },
+                {
+                    "label": "Dans plus d'un mois",
+                    "value": "1-plus-month"
+                }
+            ]
+        },
+        {
+            "name": "isFurnished",
+            "type": "checkbox",
+            "label": "Meublé",
+            "visibleIf": {
+                "postType": [
+                    "long-term-location",
+                    "short-term-location"
+                ]
+            }
+        },
+        {
+            "name": "videoUrl",
+            "type": "url",
+            "label": "Vidéo (optionnel)",
+            "placeholder": "Lien YouTube ou autre"
+        }
+    ]
+}

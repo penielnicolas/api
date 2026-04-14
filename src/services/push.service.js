@@ -1,185 +1,168 @@
-const webpush = require('web-push');
-const { sendEmail } = require('../utils/mailer');
-const { prisma } = require('../config/database');
+const { sendNotificationToUser } = require('../modules/account/controllers/push.controller');
 
-const ADS_SERVICE_URL = process.env.ADS_SERVICE_URL || 'http://localhost:3003';
-
-// ✅ VAPID keys (utilise celles générées avant)
-webpush.setVapidDetails(
-    'mailto:support@adscity.net',
-    process.env.VAPID_PUBLIC_KEY,
-    process.env.VAPID_PRIVATE_KEY
-);
-
-
-// Ajouter une subscription
-const addSubscription = async (subscription) => {
-    try {
-        // Éviter les doublons
-        await prisma.pushSubscription.upsert({
-            where: { endpoint: subscription.endpoint },
-            update: {
-                p256dh: subscription.keys.p256dh,
-                auth: subscription.keys.auth,
-            },
-            create: {
-                endpoint: subscription.endpoint,
-                p256dh: subscription.keys.p256dh,
-                auth: subscription.keys.auth,
-            },
-        });
-    } catch (error) {
-        console.error("Erreur pendant l'ajout de la souscription:", error);
-    }
-}
-
-// Supprimer une subscription
-const removeSubscription = async (endpoint) => {
-    try {
-        await prisma.pushSubscription.delete({
-            where: { endpoint },
-        });
-    } catch (err) {
-        console.error("Erreur removeSubscription:", err);
-    }
-}
-
-// Envoyer une notification à toutes les subscriptions
-const sendNotification = async (payload) => {
-    const data = JSON.stringify(payload);
-    const subscriptions = await prisma.pushSubscription.findMany();
-
-    await Promise.all(
-        subscriptions.map(async (sub) => {
-            try {
-                await webpush.sendNotification(sub, data);
-            } catch (err) {
-                console.error("Erreur notif pour un sub:", err);
-
-                // Si endpoint invalide, le supprimer
-                if (err.statusCode === 410 || err.statusCode === 404) {
-                    await removeSubscription(sub.endpoint);
-                }
-            }
-        })
-    );
-};
-
-// Créer le payload pour une annonce
-const createPostNotification = (post) => {
-    const url = `${ADS_SERVICE_URL}/category/${post.category}/${post.subcategory}/post/${post.details?.title}`;
-    return {
-        title: "Nouvelle annonce 🚀",
-        body: `${post.details?.title} vient d’être publié`,
-        url: url,
-        icon: "/favicon.ico"
+class NotificationService {
+    // 🔔 Types de notifications automatiques
+    static NOTIFICATION_TYPES = {
+        NEW_MESSAGE: 'NEW_MESSAGE',
+        POST_INTERACTION: 'POST_INTERACTION',
+        NEW_OFFER: 'NEW_OFFER',
+        POST_APPROVED: 'POST_APPROVED',
+        POST_REJECTED: 'POST_REJECTED',
+        POST_EXPIRING: 'POST_EXPIRING',
+        NEW_FOLLOWER: 'NEW_FOLLOWER',
+        PROMOTIONAL: 'PROMOTIONAL',
+        SYSTEM_ALERT: 'SYSTEM_ALERT'
     };
-};
 
-const sendToSupportQueue = async (ticket) => {
-    // 1) Email Support
-    const transporter = await createTransporter();
+    // 🎯 Configuration des templates de notification
+    static NOTIFICATION_TEMPLATES = {
+        [this.NOTIFICATION_TYPES.NEW_MESSAGE]: {
+            title: (data) => `💬 Nouveau message de ${data.senderName}`,
+            body: (data) => `${data.messagePreview || 'Vous avez un nouveau message'}`,
+            icon: '/icons/message.png',
+            actions: [
+                { action: 'reply', title: '✏️ Répondre' },
+                { action: 'dismiss', title: '❌ Ignorer' }
+            ],
+            data: (data) => ({
+                url: `/messages/${data.conversationId}`,
+                type: 'new_message',
+                conversationId: data.conversationId,
+                senderId: data.senderId
+            })
+        },
 
-    const options = {
-        from: `"AdsCity Support" <${process.env.SMTP_MAIL}>`,
-        to: process.env.SUPPORT_TEAM_EMAIL || "support@adscity.net",
-        subject: `🆕 Nouveau ticket support #${ticket.reference}`,
-        html: `
-            <h3>Nouveau ticket créé</h3>
-            <p><strong>Référence:</strong> ${ticket.reference}</p>
-            <p><strong>Sujet:</strong> ${ticket.subject}</p>
-            <p><strong>Catégorie:</strong> ${ticket.category}</p>
-            <p><strong>Priorité:</strong> ${ticket.priority}</p>
-        `,
-    }
+        [this.NOTIFICATION_TYPES.POST_INTERACTION]: {
+            title: (data) => {
+                const icons = {
+                    'like': '❤️',
+                    'love': '😍',
+                    'comment': '💬',
+                    'share': '🔄'
+                };
+                return `${icons[data.interactionType] || '🔔'} Nouvelle interaction`;
+            },
+            body: (data) => `${data.userName} a ${this.getInteractionText(data.interactionType)} votre annonce "${data.postTitle}"`,
+            icon: '/icons/interaction.png',
+            image: (data) => data.postImage,
+            actions: [
+                { action: 'view', title: '👀 Voir' },
+                { action: 'dismiss', title: '❌ Ignorer' }
+            ],
+            data: (data) => ({
+                url: `/posts/${data.postId}`,
+                type: 'post_interaction',
+                postId: data.postId,
+                interactionType: data.interactionType
+            })
+        },
 
-    await transporter.sendMail(options);
+        [this.NOTIFICATION_TYPES.NEW_OFFER]: {
+            title: () => `💰 Nouvelle offre reçue`,
+            body: (data) => `${data.buyerName} vous propose ${data.amount} pour "${data.postTitle}"`,
+            icon: '/icons/offer.png',
+            actions: [
+                { action: 'respond', title: '💬 Répondre' },
+                { action: 'view', title: '👀 Voir l\'offre' }
+            ],
+            data: (data) => ({
+                url: `/offers/${data.offerId}`,
+                type: 'new_offer',
+                offerId: data.offerId,
+                postId: data.postId
+            })
+        },
 
-    // 2) WebPush (si tu as des abonnements d’admins stockés en DB)
-    if (process.env.WEB_PUSH_PUBLIC && process.env.WEB_PUSH_PRIVATE) {
-        // Exemple : récupérer abonnements support depuis DB
-        const supportSubscriptions = []; // await prisma.pushSubscription.findMany({ where: { role: "SUPPORT" } });
-
-        for (const sub of supportSubscriptions) {
-            try {
-                await webpush.sendNotification(
-                    sub,
-                    JSON.stringify({
-                        title: "Nouveau ticket support",
-                        body: `#${ticket.reference} - ${ticket.subject}`,
-                        url: `/admin/support/tickets/${ticket.id}`,
-                    })
-                );
-            } catch (err) {
-                console.error("❌ Erreur WebPush :", err.message);
-            }
+        [this.NOTIFICATION_TYPES.POST_EXPIRING]: {
+            title: () => `⏰ Annonce bientôt expirée`,
+            body: (data) => `Votre annonce "${data.postTitle}" expire dans ${data.daysLeft} jour(s)`,
+            icon: '/icons/alert.png',
+            requireInteraction: true,
+            actions: [
+                { action: 'renew', title: '🔄 Renouveler' },
+                { action: 'view', title: '👀 Voir' }
+            ],
+            data: (data) => ({
+                url: `/manage-ads/${data.postId}`,
+                type: 'post_expiring',
+                postId: data.postId
+            })
         }
-        console.log(`✅ Ticket ${ticket.reference} envoyé dans la queue support`);
-    }
-};
+    };
 
-const notifyUser = async (userId, message, ticket) => {
-    if (!userId) return;
+    // 🚀 Méthode principale pour envoyer des notifications automatiques
+    static async sendAutomaticNotification(userId, type, data) {
+        try {
+            console.log(`🔔 Envoi notification automatique: ${type} à l'utilisateur ${userId}`);
 
-    const user = await prisma.user.findUnique({ where: { id: userId } });
-    if (!user) return;
-
-    // Email
-    if (user.email) {
-        await sendEmail({
-            from: `"AdsCity Support" <${process.env.SMTP_MAIL}>`,
-            to: user.email,
-            subject: `💬 Nouveau message dans votre ticket #${ticket.reference}`,
-            html: `
-        <p>Bonjour ${user.firstName} ${user.lastName},</p>
-        <p>Vous avez reçu un nouveau message :</p>
-        <blockquote>${message.body}</blockquote>
-        <p><a href="${process.env.APP_URL}/support/tickets/${ticket.id}">
-          Consulter le ticket
-        </a></p>
-      `,
-        });
-    }
-
-    // WebPush
-    if (process.env.WEB_PUSH_PUBLIC && process.env.WEB_PUSH_PRIVATE) {
-        const subscriptions = await prisma.pushSubscription.findMany({
-            where: { userId },
-        });
-
-        for (const sub of subscriptions) {
-            try {
-                await webpush.sendNotification(
-                    sub,
-                    JSON.stringify({
-                        title: "Nouveau message support",
-                        body: message.body.substring(0, 100),
-                        url: `/support/tickets/${ticket.id}`,
-                    })
-                );
-            } catch (err) {
-                console.error("❌ WebPush error:", err.message);
+            const template = this.NOTIFICATION_TEMPLATES[type];
+            if (!template) {
+                throw new Error(`Template de notification non trouvé: ${type}`);
             }
+
+            const payload = {
+                title: typeof template.title === 'function' ? template.title(data) : template.title,
+                body: typeof template.body === 'function' ? template.body(data) : template.body,
+                icon: template.icon,
+                badge: '/icons/badge-72x72.png',
+                image: typeof template.image === 'function' ? template.image(data) : template.image,
+                data: typeof template.data === 'function' ? template.data(data) : template.data,
+                actions: template.actions,
+                requireInteraction: template.requireInteraction || false,
+                tag: template.tag || type // Pour grouper les notifications similaires
+            };
+
+            // Envoyer la notification
+            const results = await sendNotificationToUser(userId, payload);
+
+            // Logger l'action
+            // await this.logNotification(userId, type, data, results);
+
+            return results;
+
+        } catch (error) {
+            console.error(`❌ Erreur envoi notification automatique ${type}:`, error);
+            throw error;
         }
     }
-};
 
-const notifySupport = async (message, ticket) => {
-    const supportUsers = await prisma.user.findMany({
-        where: { roles: { hasSome: ["SUPPORT", "ADMIN"] } },
-    });
+    // 📝 Logger les notifications envoyées
+    // static async logNotification(userId, type, data, results) {
+    //     try {
+    //         await prisma.notificationLog.create({
+    //             data: {
+    //                 userId,
+    //                 type,
+    //                 data: data || {},
+    //                 results: {
+    //                     total: results.length,
+    //                     successful: results.filter(r => r.status === 'fulfilled').length,
+    //                     failed: results.filter(r => r.status === 'rejected').length
+    //                 },
+    //                 sentAt: new Date()
+    //             }
+    //         });
+    //     } catch (error) {
+    //         console.error('❌ Erreur log notification:', error);
+    //     }
+    // }
 
-    for (const agent of supportUsers) {
-        await notifyUser(agent.id, message, ticket);
+    // 🔍 Vérifier les templates disponibles
+    static getAvailableTemplates() {
+        return Object.keys(this.NOTIFICATION_TEMPLATES);
+    }
+
+    // 🆘 Helper pour le texte des interactions
+    static getInteractionText(interactionType) {
+        const texts = {
+            'like': 'aimé',
+            'love': 'adoré',
+            'comment': 'commenté',
+            'share': 'partagé',
+            'view': 'consulté'
+        };
+        return texts[interactionType] || 'interagi avec';
     }
 }
 
-module.exports = {
-    addSubscription,
-    removeSubscription,
-    sendNotification,
-    createPostNotification,
-    sendToSupportQueue,
-    notifySupport,
-    notifyUser
-};
+module.exports = NotificationService;

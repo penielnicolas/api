@@ -1,0 +1,105 @@
+{
+    "slug": "studio-rental",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Studio autonome à louer – Yopougon Siporex",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "furnished",
+            "label": "Meublé",
+            "type": "radio",
+            "options": [
+                "Non",
+                "Oui"
+            ],
+            "required": true
+        },
+        {
+            "name": "kitchenType",
+            "label": "Cuisine",
+            "type": "select",
+            "options": [
+                "Cuisine intégrée",
+                "Coin cuisine",
+                "Cuisine extérieure"
+            ],
+            "required": true
+        },
+        {
+            "name": "utilities",
+            "label": "Charges",
+            "type": "checkbox",
+            "options": [
+                "Eau incluse",
+                "Électricité incluse",
+                "Compteur individuel"
+            ],
+            "required": false
+        },
+        {
+            "name": "floor",
+            "label": "Étage",
+            "type": "select",
+            "options": [
+                "Rez-de-chaussée",
+                "1er étage",
+                "2e étage",
+                "3e étage et plus"
+            ],
+            "required": false
+        },
+        {
+            "name": "price",
+            "label": "Loyer mensuel",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "deposit",
+            "label": "Caution",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "advance",
+            "label": "Avance",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois",
+                "6 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "availability",
+            "label": "Disponibilité",
+            "type": "select",
+            "options": [
+                "Disponible immédiatement",
+                "Disponible prochainement"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description du studio",
+            "type": "textarea",
+            "placeholder": "Décrivez le studio, la cuisine, les sanitaires, l’accès…",
+            "required": true,
+            "minLength": 90
+        }
+    ]
+}

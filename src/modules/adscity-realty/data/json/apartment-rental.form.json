@@ -1,0 +1,147 @@
+{
+    "slug": "apartment-rental",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Appartement 3 pièces à louer – Cocody Riviera",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "rooms",
+            "label": "Nombre de pièces",
+            "type": "select",
+            "options": [
+                "2 pièces",
+                "3 pièces",
+                "4 pièces",
+                "5 pièces et plus"
+            ],
+            "required": true
+        },
+        {
+            "name": "bedrooms",
+            "label": "Chambres",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "bathrooms",
+            "label": "Salles de bain",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "furnished",
+            "label": "Meublé",
+            "type": "radio",
+            "options": [
+                "Non",
+                "Oui"
+            ],
+            "required": true
+        },
+        {
+            "name": "kitchenType",
+            "label": "Cuisine",
+            "type": "select",
+            "options": [
+                "Cuisine équipée",
+                "Cuisine standard"
+            ],
+            "required": true
+        },
+        {
+            "name": "floor",
+            "label": "Étage",
+            "type": "select",
+            "options": [
+                "Rez-de-chaussée",
+                "1er étage",
+                "2e étage",
+                "3e étage",
+                "4e étage et plus"
+            ],
+            "required": false
+        },
+        {
+            "name": "amenities",
+            "label": "Équipements / Services",
+            "type": "checkbox",
+            "options": [
+                "Parking",
+                "Balcon",
+                "Ascenseur",
+                "Sécurité / Gardien",
+                "Climatisation",
+                "Groupe électrogène",
+                "Piscine"
+            ],
+            "required": false
+        },
+        {
+            "name": "utilities",
+            "label": "Charges",
+            "type": "checkbox",
+            "options": [
+                "Eau incluse",
+                "Électricité incluse",
+                "Internet inclus",
+                "Compteur individuel"
+            ],
+            "required": false
+        },
+        {
+            "name": "price",
+            "label": "Loyer mensuel",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "deposit",
+            "label": "Caution",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "advance",
+            "label": "Avance",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois",
+                "6 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "availability",
+            "label": "Disponibilité",
+            "type": "select",
+            "options": [
+                "Disponible immédiatement",
+                "Disponible prochainement"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description de l’appartement",
+            "type": "textarea",
+            "placeholder": "Décrivez les pièces, l’immeuble, l’environnement, les commodités…",
+            "required": true,
+            "minLength": 120
+        }
+    ]
+}

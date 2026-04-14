@@ -1,0 +1,146 @@
+{
+    "slug": "house-rental",
+    "fields": [
+        {
+            "name": "title",
+            "label": "Titre de l'annonce",
+            "type": "text",
+            "placeholder": "Ex: Villa 5 pièces avec cour à louer – Riviera Palmeraie",
+            "required": true,
+            "maxLength": 120
+        },
+        {
+            "name": "rooms",
+            "label": "Nombre de pièces",
+            "type": "select",
+            "options": [
+                "3 pièces",
+                "4 pièces",
+                "5 pièces",
+                "6 pièces et plus"
+            ],
+            "required": true
+        },
+        {
+            "name": "bedrooms",
+            "label": "Chambres",
+            "type": "number",
+            "min": 2,
+            "required": true
+        },
+        {
+            "name": "bathrooms",
+            "label": "Salles de bain",
+            "type": "number",
+            "min": 1,
+            "required": true
+        },
+        {
+            "name": "floors",
+            "label": "Niveaux",
+            "type": "select",
+            "options": [
+                "Plain-pied",
+                "R+1",
+                "R+2"
+            ],
+            "required": true
+        },
+        {
+            "name": "furnished",
+            "label": "Meublée",
+            "type": "radio",
+            "options": [
+                "Non",
+                "Oui"
+            ],
+            "required": true
+        },
+        {
+            "name": "outdoorSpaces",
+            "label": "Espaces extérieurs",
+            "type": "checkbox",
+            "options": [
+                "Cour",
+                "Jardin",
+                "Terrasse"
+            ],
+            "required": false
+        },
+        {
+            "name": "amenities",
+            "label": "Équipements",
+            "type": "checkbox",
+            "options": [
+                "Garage",
+                "Parking",
+                "Dépendance",
+                "Clôture",
+                "Sécurité / Gardien",
+                "Groupe électrogène",
+                "Piscine"
+            ],
+            "required": false
+        },
+        {
+            "name": "utilities",
+            "label": "Charges",
+            "type": "checkbox",
+            "options": [
+                "Eau incluse",
+                "Électricité incluse",
+                "Internet inclus",
+                "Compteurs individuels"
+            ],
+            "required": false
+        },
+        {
+            "name": "price",
+            "label": "Loyer mensuel",
+            "type": "number",
+            "min": 0,
+            "required": true
+        },
+        {
+            "name": "deposit",
+            "label": "Caution",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "advance",
+            "label": "Avance",
+            "type": "select",
+            "options": [
+                "1 mois",
+                "2 mois",
+                "3 mois",
+                "6 mois"
+            ],
+            "required": true
+        },
+        {
+            "name": "availability",
+            "label": "Disponibilité",
+            "type": "select",
+            "options": [
+                "Disponible immédiatement",
+                "Disponible prochainement"
+            ],
+            "required": true
+        },
+        {
+            "name": "description",
+            "label": "Description de la maison / villa",
+            "type": "textarea",
+            "placeholder": "Décrivez la maison, la cour, les niveaux, l’environnement…",
+            "required": true,
+            "minLength": 150
+        }
+    ]
+}

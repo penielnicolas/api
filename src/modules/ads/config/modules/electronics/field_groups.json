@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Électronique"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_base",
+      "label": "Informations générales",
+      "fields": ["titre_annonce", "description", "prix", "prix_negociable", "etat_produit", "garantie_mois", "garantie_fabricant", "facture_disponible", "boite_emballage", "accessoires_inclus"]
+    },
+    {
+      "id": "fg_localisation_vente",
+      "label": "Lieu de vente",
+      "fields": ["livraison_possible"]
+    },
+    {
+      "id": "fg_telephone",
+      "label": "Détails téléphone",
+      "fields": ["marque_telephone", "modele_telephone", "stockage_telephone", "ram_telephone", "couleur_telephone", "double_sim", "debloque_tous_operateurs", "batterie_sante"]
+    },
+    {
+      "id": "fg_ordinateur",
+      "label": "Détails ordinateur",
+      "fields": ["marque_ordi", "modele_ordi", "processeur", "ram_ordi", "stockage_ordi", "taille_ecran_ordi", "carte_graphique", "syst_exploitation", "autonomie_batterie"]
+    },
+    {
+      "id": "fg_television",
+      "label": "Détails télévision",
+      "fields": ["marque_tv", "taille_ecran_tv", "type_tv", "resolution_tv", "smart_tv", "telecommande_incluse", "fixation_murale"]
+    },
+    {
+      "id": "fg_hautparleur",
+      "label": "Détails haut-parleur / enceinte",
+      "fields": ["marque_audio", "type_hp", "puissance_hp", "bluetooth", "radio_fm", "usb_sd"]
+    },
+    {
+      "id": "fg_accessoire",
+      "label": "Détails accessoire informatique",
+      "fields": ["type_accessoire", "marque_accessoire", "compatibilite"]
+    },
+    {
+      "id": "fg_tablette",
+      "label": "Détails tablette",
+      "fields": ["marque_tablette", "modele_tablette", "stockage_tablette", "wifi_4g", "stylet_inclus"]
+    },
+    {
+      "id": "fg_console",
+      "label": "Détails console de jeu",
+      "fields": ["type_console", "marque_console", "modele_console", "stockage_console", "manettes_incluses", "jeux_inclus", "compte_digital"]
+    },
+    {
+      "id": "fg_ecouteur",
+      "label": "Détails écouteurs / casque",
+      "fields": ["type_ecouteur", "marque_ecouteur", "modele_ecouteur", "reduction_bruit", "boitier_charge", "cables_inclus"]
+    }
+  ]
+}

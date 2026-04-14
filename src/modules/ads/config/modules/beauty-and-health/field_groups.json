@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Beauté & Santé"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_base_beaute",
+      "label": "Informations générales",
+      "fields": ["titre_annonce", "description", "prix", "prix_negociable", "etat_produit"]
+    },
+    {
+      "id": "fg_localisation_vente",
+      "label": "Lieu de vente",
+      "fields": ["ville", "commune", "livraison_possible"]
+    },
+    {
+      "id": "fg_maquillage",
+      "label": "Détails maquillage & manucure",
+      "fields": ["type_maquillage", "marque_maquillage", "couleur_maquillage", "teinte_peau", "non_comedogene", "hypoallergenique"]
+    },
+    {
+      "id": "fg_parfum",
+      "label": "Détails parfumerie",
+      "fields": ["type_parfum", "marque_parfum", "nom_parfum", "contenance_ml", "genre_parfum", "frais_emballage"]
+    },
+    {
+      "id": "fg_appareil",
+      "label": "Détails appareils et accessoires",
+      "fields": ["type_appareil", "marque_appareil", "modele_appareil", "puissance_watts", "batterie_rechargeable", "accessoires_inclus", "certification_medicale", "neuf_occasion"]
+    },
+    {
+      "id": "fg_soin",
+      "label": "Détails soins et hygiène",
+      "fields": ["type_soin", "marque_soin", "type_peau", "sans_paraben", "sans_sulfate", "naturel_bio", "produit_africain", "contenance_ml_soin", "scelle_hygiene"]
+    },
+    {
+      "id": "fg_capillaire",
+      "label": "Détails produits capillaires",
+      "fields": ["type_capillaire", "marque_capillaire", "type_cheveux", "sans_silicone", "sans_alcool", "produit_africain_cap"]
+    },
+    {
+      "id": "fg_medical",
+      "label": "Détails produits médicaux",
+      "fields": ["type_medical", "marque_medicale", "certifie_medical", "prescription_requise", "etat_materiel", "garantie_medicale"]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Immobilier"
+  },
+
+  "field_groups": [
+    {
+      "id": "fg_contact_immo",
+      "label": "Contact & annonceur",
+      "fields": ["titre_annonce", "type_vendeur", "description"]
+    },
+    {
+      "id": "fg_transaction",
+      "label": "Type de transaction",
+      "fields": ["transaction", "prix", "prix_negociable", "caution", "disponibilite"]
+    },
+    {
+      "id": "fg_localisation",
+      "label": "Localisation",
+      "fields": ["proche_transport", "proche_ecole", "proche_marche"]
+    },
+    {
+      "id": "fg_logement_base",
+      "label": "Caractéristiques du logement",
+      "fields": ["surface_habitable", "nb_pieces", "nb_chambres", "nb_salles_bain", "nb_toilettes", "etage", "nb_etages_total", "type_residence"]
+    },
+    {
+      "id": "fg_equipements",
+      "label": "Équipements & commodités",
+      "fields": ["climatisation", "eau_courante", "electricite", "groupe_electrogene", "citerne_eau", "internet_fibre", "gardien", "parking", "piscine", "jardin", "balcon_terrasse", "ascenseur", "cuisine_equipee"]
+    },
+    {
+      "id": "fg_meuble",
+      "label": "Meublé & services inclus",
+      "fields": ["meuble", "linge_inclus", "wifi_inclus", "menage_inclus", "cuisine_equipee"]
+    },
+    {
+      "id": "fg_courte_duree",
+      "label": "Location courte durée",
+      "fields": ["prix_nuit", "prix_semaine", "sejour_min", "capacite_personnes", "disponibilite", "caution"]
+    },
+    {
+      "id": "fg_terrain",
+      "label": "Terrain",
+      "fields": ["surface_totale", "type_document", "lotissement", "viabilise", "bornage", "acces_piste"]
+    },
+    {
+      "id": "fg_terrain_agricole",
+      "label": "Terrain agricole",
+      "fields": ["surface_agricole", "type_culture", "source_eau_agricole", "mise_en_valeur", "titre_foncier_agri"]
+    },
+    {
+      "id": "fg_commercial",
+      "label": "Local commercial & bureau",
+      "fields": ["surface_commerciale", "type_local", "nb_bureaux", "salle_reunion", "vitrine", "zone_activite"]
+    },
+    {
+      "id": "fg_immeuble",
+      "label": "Immeuble de rapport",
+      "fields": ["surface_immeuble", "nb_logements", "nb_niveaux", "taux_occupation", "revenu_locatif", "ascenseur_immeuble", "gardiennage"]
+    },
+    {
+      "id": "fg_social",
+      "label": "Logement social",
+      "fields": ["programme", "organisme", "aide_etat", "conditions_acces"]
+    }
+  ]
+}

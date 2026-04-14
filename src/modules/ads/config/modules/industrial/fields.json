@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "version": "1.0",
+    "market": "CI",
+    "description": "Système de formulaires dynamiques et modulaires pour la catégorie Matériaux & Industrie"
+  },
+
+  "fields": {
+
+    "titre_annonce":        { "type": "text",      "label": "Titre de l'annonce",                  "required": true },
+    "description":          { "type": "textarea",  "label": "Description du produit",              "required": true },
+    "photos":               { "type": "images",    "label": "Photos du produit",                   "required": true, "max": 8 },
+    "prix":                 { "type": "number",    "label": "Prix (FCFA)",                         "required": true },
+    "prix_negociable":      { "type": "boolean",   "label": "Prix négociable (selon quantité)",    "required": false },
+    "etat_produit":         { "type": "select",    "label": "État du produit",                     "required": true,  "options": ["Neuf", "Très bon état", "Bon état", "État correct (fonctionne)", "Pour pièces / Réparation", "Surplus de stock"] },
+    "quantite_disponible":  { "type": "text",      "label": "Quantité disponible (nombre, m³, tonnes)", "required": false },
+    "prix_gros":            { "type": "boolean",   "label": "Prix dégressif selon quantité (gros)", "required": false },
+    "ville":                { "type": "select",    "label": "Ville de vente",                      "required": true,  "options": ["Abidjan", "Bouaké", "Daloa", "San-Pédro", "Korhogo", "Yamoussoukro", "Man", "Autre"] },
+    "commune":              { "type": "text",      "label": "Commune / zone industrielle",         "required": false },
+    "zone_industrielle":    { "type": "select",    "label": "Zone industrielle (Abidjan)",         "required": false, "options": ["Zone industrielle de Yopougon", "PK24", "Vridi", "Treichville", "Koumassi", "Autre", "Hors Abidjan"] },
+    "livraison_possible":   { "type": "boolean",   "label": "Livraison / Transport possible",      "required": false },
+    "transport_inclus":     { "type": "boolean",   "label": "Frais de transport inclus",           "required": false },
+    "contact_nom":          { "type": "text",      "label": "Nom du vendeur / entreprise",         "required": true },
+    "contact_tel":          { "type": "phone",     "label": "Téléphone",                           "required": true },
+    "whatsapp":             { "type": "phone",     "label": "WhatsApp",                            "required": false },
+    "type_pro_vendeur":     { "type": "select",    "label": "Type de vendeur",                     "required": false, "options": ["Particulier", "Artisan", "Grossiste / Distributeur", "Importateur", "Manufacturier / Usine", "Entreprise de BTP"] },
+
+    "type_materiau":        { "type": "select",    "label": "Type de matériau",                    "required": true,  "options": ["Ciment", "Fer à béton / Armature", "Gravier / Concassé", "Sable", "Parpaing / Agglos", "Brique / Briquette", "Tuile / Ardoise", "Carreau / Carrelage", "Bois de construction", "Contreplaqué / OSB", "Mortier / Colle", "Enduit / Plâtre", "Peinture bâtiment", "Étanchéité / Bitume", "Isolation", "Autre"] },
+    "marque_materiau":      { "type": "text",      "label": "Marque / Fabricant",                  "required": false },
+    "certification":        { "type": "text",      "label": "Certification (NF, CE, ISO)",         "required": false },
+    "origine_materiau":     { "type": "select",    "label": "Origine",                             "required": false, "options": ["Côte d'Ivoire", "Afrique de l'Ouest", "Chine", "Europe", "Turquie", "Autre"] },
+    "unite_vente":          { "type": "select",    "label": "Unité de vente",                      "required": false, "options": ["À l'unité", "Par lot", "Par palette", "Par tonne", "Par m³", "Par m²", "Au détail"] },
+
+    "type_quincaillerie":   { "type": "select",    "label": "Type de produit",                     "required": true,  "options": ["Vis / Boulon / Écrou", "Clou / Pointe", "Charnière / Gond", "Serrures / Verrous", "Cadenas", "Câble / Chaîne", "Fil électrique / Rallonge", "Disjoncteur / Fusible", "Lampe / Ampoule", "Tube / Raccord PVC", "Robinet / Vanne", "Tuyau / Flexible", "Soudure / Électrode", "Colliers / Attaches", "Autre"] },
+    "marque_quincaillerie": { "type": "text",      "label": "Marque",                              "required": false },
+    "materiau_quincaillerie":{ "type": "select",   "label": "Matière",                             "required": false, "options": ["Acier / Fer", "Inox", "Laiton", "Aluminium", "PVC", "Cuivre", "Zinc", "Autre"] },
+    "dimensions_quincaillerie": { "type": "text",  "label": "Dimensions / Diamètre / Longueur",    "required": false },
+
+    "type_outillage":       { "type": "select",    "label": "Type d'outil",                        "required": true,  "options": ["Perforateur / Burineur", "Perceuse / Visseuse", "Meuleuse / Disqueuse", "Scie circulaire / Sabre", "Ponceuse", "Poste à souder", "Compresseur", "Groupe électrogène", "Niveau laser", "Bétonnière", "Échafaudage", "Échelle", "Pistolet à colle / mastic", "Marteau-piqueur", "Autre"] },
+    "marque_outillage":     { "type": "text",      "label": "Marque",                              "required": false },
+    "puissance_outillage":  { "type": "text",      "label": "Puissance (Watts / CV)",              "required": false },
+    "alimentation":         { "type": "select",    "label": "Alimentation",                        "required": false, "options": ["Électrique (220V)", "Électrique (380V tri)", "Thermique (essence)", "Thermique (diesel)", "Batterie / Li-ion", "Pneumatique", "Manuel"] },
+    "diametre_disque_max":  { "type": "text",      "label": "Diamètre max (disque / lame)",        "required": false },
+    "accessoires_outils":   { "type": "text",      "label": "Accessoires inclus (forets, disques, etc.)", "required": false },
+
+    "type_machine":         { "type": "select",    "label": "Type de machine industrielle",        "required": true,  "options": ["Presse hydraulique", "Malaxeur / Mélangeur", "Broyeur / Concasseur", "Extrudeuse", "Machine à bois (dégauchisseuse, toupie)", "Machine à métaux (tour, fraiseuse)", "Imprimante industrielle", "Ligne de conditionnement", "Four industriel", "Séchoir industriel", "Machine à blocs / Parpaings", "Centrale à béton", "Autre"] },
+    "marque_machine":       { "type": "text",      "label": "Marque / Fabricant",                  "required": false },
+    "annee_fabrication":    { "type": "number",    "label": "Année de fabrication",                "required": false },
+    "puissance_machine":    { "type": "text",      "label": "Puissance (kW / CV)",                 "required": false },
+    "tension_machine":      { "type": "select",    "label": "Tension d'alimentation",              "required": false, "options": ["220V monophasé", "380V triphasé", "Autre"] },
+    "capacite_production":  { "type": "text",      "label": "Capacité de production (kg/h, unités/h)", "required": false },
+    "installation_service": { "type": "boolean",   "label": "Installation / mise en service possible", "required": false },
+    "formation_incluse":    { "type": "boolean",   "label": "Formation à l'utilisation incluse",   "required": false },
+    "piece_detachee":       { "type": "boolean",   "label": "Pièces détachées disponibles",        "required": false },
+
+    "type_chimique":        { "type": "select",    "label": "Type de produit chimique",            "required": true,  "options": ["Solvant / Diluant", "Colles / Adhésifs", "Résine / Époxy", "Acide / Base", "Chlore / Eau de Javel", "Peinture industrielle", "Huile / Lubrifiant", "Carburant (essence, gasoil)", "Engrais / Fertilizant", "Pesticide / Insecticide", "Produit de traitement des eaux", "Additif / Auxiliaire", "Autre"] },
+    "marque_chimique":      { "type": "text",      "label": "Marque / Fabricant",                  "required": false },
+    "contenance_litre":     { "type": "number",    "label": "Contenance (L / kg)",                 "required": false },
+    "concentration":        { "type": "text",      "label": "Concentration / Titrage",             "required": false },
+    "fiche_securite":       { "type": "boolean",   "label": "Fiche de données de sécurité (FDS) disponible", "required": false },
+    "transport_dangereux":  { "type": "boolean",   "label": "Marchandise dangereuse (transport réglementé)", "required": false },
+
+    "type_emballage":       { "type": "select",    "label": "Type d'emballage",                    "required": true,  "options": ["Carton / Boîte en carton", "Sac en plastique / Polypropylène", "Film étirable / Bubble wrap", "Palette / Palox", "Fût / Baril", "Bidon / Jerrycan", "Sac en papier / Kraft", "Sachet / Pochon", "Ruban adhésif / Scellé", "Mousse de calage", "Autre"] },
+    "dimensions_emballage": { "type": "text",      "label": "Dimensions / Contenance",             "required": false },
+    "materiau_emballage":   { "type": "select",    "label": "Matière",                             "required": false, "options": ["Carton", "Plastique", "Papier", "Métal", "Bois", "Verre", "Autre"] },
+    "personnalisable":      { "type": "boolean",   "label": "Personnalisable (impression, logo)",  "required": false },
+    "recycle_ecologique":   { "type": "boolean",   "label": "Recyclé / Écologique",                "required": false },
+
+    "type_agro":            { "type": "select",    "label": "Type d'équipement agroalimentaire",   "required": true,  "options": ["Séchoir à fruits / grains", "Broyeur / Concasseur à grains", "Presse à huile", "Moulin à manioc / maïs", "Râpe à manioc", "Torréfacteur (café, cacao)", "Cuve / Bassine inox", "Pasteurisateur", "Extracteur de jus", "Chaîne de conditionnement", "Réfrigérateur industriel", "Chambre froide", "Balance industrielle", "Autre"] },
+    "marque_agro":          { "type": "text",      "label": "Marque",                              "required": false },
+    "materiau_agro":        { "type": "select",    "label": "Matériau en contact alimentaire",     "required": false, "options": ["Inox 304", "Inox 316L", "Plastique alimentaire", "Aluminium", "Autre"] },
+    "capacite_agro":        { "type": "text",      "label": "Capacité (litres, kg/h)",             "required": false },
+    "norme_alimentaire":    { "type": "boolean",   "label": "Aux normes alimentaires (CE, FDA)",   "required": false },
+
+    "type_manutention":     { "type": "select",    "label": "Type de matériel de manutention",     "required": true,  "options": ["Chariot élévateur (Forklift)", "Transpalette manuel", "Transpalette électrique", "Gerbeur", "Portique / Palan", "Treuil", "Convoyeur à bande", "Roller / Rouleau", "Chariot à main / Diable", "Pont roulant", "Basculeur", "Autre"] },
+    "marque_manutention":   { "type": "text",      "label": "Marque",                              "required": false },
+    "capacite_levage_kg":   { "type": "number",    "label": "Capacité de levage (kg)",             "required": false },
+    "hauteur_levage_m":     { "type": "number",    "label": "Hauteur de levage (m)",               "required": false },
+    "energie_manutention":  { "type": "select",    "label": "Énergie",                             "required": false, "options": ["Manuel", "Électrique batterie", "Électrique secteur", "Thermique (diesel/essence)", "Pneumatique"] },
+    "certification_manutention": { "type": "boolean", "label": "Certifié / Contrôle technique récent", "required": false },
+
+    "type_epi":             { "type": "select",    "label": "Type d'équipement de protection (EPI)", "required": true,  "options": ["Casque de chantier", "Gants de protection", "Chaussures de sécurité", "Lunettes de protection", "Masque anti-poussière / FFP", "Bouchons d'oreilles / Casque anti-bruit", "Harnais de sécurité", "Gilet haute visibilité", "Combinaison de protection", "Vêtement haute visibilité", "Lot EPI", "Autre"] },
+    "marque_epi":           { "type": "text",      "label": "Marque",                              "required": false },
+    "certification_epi":    { "type": "select",    "label": "Certification / Norme",               "required": false, "options": ["CE", "EN", "ANSI", "ISO", "Non certifié"] },
+    "taille_epi":           { "type": "select",    "label": "Taille",                              "required": false, "options": ["XS", "S", "M", "L", "XL", "XXL", "Taille unique"] },
+    "lot_epi_quantite":     { "type": "number",    "label": "Quantité (si lot)",                  "required": false },
+
+    "type_location":        { "type": "select",    "label": "Type de matériel en location",        "required": true,  "options": ["Pelle mécanique / Tractopelle", "Chargeuse", "Nacelle élévatrice", "Camion benne", "Compacteur / Rouleau", "Niveleuse", "Bétonnière", "Groupe électrogène", "Compresseur", "Échafaudage", "Marteau-piqueur", "Perforateur", "Autre"] },
+    "duree_min_location":   { "type": "select",    "label": "Durée minimale de location",          "required": false, "options": ["À la journée", "À la semaine", "Au mois", "Négociable"] },
+    "prix_journalier":      { "type": "number",    "label": "Prix / jour (FCFA)",                  "required": false },
+    "prix_hebdomadaire":    { "type": "number",    "label": "Prix / semaine (FCFA)",               "required": false },
+    "prix_mensuel":         { "type": "number",    "label": "Prix / mois (FCFA)",                  "required": false },
+    "chauffeur_inclus":     { "type": "boolean",   "label": "Chauffeur / opérateur inclus",        "required": false },
+    "carburant_inclus":     { "type": "boolean",   "label": "Carburant inclus",                    "required": false },
+    "assurance_location":   { "type": "boolean",   "label": "Assurance incluse",                   "required": false },
+    "livraison_chantier":   { "type": "boolean",   "label": "Livraison sur chantier possible",     "required": false }
+  }
+}
